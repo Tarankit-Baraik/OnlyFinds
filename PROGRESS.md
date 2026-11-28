@@ -1,25 +1,23 @@
 # PROGRESS
 
-Current: P0 done (gate passed 2026-11-29). Next: P1 data pipeline.
+Current: P2 evaluation harness + baselines. P0, P1 gates passed (2026-11-29).
 
 ## Done
-- P0 T0.1 pyproject, ruff, pytest (`slow` marker), `onlyfinds.config` (pydantic, extra=forbid)
-- P0 T0.2 commit-msg hook, `scripts/check_commits.sh`, .gitignore, .gitattributes (LF), .env.example, README stub
-- P0 T0.3 `GET /api/v1/health` (config + DB), Dockerfile, docker-compose.yml (api + postgres 16)
-- P0 T0.4 `tests/fixtures/make_toy.py` (raw jsonl.gz, 200 users, 300 items, 2788 reviews), CI workflow
+- P0: scaffold, config loader, commit guards, /health + compose, toy generator, CI (run green).
+- P1: download.py (resumable, sha256), build_dataset.py (validated, dedupe, hash sample), splits.py, manifest.
+  All_Beauty: 422,059 rows; W0/W1/W2/W3 rows 253235/63309/52757/52758; warm users 0/509/500/386;
+  vocab 11,165 items; core users 653. config_hash daab2c322839d4e8.
 
 ## Decisions
-- Project/package name `onlyfinds` (handbook says pulserank): `src/onlyfinds/`.
-- Handbook copied to repo root as PULSERANK_BUILD.md, excluded locally via .git/info/exclude (not pushed).
-- App started via factory: `uvicorn onlyfinds.api.app:create_app --factory`.
-- DATABASE_URL default when unset: `sqlite:///onlyfinds.db`.
-- Toy categories: `categories` = [Toy, Cat{c}, Cat{c} Sub{s}]; 6 top, 18 leaf values. Partner items (i, i^1).
-- CI check_commits runs over full history (`HEAD`, fetch-depth 0).
-
-## Last gate (P0)
-- `pytest -q`: 15 passed. Bad config raises ValidationError naming field.
-- Hook rejected a live commit with a Claude co-author line (exit 1).
-- `docker compose up --build --wait`: `/api/v1/health` 200 against Postgres.
+- Package `onlyfinds` (handbook: pulserank). Handbook copy at root, git-excluded locally.
+- Raw host moved: mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw (handbook URL 404).
+- All_Beauty `categories` 100% empty -> cat_leaf = main_category fallback (2 values). See docs/data_dictionary.md.
+- Window column named `win` (`window` is reserved in DuckDB).
+- Core flags single-pass, flags only, no rows dropped: cold_user (<5 in W0+W1), cold_item (<5 in W0).
+- DuckDB 2.x: use con.execute(...).fetch*, relations have no fetchone.
+- App via `uvicorn onlyfinds.api.app:create_app --factory`; DATABASE_URL default sqlite:///onlyfinds.db.
+- CI check_commits over full history.
 
 ## Blockers / unverified
-- Pushed to origin/main; CI run 46189839709 green. Warning: checkout@v4/setup-python@v5 target deprecated Node 20.
+- Disk: C: has ~12 GB free; Electronics raw = 6.5 GB + 1.3 GB. Ask user before final-category download.
+- CI warning: checkout@v4 / setup-python@v5 use deprecated Node 20.
