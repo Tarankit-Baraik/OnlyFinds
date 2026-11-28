@@ -1,5 +1,6 @@
 """Load and validate configs/default.yaml. Unknown keys or bad values raise at load time."""
 
+import hashlib
 from datetime import date
 from pathlib import Path
 from typing import Annotated
@@ -8,6 +9,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 DEFAULT_PATH = Path("configs/default.yaml")
+SEED = 42
 
 Frac = Annotated[float, Field(ge=0, le=1)]
 PosInt = Annotated[int, Field(gt=0)]
@@ -85,3 +87,7 @@ def load_config(path: str | Path = DEFAULT_PATH) -> Config:
     if not isinstance(raw, dict):
         raise ValueError(f"{path}: top level must be a mapping")
     return Config.model_validate(raw)
+
+
+def config_hash(cfg: Config) -> str:
+    return hashlib.sha256(cfg.model_dump_json(by_alias=True).encode()).hexdigest()[:16]
