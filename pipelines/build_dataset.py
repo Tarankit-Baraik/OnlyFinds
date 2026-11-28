@@ -1,6 +1,6 @@
-"""Raw jsonl.gz -> data/processed/{interactions,items,splits}.parquet + manifest.json.
+"""Raw jsonl.gz -> data/processed/{category}/{interactions,items,splits}.parquet + manifest.json.
 
-Usage: python pipelines/build_dataset.py [--config configs/default.yaml] [--raw data/raw] [--out data/processed]
+Usage: python pipelines/build_dataset.py [--config configs/default.yaml] [--raw data/raw] [--out DIR]
 """
 
 import argparse
@@ -10,7 +10,9 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from onlyfinds.config import SEED, Config, config_hash, load_config
+from onlyfinds.data.load import processed_dir
 from onlyfinds.data.provenance import git_commit, sha256_file
+from onlyfinds.data.sample import keep_user_sql
 from onlyfinds.data.splits import connect, make_splits
 
 # Dropped on purpose: review title/text/images/helpful_vote; meta average_rating, rating_number,
@@ -57,8 +59,7 @@ def build(cfg: Config, raw_dir: Path, out_dir: Path) -> dict:
     stats = validate_raw(con)
 
     # Hash sample keeps or drops whole users, so sampled histories stay complete.
-    pct = round(cfg.user_sample_pct * 100)
-    sample = "" if pct >= 10000 else f"AND md5_number(user_id) % 10000 < {pct}"
+    sample = "" if cfg.user_sample_pct >= 100 else f"AND {keep_user_sql('user_id', cfg.user_sample_pct)}"
     con.execute(
         f"""CREATE TABLE inter AS SELECT * FROM raw WHERE ts >= '{cfg.start_date.isoformat()}'::TIMESTAMPTZ {sample}
         QUALIFY row_number() OVER (PARTITION BY user_id, parent_asin ORDER BY ts, rating, verified_purchase) = 1"""
@@ -137,9 +138,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     ap.add_argument("--raw", type=Path, default=Path("data/raw"))
-    ap.add_argument("--out", type=Path, default=Path("data/processed"))
+    ap.add_argument("--out", type=Path, help="default: data/processed/{category}")
     a = ap.parse_args()
-    manifest = run(load_config(a.config), a.raw, a.out)
+    cfg = load_config(a.config)
+    manifest = run(cfg, a.raw, a.out or processed_dir(cfg.category))
     build_stats = manifest["build"]
     print(json.dumps({k: manifest[k] for k in ("category", "config_hash", "splits")}, indent=2))
     print(json.dumps({k: build_stats[k] for k in ("rows", "users", "items", "items_missing_meta",

@@ -8,7 +8,7 @@ def test_health_ok():
     client = TestClient(create_app(engine=create_engine("sqlite://")))
     r = client.get("/api/v1/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "category": "All_Beauty"}
+    assert r.json() == {"status": "ok", "category": "Video_Games"}
 
 
 def test_health_db_down(tmp_path):

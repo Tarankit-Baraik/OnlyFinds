@@ -37,7 +37,11 @@ class Dataset:
         return counts / counts.sum()
 
 
-def load(processed: str | Path = Path("data/processed")) -> Dataset:
+def processed_dir(category: str) -> Path:
+    return Path("data/processed") / category
+
+
+def load(processed: str | Path) -> Dataset:
     processed = Path(processed)
     con = connect()
     con.execute("CREATE TABLE s AS SELECT * FROM read_parquet(?)", [str(processed / "splits.parquet")])

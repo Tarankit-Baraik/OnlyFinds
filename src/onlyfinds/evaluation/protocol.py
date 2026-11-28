@@ -18,7 +18,10 @@ from onlyfinds.data.provenance import git_commit
 from onlyfinds.evaluation.metrics import beyond_accuracy, ranking_metrics, topk
 
 WARM_MIN_HIST = 3
-REPORTS = Path("reports")
+
+
+def reports_dir(cfg: Config) -> Path:
+    return Path("reports") / cfg.category
 
 
 @dataclass(frozen=True)
@@ -98,7 +101,7 @@ def segments(q: Queries, ds: Dataset, rel: np.ndarray, recs: np.ndarray, per_use
 
 
 def evaluate(name: str, recommend, ds: Dataset, window: int, cfg: Config, emb: np.ndarray | None = None,
-             allow_test: bool = False, out_dir: Path = REPORTS) -> dict:
+             allow_test: bool = False, out_dir: Path | None = None) -> dict:
     """Evaluate recommend on window; write {out_dir}/{name}_W{window}.json and return the report."""
     if window == 3 and not allow_test:
         raise PermissionError("W3 is the test window; evaluate it only via scripts/run_test_once.py")
@@ -128,13 +131,15 @@ def evaluate(name: str, recommend, ds: Dataset, window: int, cfg: Config, emb: n
         "provenance": {"config_hash": config_hash(cfg), "data_manifest_hash": ds.manifest_hash,
                        "git_commit": git_commit(), "seed": SEED, "bootstrap": cfg.bootstrap},
     }
+    out_dir = out_dir or reports_dir(cfg)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / f"{name}_W{window}.json").write_text(json.dumps(report, indent=2))
     return report
 
 
-def claim_test_run(cfg: Config, names: list[str], force: bool, log: Path = REPORTS / "test_runs.json") -> None:
+def claim_test_run(cfg: Config, names: list[str], force: bool, log: Path | None = None) -> None:
     """Record a W3 run; refuse a second run for the same config hash unless force."""
+    log = log or reports_dir(cfg) / "test_runs.json"
     runs = json.loads(log.read_text()) if log.exists() else []
     h = config_hash(cfg)
     prior = [r for r in runs if r["config_hash"] == h]

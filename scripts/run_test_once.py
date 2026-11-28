@@ -1,22 +1,23 @@
 """Evaluate the model ladder on the W3 test window, once per config hash (guarded; --force to rerun).
 
-Usage: python scripts/run_test_once.py [--force] [--processed data/processed]
+Usage: python scripts/run_test_once.py [--force] [--config configs/default.yaml]
 """
 
 import argparse
 from pathlib import Path
 
 from onlyfinds.config import load_config
-from onlyfinds.data.load import load
+from onlyfinds.data.load import load, processed_dir
 from onlyfinds.evaluation.baselines import baselines
 from onlyfinds.evaluation.protocol import claim_test_run, evaluate
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--processed", type=Path, default=Path("data/processed"))
+    ap.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     a = ap.parse_args()
-    cfg, ds = load_config(), load(a.processed)
+    cfg = load_config(a.config)
+    ds = load(processed_dir(cfg.category))
     ladder = baselines(ds)
     claim_test_run(cfg, list(ladder), a.force)
     for name, rec in ladder.items():

@@ -15,7 +15,7 @@ def write(tmp_path, **overrides):
 
 def test_default_config_loads():
     cfg = load_config()
-    assert cfg.category == "All_Beauty"
+    assert cfg.category == "Video_Games"
     assert cfg.rerank.lambda_ == 0.7
     assert cfg.quotas.tt == 150
     assert cfg.start_date.isoformat() == "2019-01-01"
@@ -56,3 +56,8 @@ def test_non_mapping_rejected(tmp_path):
     path.write_text("- a\n- b\n", encoding="utf-8")
     with pytest.raises(ValueError, match="mapping"):
         load_config(path)
+
+
+def test_electronics_config_loads():
+    cfg = load_config("configs/electronics.yaml")
+    assert cfg.category == "Electronics" and cfg.user_sample_pct == 10
