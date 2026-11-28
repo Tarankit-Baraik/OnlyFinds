@@ -10,7 +10,8 @@ import numpy as np
 def topk(scores: np.ndarray, k: int) -> np.ndarray:
     """Top-k indices per row by score desc; ties go to the lower index. -inf entries become -1 padding."""
     order = np.argsort(-scores, axis=1, kind="stable")[:, :k]
-    return np.where(np.isneginf(np.take_along_axis(scores, order, 1)), -1, order)
+    order = np.where(np.isneginf(np.take_along_axis(scores, order, 1)), -1, order)
+    return np.pad(order, ((0, 0), (0, k - order.shape[1])), constant_values=-1)  # fewer items than k
 
 
 def ranking_metrics(rel: np.ndarray, n_pos: np.ndarray, ks: list[int]) -> dict[str, np.ndarray]:

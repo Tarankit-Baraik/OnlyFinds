@@ -4,7 +4,7 @@ import numpy as np
 
 from onlyfinds.config import SEED
 from onlyfinds.data.load import Dataset
-from onlyfinds.evaluation.protocol import Queries, rank_dense
+from onlyfinds.evaluation.protocol import Queries, rank_dense, retrieve_dense
 
 DAY_MS = 86_400_000
 
@@ -34,22 +34,33 @@ def decayed_popularity(ds: Dataset, t_ms: int, half_life_days: float = 90) -> np
 
 def category_popularity(ds: Dataset, half_life_days: float = 90):
     """Time-decayed popularity weighted by the user's history share of the item's category."""
-    cat = ds.item_cat[: ds.n_vocab]
-    n_cat = max(len(ds.cat_names), 1)
+    source = PopSource(ds, half_life_days)
+    return lambda q, k: source.retrieve(q, k)[0]
 
-    def recommend(q: Queries, k: int) -> np.ndarray:
-        pop = decayed_popularity(ds, q.t_ms, half_life_days)
 
-        def scores(idx):
-            out = np.empty((len(idx), ds.n_vocab))
-            for r, i in enumerate(idx):
+class PopSource:
+    """Retrieval source 'pop': category-conditioned, time-decayed popularity as of the query time."""
+
+    name = "pop"
+
+    def __init__(self, ds: Dataset, half_life_days: float = 90):
+        self.ds, self.half_life = ds, half_life_days
+
+    def retrieve(self, q: Queries, n: int) -> tuple[np.ndarray, np.ndarray]:
+        ds = self.ds
+        pop = decayed_popularity(ds, q.t_ms, self.half_life)
+        cat = ds.item_cat[: ds.n_vocab]
+        n_cat = max(len(ds.cat_names), 1)
+
+        def scores(rows):
+            out = np.empty((len(rows), ds.n_vocab))
+            for r, i in enumerate(rows):
                 hc = ds.item_cat[q.histories[i]]
                 hc = hc[hc >= 0]
                 share = np.bincount(hc, minlength=n_cat) / max(len(hc), 1)
                 out[r] = (np.where(cat >= 0, share[cat], 0.0) + 1e-3) * pop  # 1e-3: out-of-history cats rank last
             return out
-        return rank_dense(q, k, ds.n_vocab, scores)
-    return recommend
+        return retrieve_dense(q, n, ds.n_vocab, scores)
 
 
 def baselines(ds: Dataset) -> dict:

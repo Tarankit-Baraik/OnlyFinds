@@ -36,7 +36,7 @@ class Queries:
 
 def build_queries(ds: Dataset, window: int, min_hist: int = WARM_MIN_HIST) -> Queries:
     n_users = len(ds.user_ids)
-    row_user = np.repeat(np.arange(n_users), np.diff(ds.user_start))
+    row_user = ds.row_user()
     hist_len = np.bincount(row_user[ds.inter_win < window], minlength=n_users)
     pos_rows = (ds.inter_win == window) & (ds.inter_item < ds.n_vocab)
     users = np.flatnonzero((hist_len >= min_hist) & (np.bincount(row_user[pos_rows], minlength=n_users) > 0))
@@ -49,17 +49,36 @@ def build_queries(ds: Dataset, window: int, min_hist: int = WARM_MIN_HIST) -> Qu
     return Queries(window, ds.window_start(window), users, hists, hts, pos)
 
 
+def retrieve_dense(q: Queries, k: int, n_items: int, score_fn, batch: int = 512) -> tuple[np.ndarray, np.ndarray]:
+    """Top-k of score_fn(query_indices) -> [b, n_items] per query, excluding history.
+
+    Returns (idx [n, k] int, -1 padded; score [n, k] float, NaN where padded).
+    """
+    idx_out, score_out = [], []
+    for lo in range(0, len(q.users), batch):
+        rows = np.arange(lo, min(lo + batch, len(q.users)))
+        scores = np.array(score_fn(rows), dtype=np.float64)
+        for r, i in enumerate(rows):
+            h = q.histories[i]
+            scores[r, h[h < n_items]] = -np.inf
+        top = topk(scores, k)
+        idx_out.append(top)
+        score_out.append(np.where(top >= 0, np.take_along_axis(scores, np.maximum(top, 0), 1), np.nan))
+    if not idx_out:
+        return np.empty((0, k), dtype=np.int64), np.empty((0, k))
+    return np.vstack(idx_out), np.vstack(score_out)
+
+
 def rank_dense(q: Queries, k: int, n_vocab: int, score_fn, batch: int = 512) -> np.ndarray:
     """Rank all vocab items by score_fn(query_indices) -> [b, n_vocab], excluding each user's history."""
-    out = []
-    for lo in range(0, len(q.users), batch):
-        idx = np.arange(lo, min(lo + batch, len(q.users)))
-        scores = np.array(score_fn(idx), dtype=np.float64)
-        for r, i in enumerate(idx):
-            h = q.histories[i]
-            scores[r, h[h < n_vocab]] = -np.inf
-        out.append(topk(scores, k))
-    return np.vstack(out) if out else np.empty((0, k), dtype=np.int64)
+    return retrieve_dense(q, k, n_vocab, score_fn, batch)[0]
+
+
+def candidate_recall(idx: np.ndarray, q: Queries, ks: list[int]) -> dict[str, np.ndarray]:
+    """Per-user recall@k of candidate lists idx [n, >=max(ks)] (-1 padded) against q.positives."""
+    rel = np.array([np.isin(r, p) & (r >= 0) for r, p in zip(idx, q.positives, strict=True)])
+    n_pos = np.array([len(p) for p in q.positives])
+    return {f"recall@{k}": rel[:, :k].sum(1) / n_pos for k in ks}
 
 
 def bootstrap_ci(per_user: dict[str, np.ndarray], n_boot: int) -> dict[str, dict]:

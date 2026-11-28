@@ -16,6 +16,9 @@ dependencies = [
     "psycopg[binary]>=3.1",
     "duckdb>=1.1",
     "numpy>=1.26",
+    "scipy>=1.11",
+    "torch>=2.2",
+    "sentence-transformers>=3.0",
 ]
 
 [project.optional-dependencies]

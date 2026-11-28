@@ -46,6 +46,7 @@ def test_k_larger_than_rec_list():
 
 def test_topk_ties_go_to_lower_index():
     assert topk(np.array([[1.0, 2.0, 2.0, 0.0]]), 4).tolist() == [[1, 2, 0, 3]]
+    assert topk(np.array([[1.0, 2.0]]), 4).tolist() == [[1, 0, -1, -1]]
 
 
 def test_gini_entropy_ild():
