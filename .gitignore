@@ -1,6 +1,6 @@
 .env
-data/
-artifacts/
+/data/
+/artifacts/
 *.db
 .venv/
 __pycache__/
