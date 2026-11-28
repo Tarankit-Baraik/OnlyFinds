@@ -1,0 +1,6 @@
+#!/bin/sh
+# Reject AI co-author trailers: commits must carry no AI attribution.
+if grep -qiE '^co-authored-by:.*(claude|anthropic)' "$1"; then
+  echo "commit-msg: AI co-author trailer is not allowed" >&2
+  exit 1
+fi
