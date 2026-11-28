@@ -78,5 +78,6 @@ def make_splits(cfg: Config, processed: Path) -> dict:
     con.execute("CREATE TABLE s AS SELECT * FROM read_parquet(?)", [str(processed / "interactions.parquet")])
     cuts = add_windows(con, cfg.window_quantiles)
     add_core_flags(con, cfg)
-    con.execute(f"COPY (SELECT * FROM s ORDER BY ts, user_id, parent_asin) TO '{(processed / 'splits.parquet').as_posix()}'")
+    out = (processed / "splits.parquet").as_posix()
+    con.execute(f"COPY (SELECT * FROM s ORDER BY ts, user_id, parent_asin) TO '{out}'")
     return summary(con, cuts)
