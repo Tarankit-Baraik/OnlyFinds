@@ -22,4 +22,4 @@ Current: P0 done (gate passed 2026-11-29). Next: P1 data pipeline.
 - `docker compose up --build --wait`: `/api/v1/health` 200 against Postgres.
 
 ## Blockers / unverified
-- Not pushed to GitHub yet (awaiting user OK). CI not yet run remotely.
+- Pushed to origin/main; CI run 46189839709 green. Warning: checkout@v4/setup-python@v5 target deprecated Node 20.
