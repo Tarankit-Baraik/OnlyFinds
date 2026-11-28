@@ -1,0 +1,20 @@
+category: All_Beauty
+start_date: "2019-01-01"
+user_sample_pct: 100
+window_quantiles: [0.60, 0.75, 0.875]  # W0|W1|W2|W3 by timestamp
+min_user_train: 5
+min_item_w0: 5
+N_candidates: 500
+quotas: {knn: 100, mf: 100, tt: 150, pop: 50, sem: 50}
+K_eval: [10, 20, 50]
+K_feed: 20
+bootstrap: 1000
+ranker_max_queries: 30000
+hist_len: 20
+rerank: {lambda: 0.7, cat_cap: 3, brand_cap: 2, novelty_w: 0.05, dup_cos: 0.95}
+price_band:  # category-relative percentiles
+  low: [0.0, 0.4]
+  mid: [0.3, 0.7]
+  high: [0.6, 1.0]
+pref_blend_w: 0.3
+gemini: {timeout_s: 15, max_attempts: 3, max_chars: 300}

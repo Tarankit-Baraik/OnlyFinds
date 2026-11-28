@@ -1,0 +1,87 @@
+"""Load and validate configs/default.yaml. Unknown keys or bad values raise at load time."""
+
+from datetime import date
+from pathlib import Path
+from typing import Annotated
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+DEFAULT_PATH = Path("configs/default.yaml")
+
+Frac = Annotated[float, Field(ge=0, le=1)]
+PosInt = Annotated[int, Field(gt=0)]
+NonNegInt = Annotated[int, Field(ge=0)]
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class Quotas(Strict):
+    knn: NonNegInt
+    mf: NonNegInt
+    tt: NonNegInt
+    pop: NonNegInt
+    sem: NonNegInt
+
+
+class Rerank(Strict):
+    lambda_: Frac = Field(alias="lambda")
+    cat_cap: PosInt
+    brand_cap: PosInt
+    novelty_w: Annotated[float, Field(ge=0)]
+    dup_cos: Frac
+
+
+class PriceBand(Strict):
+    low: tuple[Frac, Frac]
+    mid: tuple[Frac, Frac]
+    high: tuple[Frac, Frac]
+
+    @field_validator("low", "mid", "high")
+    @classmethod
+    def _ordered(cls, v: tuple[float, float]) -> tuple[float, float]:
+        if v[0] >= v[1]:
+            raise ValueError(f"band lower bound must be < upper bound, got {list(v)}")
+        return v
+
+
+class Gemini(Strict):
+    timeout_s: Annotated[float, Field(gt=0)]
+    max_attempts: PosInt
+    max_chars: PosInt
+
+
+class Config(Strict):
+    category: Annotated[str, Field(min_length=1)]
+    start_date: date
+    user_sample_pct: Annotated[float, Field(gt=0, le=100)]
+    window_quantiles: tuple[float, float, float]
+    min_user_train: PosInt
+    min_item_w0: PosInt
+    N_candidates: PosInt
+    quotas: Quotas
+    K_eval: Annotated[list[PosInt], Field(min_length=1)]
+    K_feed: PosInt
+    bootstrap: PosInt
+    ranker_max_queries: PosInt
+    hist_len: PosInt
+    rerank: Rerank
+    price_band: PriceBand
+    pref_blend_w: Annotated[float, Field(ge=0)]
+    gemini: Gemini
+
+    @field_validator("window_quantiles")
+    @classmethod
+    def _increasing(cls, v: tuple[float, float, float]) -> tuple[float, float, float]:
+        if not (0 < v[0] < v[1] < v[2] < 1):
+            raise ValueError(f"must be strictly increasing within (0, 1), got {list(v)}")
+        return v
+
+
+def load_config(path: str | Path = DEFAULT_PATH) -> Config:
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path}: top level must be a mapping")
+    return Config.model_validate(raw)
