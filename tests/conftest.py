@@ -1,8 +1,7 @@
 import pytest
 
 from onlyfinds.config import load_config
-from onlyfinds.data.splits import make_splits
-from pipelines.build_dataset import build
+from pipelines.build_dataset import run
 from tests.fixtures.make_toy import CATEGORY, make_toy
 
 
@@ -17,5 +16,5 @@ def toy(tmp_path_factory, toy_cfg):
     root = tmp_path_factory.mktemp("toy")
     raw, out = root / "raw", root / "processed"
     make_toy(raw)
-    stats = build(toy_cfg, raw, out)
-    return raw, out, stats, make_splits(toy_cfg, out)
+    manifest = run(toy_cfg, raw, out)
+    return raw, out, manifest["build"], manifest["splits"]

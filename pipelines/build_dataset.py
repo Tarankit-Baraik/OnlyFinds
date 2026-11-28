@@ -113,28 +113,34 @@ def schema_hash(path: Path) -> str:
     return hashlib.sha256(json.dumps(schema).encode()).hexdigest()[:16]
 
 
+def run(cfg: Config, raw: Path, out: Path) -> dict:
+    """Full pipeline: build, splits, manifest.json. Returns the manifest."""
+    build_stats = build(cfg, raw, out)
+    splits = make_splits(cfg, out)
+    files = [raw / f"{cfg.category}.jsonl.gz", raw / f"meta_{cfg.category}.jsonl.gz",
+             *(out / f"{n}.parquet" for n in ("interactions", "items", "splits"))]
+    manifest = {
+        "category": cfg.category,
+        "config_hash": config_hash(cfg),
+        "seed": SEED,
+        "git_commit": git_commit(),
+        "schema_hash": {n: schema_hash(out / f"{n}.parquet") for n in ("interactions", "items", "splits")},
+        "checksums": {f.name: sha256_file(f) for f in files},
+        "build": build_stats,
+        "splits": splits,
+    }
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    return manifest
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     ap.add_argument("--raw", type=Path, default=Path("data/raw"))
     ap.add_argument("--out", type=Path, default=Path("data/processed"))
     a = ap.parse_args()
-    cfg = load_config(a.config)
-    build_stats = build(cfg, a.raw, a.out)
-    splits = make_splits(cfg, a.out)
-    files = [a.raw / f"{cfg.category}.jsonl.gz", a.raw / f"meta_{cfg.category}.jsonl.gz",
-             *(a.out / f"{n}.parquet" for n in ("interactions", "items", "splits"))]
-    manifest = {
-        "category": cfg.category,
-        "config_hash": config_hash(cfg),
-        "seed": SEED,
-        "git_commit": git_commit(),
-        "schema_hash": {n: schema_hash(a.out / f"{n}.parquet") for n in ("interactions", "items", "splits")},
-        "checksums": {f.name: sha256_file(f) for f in files},
-        "build": build_stats,
-        "splits": splits,
-    }
-    (a.out / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    manifest = run(load_config(a.config), a.raw, a.out)
+    build_stats = manifest["build"]
     print(json.dumps({k: manifest[k] for k in ("category", "config_hash", "splits")}, indent=2))
     print(json.dumps({k: build_stats[k] for k in ("rows", "users", "items", "items_missing_meta",
                                                   "items_missing_title", "cat_leaf_source")}))
