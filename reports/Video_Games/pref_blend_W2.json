@@ -1,0 +1,95 @@
+{
+  "window": "W2",
+  "queries": 1000,
+  "labels_reviewed": false,
+  "parser": "gemini (gemini-3.5-flash-lite, prompt v2)",
+  "rule": "max intent_match@20 s.t. ndcg@20 loss vs w=0 <= 0.05",
+  "sentences_used": [
+    "r00",
+    "r01",
+    "r02",
+    "r03",
+    "r04",
+    "r05",
+    "r06",
+    "r07",
+    "r09",
+    "r11",
+    "r12",
+    "r13",
+    "r14",
+    "r15",
+    "r16",
+    "r17",
+    "r18",
+    "r19",
+    "r20",
+    "r21",
+    "r22",
+    "r23",
+    "r24",
+    "r25",
+    "r26",
+    "r27",
+    "r28",
+    "r29",
+    "r30",
+    "r31",
+    "r33",
+    "r34"
+  ],
+  "skipped": {
+    "r08": "support 7 < 20",
+    "r10": "support 7 < 20",
+    "r32": "support 7 < 20"
+  },
+  "no_preference": {
+    "intent_match@20": 0.07194999999999999,
+    "ndcg@20": 0.032230293027408194
+  },
+  "sweep": [
+    {
+      "pref_blend_w": 0.0,
+      "intent_match@20": 0.14635825593395255,
+      "ndcg@20": 0.02444343472460059,
+      "ndcg_loss": 0.0
+    },
+    {
+      "pref_blend_w": 0.3,
+      "intent_match@20": 0.17260825593395254,
+      "ndcg@20": 0.02331295320383227,
+      "ndcg_loss": 0.04624888169380592
+    },
+    {
+      "pref_blend_w": 0.6,
+      "intent_match@20": 0.20090825593395253,
+      "ndcg@20": 0.021240034728133746,
+      "ndcg_loss": 0.13105359506791614
+    },
+    {
+      "pref_blend_w": 1.0,
+      "intent_match@20": 0.25035825593395256,
+      "ndcg@20": 0.020687888076530138,
+      "ndcg_loss": 0.15364234570073576
+    },
+    {
+      "pref_blend_w": 2.0,
+      "intent_match@20": 0.3587082559339525,
+      "ndcg@20": 0.01219746580145629,
+      "ndcg_loss": 0.5009921502897299
+    }
+  ],
+  "chosen": {
+    "pref_blend_w": 0.3,
+    "intent_match@20": 0.17260825593395254,
+    "ndcg@20": 0.02331295320383227,
+    "ndcg_loss": 0.04624888169380592
+  },
+  "provenance": {
+    "config_hash": "cef13a671f3ea15e",
+    "bundle": "cef13a67-6bb0eeff",
+    "data_manifest_hash": "6bb0eeff90cc779b",
+    "git_commit": "fc26b08cdb3036fb37f541460485fc49b7bec17e-dirty",
+    "seed": 42
+  }
+}

@@ -63,6 +63,20 @@ Labels reviewed: False.
 - Gemini: run (fact F1 0.848, validity 1.00)
 - hard-constraint satisfaction (gemini specs, 24 queries): 1.00; empty feeds 0
 
+### Preference blend weight (W2, 1000 queries, gemini (gemini-3.5-flash-lite, prompt v2) specs, labels reviewed: False)
+
+Rule: max intent_match@20 s.t. ndcg@20 loss vs w=0 <= 0.05. No preference: intent-match@20 0.049, NDCG@20 0.0193.
+
+| pref_blend_w | intent-match@20 | NDCG@20 | NDCG loss |
+|---|---|---|---|
+| 0.0 | 0.182 | 0.0141 | 0.000 |
+| 0.3 | 0.277 | 0.0136 | 0.035 |
+| 0.6 | 0.409 | 0.0112 | 0.202 |
+| 1.0 | 0.570 | 0.0087 | 0.384 |
+| 2.0 | 0.759 | 0.0036 | 0.747 |
+
+Chosen: pref_blend_w 0.3.
+
 ### Simulation (simulated replay)
 
 500 users, K=20: hit rate per step [0.04, 0.0567, 0.0612, 0.0385, 0.0625], coverage 0.0152, mean ILD 0.625, repetition between steps 0.822, tail share of hits 0.030303030303030304.
@@ -127,6 +141,20 @@ Labels reviewed: False.
 - rule baseline: validity 1.00, fact F1 0.755, injection resisted 1.0
 - Gemini: run (fact F1 0.848, validity 1.00)
 - hard-constraint satisfaction (gemini specs, 24 queries): 1.00; empty feeds 1
+
+### Preference blend weight (W2, 1000 queries, gemini (gemini-3.5-flash-lite, prompt v2) specs, labels reviewed: False)
+
+Rule: max intent_match@20 s.t. ndcg@20 loss vs w=0 <= 0.05. No preference: intent-match@20 0.072, NDCG@20 0.0322.
+
+| pref_blend_w | intent-match@20 | NDCG@20 | NDCG loss |
+|---|---|---|---|
+| 0.0 | 0.146 | 0.0244 | 0.000 |
+| 0.3 | 0.173 | 0.0233 | 0.046 |
+| 0.6 | 0.201 | 0.0212 | 0.131 |
+| 1.0 | 0.250 | 0.0207 | 0.154 |
+| 2.0 | 0.359 | 0.0122 | 0.501 |
+
+Chosen: pref_blend_w 0.3.
 
 ### Simulation (simulated replay)
 

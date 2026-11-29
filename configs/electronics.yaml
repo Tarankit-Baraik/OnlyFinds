@@ -17,5 +17,5 @@ price_band:  # category-relative percentiles
   low: [0.0, 0.4]
   mid: [0.3, 0.7]
   high: [0.6, 1.0]
-pref_blend_w: 0.3
+pref_blend_w: 0.3  # W2 sweep keeps 0.3 (max intent-match within 5% NDCG loss); reports/Electronics/pref_blend_W2.json
 gemini: {timeout_s: 15, max_attempts: 3, max_chars: 300}

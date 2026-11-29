@@ -128,6 +128,23 @@ def section(cat: Path) -> list[str]:
             f"{cs['all_items_satisfy_rate']:.2f}; empty feeds {cs['empty_feeds']}",
             "",
         ]
+    if r := load(cat / "pref_blend_W2.json"):
+        n = r["no_preference"]
+        out += [
+            f"### Preference blend weight (W2, {r['queries']} queries, {r['parser']} specs, labels reviewed: "
+            f"{r['labels_reviewed']})",
+            "",
+            f"Rule: {r['rule']}. No preference: intent-match@20 {n['intent_match@20']:.3f}, "
+            f"NDCG@20 {n['ndcg@20']:.4f}.",
+            "",
+            "| pref_blend_w | intent-match@20 | NDCG@20 | NDCG loss |",
+            "|---|---|---|---|",
+        ]
+        out += [
+            f"| {m['pref_blend_w']} | {m['intent_match@20']:.3f} | {m['ndcg@20']:.4f} | {m['ndcg_loss']:.3f} |"
+            for m in r["sweep"]
+        ]
+        out += ["", f"Chosen: pref_blend_w {r['chosen']['pref_blend_w']}.", ""]
     if r := load(cat / "simulation.json"):
         out += [
             "### Simulation (simulated replay)",

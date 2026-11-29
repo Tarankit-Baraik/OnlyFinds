@@ -1,0 +1,94 @@
+{
+  "window": "W2",
+  "queries": 1000,
+  "labels_reviewed": false,
+  "parser": "gemini (gemini-3.5-flash-lite, prompt v2)",
+  "rule": "max intent_match@20 s.t. ndcg@20 loss vs w=0 <= 0.05",
+  "sentences_used": [
+    "r00",
+    "r01",
+    "r02",
+    "r03",
+    "r04",
+    "r05",
+    "r06",
+    "r07",
+    "r08",
+    "r09",
+    "r10",
+    "r11",
+    "r12",
+    "r13",
+    "r14",
+    "r15",
+    "r16",
+    "r17",
+    "r18",
+    "r19",
+    "r20",
+    "r21",
+    "r22",
+    "r23",
+    "r24",
+    "r25",
+    "r26",
+    "r27",
+    "r28",
+    "r29",
+    "r30",
+    "r31",
+    "r32",
+    "r33",
+    "r34"
+  ],
+  "skipped": {},
+  "no_preference": {
+    "intent_match@20": 0.0492,
+    "ndcg@20": 0.019272938991123
+  },
+  "sweep": [
+    {
+      "pref_blend_w": 0.0,
+      "intent_match@20": 0.18230000000000002,
+      "ndcg@20": 0.014058771998747267,
+      "ndcg_loss": 0.0
+    },
+    {
+      "pref_blend_w": 0.3,
+      "intent_match@20": 0.27685,
+      "ndcg@20": 0.013573600220950577,
+      "ndcg_loss": 0.03451025294669563
+    },
+    {
+      "pref_blend_w": 0.6,
+      "intent_match@20": 0.40945,
+      "ndcg@20": 0.011224682637776411,
+      "ndcg_loss": 0.2015886850731623
+    },
+    {
+      "pref_blend_w": 1.0,
+      "intent_match@20": 0.5704,
+      "ndcg@20": 0.008663304953852658,
+      "ndcg_loss": 0.38377939733110267
+    },
+    {
+      "pref_blend_w": 2.0,
+      "intent_match@20": 0.75855,
+      "ndcg@20": 0.003560847824256061,
+      "ndcg_loss": 0.7467170088131909
+    }
+  ],
+  "chosen": {
+    "pref_blend_w": 0.3,
+    "intent_match@20": 0.27685,
+    "ndcg@20": 0.013573600220950577,
+    "ndcg_loss": 0.03451025294669563
+  },
+  "provenance": {
+    "config_hash": "7bed586c02ae2ec9",
+    "bundle": "7bed586c-c4e96362",
+    "data_manifest_hash": "c4e96362e9a31898",
+    "git_commit": "fc26b08cdb3036fb37f541460485fc49b7bec17e-dirty",
+    "seed": 42
+  }
+}
