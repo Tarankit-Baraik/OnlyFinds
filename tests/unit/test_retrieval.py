@@ -48,6 +48,8 @@ def test_merge_cap_and_quota_check():
     assert merge({"a": a}, {"a": 8}, n_cand=5).idx.tolist() == [[0, 1, 2, 3, 4]]
     with pytest.raises(ValueError, match="quota"):
         merge({"a": a}, {"a": 20}, n_cand=5)
+    with pytest.raises(ValueError, match="positive quota"):
+        merge({"a": a}, {"a": 0}, n_cand=5)
 
 
 def test_retrieval_report(trained, toy_cfg, tmp_path):

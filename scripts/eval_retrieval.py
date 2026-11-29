@@ -39,7 +39,7 @@ def evaluate_retrieval(cfg: Config, ds: Dataset, sources: dict, out_dir: Path | 
         rel = np.array([np.isin(r, p) & (r >= 0) for r, p in zip(idx, q.positives, strict=True)])
         by_bucket[name] = segments(q, ds, rel, idx, {"recall@300": per_user["recall@300"]}, [300])
     loo = {s: float(candidate_recall(union([a for a in active if a != s]), q, [500])["recall@500"].mean())
-           for s in active}
+           for s in active} if len(active) > 1 else {}  # one active source: nothing to leave out
     top = {s: r[0][:, :100] for s, r in results.items()}
     names = list(top)
     overlap = {f"{a}|{b}": float(np.mean([len(np.intersect1d(x[x >= 0], y[y >= 0])) / 100

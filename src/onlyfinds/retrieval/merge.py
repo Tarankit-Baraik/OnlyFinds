@@ -16,6 +16,8 @@ class Candidates:
 def merge(results: dict[str, tuple[np.ndarray, np.ndarray]], quotas: dict[str, int], n_cand: int) -> Candidates:
     """results: source -> (idx [n, k_s], score [n, k_s]); each source contributes its top quotas[s] items."""
     names = [s for s in results if quotas.get(s, 0) > 0]
+    if not names:
+        raise ValueError(f"no source in {list(results)} has a positive quota in {quotas}")
     n = len(next(iter(results.values()))[0])
     for s in names:
         if results[s][0].shape[1] < quotas[s]:
