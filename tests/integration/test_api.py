@@ -1,0 +1,89 @@
+import shutil
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+
+from onlyfinds.api.app import create_app
+from onlyfinds.api.engine import Engine
+
+
+@pytest.fixture(scope="module")
+def engine(toy_bundle, toy_cfg):
+    return Engine(toy_bundle, toy_cfg)
+
+
+@pytest.fixture
+def db(tmp_path):
+    return create_engine(f"sqlite:///{tmp_path / 'api.db'}")
+
+
+@pytest.fixture
+def client(engine, toy_cfg, db):
+    return TestClient(create_app(toy_cfg, db, rec=engine))
+
+
+def ids(feed):
+    return [it["item_id"] for it in feed["items"]]
+
+
+def test_feed_trace_and_personas(client, engine):
+    personas = client.get("/api/v1/personas").json()
+    assert personas and personas[0]["user_id"] == "p00"
+    r = client.get("/api/v1/feed", params={"user_id": "p00", "k": 10}).json()
+    assert len(r["items"]) == 10 and r["preferences_status"] == "disabled"
+    seen = {engine.ds.item_ids[i] for i in engine.history(engine.personas["p00"])[0]}
+    assert not seen & set(ids(r))
+    trace = client.get(f"/api/v1/feed/{r['request_id']}/trace").json()
+    assert set(trace["stage_ms"]) == {"retrieve", "features", "rank", "rerank"} and trace["items"]
+    assert client.get(f"/api/v1/items/{ids(r)[0]}").json()["item_id"] == ids(r)[0]
+    assert client.get("/api/v1/models").json()["feature_version"]
+
+
+def test_click_changes_next_feed_and_hide_removes_immediately(client):
+    body = {"session_id": "s1", "user_id": "p01", "k": 10}
+    first = ids(client.post("/api/v1/feed", json=body).json())
+    assert client.post("/api/v1/events", json={"session_id": "s1", "type": "click", "item_id": first[0]}).json()["ok"]
+    second = ids(client.post("/api/v1/feed", json=body).json())
+    assert first[0] not in second and second != first
+    client.post("/api/v1/events", json={"session_id": "s1", "type": "hide", "item_id": second[0]})
+    third = ids(client.post("/api/v1/feed", json=body).json())
+    assert second[0] not in third
+
+
+def test_session_survives_restart(engine, toy_cfg, db):
+    c1 = TestClient(create_app(toy_cfg, db, rec=engine))
+    item = ids(c1.get("/api/v1/feed", params={"user_id": "p02"}).json())[0]
+    c1.post("/api/v1/feed", json={"session_id": "s2", "user_id": "p02"})
+    c1.post("/api/v1/events", json={"session_id": "s2", "type": "hide", "item_id": item})
+    c2 = TestClient(create_app(toy_cfg, db, rec=engine))  # fresh in-memory cache, same DB
+    assert item not in ids(c2.post("/api/v1/feed", json={"session_id": "s2"}).json())
+
+
+def test_error_bodies(client):
+    r = client.get("/api/v1/feed", params={"user_id": "nobody"})
+    assert r.status_code == 404 and r.json()["error"]["code"] == "not_found"
+    r = client.get("/api/v1/feed", params={"user_id": "p00", "k": 1000})
+    assert r.status_code == 422 and r.json()["error"]["code"] == "invalid_request"
+    r = client.post("/api/v1/events", json={"session_id": "bad id!", "type": "click", "item_id": "x"})
+    assert r.status_code == 422
+    r = client.post("/api/v1/events", json={"session_id": "s3", "type": "click", "item_id": "NOPE"})
+    assert r.status_code == 404
+    r = client.post("/api/v1/feed", content="x" * 20_000, headers={"content-type": "application/json"})
+    assert r.status_code == 413 and r.json()["error"]["code"] == "payload_too_large"
+
+
+def test_startup_fails_on_tampered_bundle(toy_bundle, toy_cfg, tmp_path):
+    bad = tmp_path / "bad"
+    shutil.copytree(toy_bundle, bad)
+    with open(bad / "policy.yaml", "a") as f:
+        f.write("# tampered\n")
+    with pytest.raises(RuntimeError, match="policy.yaml: sha256 mismatch"):
+        Engine(bad, toy_cfg)
+
+
+def test_no_bundle_gives_503(toy_cfg, db):
+    c = TestClient(create_app(toy_cfg, db, rec=None))
+    assert c.get("/api/v1/health").json()["engine"] == "unavailable"
+    r = c.get("/api/v1/feed", params={"user_id": "p00"})
+    assert r.status_code == 503 and r.json()["error"]["code"] == "unavailable"

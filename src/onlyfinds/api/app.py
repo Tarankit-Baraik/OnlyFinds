@@ -1,24 +1,143 @@
+"""OnlyFinds API under /api/v1. Every error body is {"error": {"code", "message"}}.
+
+The recommender engine loads from a verified artifact bundle (ONLYFINDS_BUNDLE, else
+artifacts/{category}/bundles/LATEST). No bundle: the API still serves /health and returns 503 for feeds.
+"""
+
+import json
 import logging
+import os
+import uuid
+from collections import OrderedDict
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Literal
 
-from fastapi import APIRouter, FastAPI
+import numpy as np
+from fastapi import APIRouter, FastAPI, Query, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from sqlalchemy import Engine, text
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import Engine as DbEngine
+from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
+from starlette.exceptions import HTTPException
 
+from onlyfinds.api.engine import Engine
 from onlyfinds.config import Config, load_config
-from onlyfinds.db import get_engine
+from onlyfinds.db import Base, EventRow, SessionRow, get_engine
 
 log = logging.getLogger(__name__)
+SESSION_RE = r"^[A-Za-z0-9_-]{1,64}$"
+MAX_BODY = 16_384
+TRACE_CACHE = 1_000
+CODES = {400: "bad_request", 404: "not_found", 405: "method_not_allowed", 413: "payload_too_large",
+         422: "invalid_request", 503: "unavailable"}
 
 
 def error(status: int, code: str, message: str) -> JSONResponse:
     return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}})
 
 
-def create_app(config: Config | None = None, engine: Engine | None = None) -> FastAPI:
+class FeedBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    user_id: str | None = Field(None, max_length=16, description="persona id from /personas")
+    session_id: str | None = Field(None, pattern=SESSION_RE)
+    k: int = Field(20, ge=1, le=100)
+    spec: dict | None = None  # structured preferences (P6)
+
+
+class EventBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    session_id: str = Field(pattern=SESSION_RE)
+    type: Literal["view", "click", "like", "hide", "dislike"]
+    item_id: str = Field(min_length=1, max_length=32)
+
+
+@dataclass
+class SessionState:
+    persona: str | None = None
+    history: list[int] = field(default_factory=list)  # clicked/liked items, in order
+    hidden: set[int] = field(default_factory=set)
+
+
+def bundle_path(cfg: Config) -> Path | None:
+    if env := os.environ.get("ONLYFINDS_BUNDLE"):
+        return Path(env)
+    latest = Path("artifacts") / cfg.category / "bundles" / "LATEST"
+    return latest.parent / latest.read_text().strip() if latest.exists() else None
+
+
+def create_app(config: Config | None = None, engine: DbEngine | None = None, rec: Engine | None | str = "auto",
+               reports: Path = Path("reports")) -> FastAPI:
     config = config or load_config()  # invalid config aborts startup
     engine = engine or get_engine()
+    if rec == "auto":
+        path = bundle_path(config)
+        rec = Engine(path, config) if path else None  # a tampered bundle raises here: startup fails
+    sessions: dict[str, SessionState] = {}
+    tables = []  # created lazily so a down DB fails health checks, not startup
+    traces: OrderedDict[str, dict] = OrderedDict()
     router = APIRouter(prefix="/api/v1")
+
+    def need_engine() -> Engine:
+        if rec is None:
+            raise HTTPException(503, "recommender unavailable: no artifact bundle loaded")
+        return rec
+
+    def item_idx(item_id: str) -> int:
+        idx = need_engine().index.get(item_id)
+        if idx is None:
+            raise HTTPException(404, f"unknown item {item_id}")
+        return idx
+
+    def db() -> Session:
+        if not tables:
+            Base.metadata.create_all(engine)
+            tables.append(True)
+        return Session(engine)
+
+    def session(session_id: str) -> SessionState:
+        if session_id not in sessions:  # rebuild from the DB after a restart
+            with db() as s:
+                row = s.get(SessionRow, session_id)
+                st = SessionState(persona=row.persona_id if row else None)
+                for ev in s.scalars(select(EventRow).where(EventRow.session_id == session_id).order_by(EventRow.id)):
+                    apply_event(st, ev.type, rec.index.get(ev.item_id) if rec else None)
+            sessions[session_id] = st
+        return sessions[session_id]
+
+    def apply_event(st: SessionState, kind: str, idx: int | None) -> None:
+        if idx is None:
+            return
+        if kind in ("click", "like") and idx not in st.history:
+            st.history.append(idx)
+        elif kind in ("hide", "dislike"):
+            st.hidden.add(idx)
+
+    def feed(persona: str | None, st: SessionState | None, k: int) -> dict:
+        eng = need_engine()
+        if persona is not None and persona not in eng.personas:
+            raise HTTPException(404, f"unknown persona {persona}")
+        code = eng.personas[persona] if persona else -1
+        hist, hts = eng.history(code) if code >= 0 else (np.empty(0, np.int32), np.empty(0, np.int64))
+        hidden = set()
+        if st:
+            extra = np.array([i for i in st.history if i not in set(hist.tolist())], dtype=np.int32)
+            hist = np.concatenate([hist, extra])
+            hts = np.concatenate([hts, np.full(len(extra), eng.t - 1)])  # session events count as "just before t"
+            hidden = st.hidden
+        items, trace = eng.recommend(hist, hts, hidden, k, code)
+        request_id = uuid.uuid4().hex
+        traces[request_id] = trace
+        while len(traces) > TRACE_CACHE:
+            traces.popitem(last=False)
+        scores = {a["item"]: a.get("ranker_score") for a in trace["items"]}
+        out = [eng.item(i) | {"position": p, "score": scores.get(eng.ds.item_ids[i])} for p, i in enumerate(items)]
+        return {"request_id": request_id, "user_id": persona, "items": out, "preferences_status": "disabled",
+                "stage_ms": trace["stage_ms"]}
 
     @router.get("/health")
     def health():
@@ -28,8 +147,86 @@ def create_app(config: Config | None = None, engine: Engine | None = None) -> Fa
         except SQLAlchemyError:
             log.exception("health: database check failed")
             return error(503, "db_unavailable", "database unreachable")
-        return {"status": "ok", "category": config.category}
+        return {"status": "ok", "category": config.category, "engine": "ready" if rec else "unavailable"}
+
+    @router.get("/feed")
+    def get_feed(user_id: str = Query(max_length=16), k: int = Query(20, ge=1, le=100)):
+        return feed(user_id, None, k)
+
+    @router.post("/feed")
+    def post_feed(body: FeedBody):
+        st = None
+        if body.session_id:
+            st = session(body.session_id)
+            if body.user_id and st.persona is None:  # bind the session to a persona once
+                with db() as s:
+                    row = s.get(SessionRow, body.session_id) or SessionRow(session_id=body.session_id,
+                                                                          created_at=datetime.now(UTC))
+                    row.persona_id = body.user_id
+                    s.merge(row)
+                    s.commit()
+                st.persona = body.user_id
+        return feed(st.persona if st else body.user_id, st, body.k)
+
+    @router.post("/events")
+    def post_event(body: EventBody):
+        idx = item_idx(body.item_id)
+        st = session(body.session_id)
+        with db() as s:
+            if s.get(SessionRow, body.session_id) is None:
+                s.add(SessionRow(session_id=body.session_id, created_at=datetime.now(UTC)))
+            s.add(EventRow(session_id=body.session_id, type=body.type, item_id=body.item_id,
+                           created_at=datetime.now(UTC)))
+            s.commit()
+        apply_event(st, body.type, idx)
+        return {"ok": True, "history_len": len(st.history), "hidden": len(st.hidden)}
+
+    @router.get("/feed/{request_id}/trace")
+    def get_trace(request_id: str):
+        if request_id not in traces:
+            raise HTTPException(404, f"no trace for request {request_id} (traces are kept for recent requests)")
+        return traces[request_id]
+
+    @router.get("/items/{item_id}")
+    def get_item(item_id: str):
+        return need_engine().item(item_idx(item_id))
+
+    @router.get("/personas")
+    def get_personas():
+        eng = need_engine()
+        return [{"user_id": p, "history_len": len(eng.history(c)[0])} for p, c in eng.personas.items()]
+
+    @router.get("/models")
+    def get_models():
+        eng = need_engine()
+        keys = ("version", "category", "config_hash", "schema_version", "feature_version", "git_commit")
+        return {k: eng.manifest[k] for k in keys} | {"ranker": eng.ranker.kind, "policy": eng.policy.__dict__}
+
+    @router.get("/evaluation/summary")
+    def get_evaluation():
+        out = {}
+        for f in sorted((reports / config.category).glob("*_W2.json")):
+            r = json.loads(f.read_text())
+            if "metrics" in r:
+                out[f.stem] = {m: r["metrics"][m]["mean"] for m in ("ndcg@20", "recall@20") if m in r["metrics"]}
+        return {"category": config.category, "window": "W2", "reports": out}
 
     app = FastAPI(title="OnlyFinds")
+
+    @app.middleware("http")
+    async def limit_body(request: Request, call_next):
+        if int(request.headers.get("content-length") or 0) > MAX_BODY:
+            return error(413, "payload_too_large", f"request body over {MAX_BODY} bytes")
+        return await call_next(request)
+
+    @app.exception_handler(HTTPException)
+    async def http_error(_, exc: HTTPException):
+        return error(exc.status_code, CODES.get(exc.status_code, "error"), str(exc.detail))
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(_, exc: RequestValidationError):
+        first = exc.errors()[0]
+        return error(422, "invalid_request", f"{'.'.join(map(str, first['loc']))}: {first['msg']}")
+
     app.include_router(router)
     return app

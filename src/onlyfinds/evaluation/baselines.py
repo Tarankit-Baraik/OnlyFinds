@@ -44,11 +44,13 @@ class PopSource:
     name = "pop"
 
     def __init__(self, ds: Dataset, half_life_days: float = 90):
-        self.ds, self.half_life = ds, half_life_days
+        self.ds, self.half_life, self._pop = ds, half_life_days, {}
 
     def retrieve(self, q: Queries, n: int) -> tuple[np.ndarray, np.ndarray]:
         ds = self.ds
-        pop = decayed_popularity(ds, q.t_ms, self.half_life)
+        if q.t_ms not in self._pop:  # serving reuses one t; recomputing per request costs a full pass
+            self._pop[q.t_ms] = decayed_popularity(ds, q.t_ms, self.half_life)
+        pop = self._pop[q.t_ms]
         cat = ds.item_cat[: ds.n_vocab]
         n_cat = max(len(ds.cat_names), 1)
 
