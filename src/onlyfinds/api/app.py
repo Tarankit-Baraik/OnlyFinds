@@ -18,6 +18,7 @@ from typing import Literal
 import numpy as np
 from fastapi import APIRouter, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlalchemy import Engine as DbEngine
@@ -70,6 +71,18 @@ class SessionState:
     persona: str | None = None
     history: list[int] = field(default_factory=list)  # clicked/liked items, in order
     hidden: set[int] = field(default_factory=set)
+
+
+def evaluation_summary(folder: Path) -> dict:
+    """Per-report NDCG@20/Recall@20 from reports/{category}/*_W{2,3}.json, plus the simulation report."""
+    rows = []
+    for f in sorted(folder.glob("*_W[23].json")):
+        r = json.loads(f.read_text())
+        if "metrics" in r:
+            rows.append({"name": r["name"], "window": r["window"], "n_users": r["n_users"],
+                         "ndcg20": r["metrics"]["ndcg@20"]["mean"], "recall20": r["metrics"]["recall@20"]["mean"]})
+    sim = folder / "simulation.json"
+    return {"reports": rows, "simulation": json.loads(sim.read_text()) if sim.exists() else None}
 
 
 def bundle_path(cfg: Config) -> Path | None:
@@ -232,14 +245,12 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
 
     @router.get("/evaluation/summary")
     def get_evaluation():
-        out = {}
-        for f in sorted((reports / config.category).glob("*_W2.json")):
-            r = json.loads(f.read_text())
-            if "metrics" in r:
-                out[f.stem] = {m: r["metrics"][m]["mean"] for m in ("ndcg@20", "recall@20") if m in r["metrics"]}
-        return {"category": config.category, "window": "W2", "reports": out}
+        return evaluation_summary(reports / config.category) | {"category": config.category}
 
     app = FastAPI(title="OnlyFinds")
+    origins = os.environ.get("ONLYFINDS_CORS_ORIGINS", "http://localhost:3000").split(",")
+    app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"],
+                       allow_headers=["content-type"])
 
     @app.middleware("http")
     async def limit_body(request: Request, call_next):

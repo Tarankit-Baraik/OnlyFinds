@@ -1,0 +1,1743 @@
+[
+ {
+  "text": "Wireless controller under $60",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [],
+    "hard": {
+     "max_price_usd": 60.0,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [
+     {
+      "aspect": "wireless",
+      "importance": "medium"
+     }
+    ],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Wireless controller under $60",
+    "ambiguities": [],
+    "confidence": 0.5
+   },
+   "detail": "",
+   "parser": "rule baseline (Gemini not configured)"
+  },
+  "feed": {
+   "request_id": "59b4e74c26a14da8bf9eb0d55f357c30",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B077GG9D5D",
+     "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
+     "category": "PlayStation 4",
+     "store": "PlayStation",
+     "price": 57.0,
+     "position": 0,
+     "score": 1.0368990825580857
+    },
+    {
+     "item_id": "B01N3ASPNV",
+     "title": "amFilm Tempered Glass Screen Protector for Nintendo Switch 2017 (2-Pack)",
+     "category": "Nintendo Switch",
+     "store": "amFilm",
+     "price": 8.91,
+     "position": 1,
+     "score": 1.0194789450615644
+    },
+    {
+     "item_id": "B087NN2K41",
+     "title": "Mario Kart 8 Deluxe – Booster Course Pass - Nintendo Switch [Digital Code]",
+     "category": "Game Genre of the Month",
+     "store": "Nintendo",
+     "price": 24.88,
+     "position": 2,
+     "score": 0.9682601444799481
+    },
+    {
+     "item_id": "B000N5Z2L4",
+     "title": "Xbox Live Gold: 1 Month Membership [Digital Code]",
+     "category": "Xbox Digital Content",
+     "store": "Xbox",
+     "price": 9.99,
+     "position": 3,
+     "score": 0.9589537907785551
+    },
+    {
+     "item_id": "B08N7RDR45",
+     "title": "PowerA Nintendo Switch Car Charger,USB - Nintendo Switch",
+     "category": "Nintendo Switch",
+     "store": "PowerA",
+     "price": 9.88,
+     "position": 4,
+     "score": 0.9391212177267337
+    },
+    {
+     "item_id": "B07D36WX84",
+     "title": "FastSnail Controller Charger Compatible with Nintendo Switch & OLED Model for Joycon, Charging Dock Station for Joy con and for Pro Controller with Charger Indicator and Type C Charging Cable",
+     "category": "Legacy Systems",
+     "store": "FASTSNAIL",
+     "price": 19.99,
+     "position": 5,
+     "score": 0.9401152223180016
+    },
+    {
+     "item_id": "B0BN942894",
+     "title": "BENGOO Stereo Pro Gaming Headset for PS4, PC, Xbox One Controller, Noise Cancelling Over Ear Headphones with Mic, LED Light, Bass Surround, Soft Memory Earmuffs for Laptop Mac Wii Accessory Kits",
+     "category": "PC",
+     "store": "BENGOO",
+     "price": 33.99,
+     "position": 6,
+     "score": 0.9550180312547428
+    },
+    {
+     "item_id": "B07V8YSBFG",
+     "title": "Roblox Digital Gift Code for 1,200 Robux [Redeem Worldwide - Includes Exclusive Virtual Item] [Online Game Code]",
+     "category": "Digital for the Holidays",
+     "store": "Roblox",
+     "price": 15.0,
+     "position": 7,
+     "score": 0.935906640097831
+    },
+    {
+     "item_id": "B07KRWJCQW",
+     "title": "$40 Xbox Gift Card [Digital Code]",
+     "category": "Online Game Services",
+     "store": "Xbox",
+     "price": 40.0,
+     "position": 8,
+     "score": 0.9101476346481556
+    },
+    {
+     "item_id": "B094WQR3H3",
+     "title": "Immortals Fenyx Rising - Xbox One Standard Edition",
+     "category": "Xbox One",
+     "store": "Ubisoft",
+     "price": 9.91,
+     "position": 9,
+     "score": 0.8725574639420662
+    },
+    {
+     "item_id": "B07ZJ6RY1W",
+     "title": "$45 Nintendo eShop Gift Card [Digital Code]",
+     "category": "Online Game Services",
+     "store": "Nintendo",
+     "price": 45.0,
+     "position": 10,
+     "score": 0.8826281373638777
+    },
+    {
+     "item_id": "B0BYVN9ZK2",
+     "title": "Razer Kraken Gaming Headset: Lightweight Aluminum Frame - Retractable Noise Isolating Microphone - for PC, PS4, PS5, Switch, Xbox One, Xbox Series X & S, Mobile - 3.5 mm Headphone Jack - Black/Blue",
+     "category": "PC",
+     "store": "Razer",
+     "price": 44.95,
+     "position": 11,
+     "score": 0.879443002120764
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {
+     "unknown_price": 41350,
+     "max_price_usd": 48891
+    },
+    "intent_categories": [],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 12506.63,
+    "retrieve": 10.52,
+    "features": 1.49,
+    "rank": 4.73,
+    "rerank": 2.22
+   }
+  }
+ },
+ {
+  "text": "A gaming headset with a good microphone, budget friendly",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "low",
+    "desired_attributes": [
+     {
+      "aspect": "microphone_quality",
+      "importance": "medium"
+     }
+    ],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "A gaming headset with a good microphone, budget friendly",
+    "ambiguities": [],
+    "confidence": 0.5
+   },
+   "detail": "",
+   "parser": "rule baseline (Gemini not configured)"
+  },
+  "feed": {
+   "request_id": "31e4e658ba314d798dd988a13e8c09ec",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B01N3ASPNV",
+     "title": "amFilm Tempered Glass Screen Protector for Nintendo Switch 2017 (2-Pack)",
+     "category": "Nintendo Switch",
+     "store": "amFilm",
+     "price": 8.91,
+     "position": 0,
+     "score": 1.1397236421704293
+    },
+    {
+     "item_id": "B0BN942894",
+     "title": "BENGOO Stereo Pro Gaming Headset for PS4, PC, Xbox One Controller, Noise Cancelling Over Ear Headphones with Mic, LED Light, Bass Surround, Soft Memory Earmuffs for Laptop Mac Wii Accessory Kits",
+     "category": "PC",
+     "store": "BENGOO",
+     "price": 33.99,
+     "position": 1,
+     "score": 1.0907723039015855
+    },
+    {
+     "item_id": "B000N5Z2L4",
+     "title": "Xbox Live Gold: 1 Month Membership [Digital Code]",
+     "category": "Xbox Digital Content",
+     "store": "Xbox",
+     "price": 9.99,
+     "position": 2,
+     "score": 1.0682326034613951
+    },
+    {
+     "item_id": "B094WQR3H3",
+     "title": "Immortals Fenyx Rising - Xbox One Standard Edition",
+     "category": "Xbox One",
+     "store": "Ubisoft",
+     "price": 9.91,
+     "position": 3,
+     "score": 1.0303906103438154
+    },
+    {
+     "item_id": "B087NN2K41",
+     "title": "Mario Kart 8 Deluxe – Booster Course Pass - Nintendo Switch [Digital Code]",
+     "category": "Game Genre of the Month",
+     "store": "Nintendo",
+     "price": 24.88,
+     "position": 4,
+     "score": 1.0401504893083857
+    },
+    {
+     "item_id": "B07V8YSBFG",
+     "title": "Roblox Digital Gift Code for 1,200 Robux [Redeem Worldwide - Includes Exclusive Virtual Item] [Online Game Code]",
+     "category": "Digital for the Holidays",
+     "store": "Roblox",
+     "price": 15.0,
+     "position": 5,
+     "score": 1.043327996097478
+    },
+    {
+     "item_id": "B07D36WX84",
+     "title": "FastSnail Controller Charger Compatible with Nintendo Switch & OLED Model for Joycon, Charging Dock Station for Joy con and for Pro Controller with Charger Indicator and Type C Charging Cable",
+     "category": "Legacy Systems",
+     "store": "FASTSNAIL",
+     "price": 19.99,
+     "position": 6,
+     "score": 1.0266164090720815
+    },
+    {
+     "item_id": "B08N7RDR45",
+     "title": "PowerA Nintendo Switch Car Charger,USB - Nintendo Switch",
+     "category": "Nintendo Switch",
+     "store": "PowerA",
+     "price": 9.88,
+     "position": 7,
+     "score": 1.023538324127654
+    },
+    {
+     "item_id": "B0BYVN9ZK2",
+     "title": "Razer Kraken Gaming Headset: Lightweight Aluminum Frame - Retractable Noise Isolating Microphone - for PC, PS4, PS5, Switch, Xbox One, Xbox Series X & S, Mobile - 3.5 mm Headphone Jack - Black/Blue",
+     "category": "PC",
+     "store": "Razer",
+     "price": 44.95,
+     "position": 8,
+     "score": 1.0279827442450087
+    },
+    {
+     "item_id": "B077GG9D5D",
+     "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
+     "category": "PlayStation 4",
+     "store": "PlayStation",
+     "price": 57.0,
+     "position": 9,
+     "score": 1.02960695272367
+    },
+    {
+     "item_id": "B08LT6PT1X",
+     "title": "Xbox Elite Wireless Controller Series 2 – Black",
+     "category": "Xbox One",
+     "store": "Microsoft",
+     "price": 144.99,
+     "position": 10,
+     "score": 1.0217470262925512
+    },
+    {
+     "item_id": "B0883P3VSH",
+     "title": "Turtle Beach Recon 50 Xbox Gaming Headset for Xbox Series X/ S, Xbox One, PS5, PS4, PlayStation, Nintendo Switch, Mobile & PC with 3.5mm - Removable Mic, 40mm Speakers - Black",
+     "category": "Legacy Systems",
+     "store": "Turtle Beach",
+     "price": 24.95,
+     "position": 11,
+     "score": 0.9827038056583277
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {},
+    "intent_categories": [],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 228.68,
+    "retrieve": 9.35,
+    "features": 1.1,
+    "rank": 4.21,
+    "rerank": 1.71
+   }
+  }
+ },
+ {
+  "text": "Racing wheel with pedals for PlayStation",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [
+      "PlayStation",
+      "Playstation"
+     ],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Racing wheel with pedals for PlayStation",
+    "ambiguities": [],
+    "confidence": 0.5
+   },
+   "detail": "",
+   "parser": "rule baseline (Gemini not configured)"
+  },
+  "feed": {
+   "request_id": "4e533df11ebe446d9365bbbd133a198a",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B077GG9D5D",
+     "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
+     "category": "PlayStation 4",
+     "store": "PlayStation",
+     "price": 57.0,
+     "position": 0,
+     "score": 1.1122552454471588
+    },
+    {
+     "item_id": "B0BL65X86R",
+     "title": "$25 PlayStation Store Gift Card [Digital Code]",
+     "category": "Online Game Services",
+     "store": "PlayStation",
+     "price": 25.0,
+     "position": 1,
+     "score": 0.8520275065093608
+    },
+    {
+     "item_id": "B07WLT1C27",
+     "title": "Marvel's Spider-Man: Game of The Year Edition - PlayStation 4",
+     "category": "PlayStation 4",
+     "store": "PlayStation",
+     "price": 34.88,
+     "position": 2,
+     "score": 0.39591165823507135
+    },
+    {
+     "item_id": "B004RMK5QG",
+     "title": "PlayStation Plus: 12 Month Membership [Digital Code]",
+     "category": "Online Game Services",
+     "store": "PlayStation",
+     "price": null,
+     "position": 3,
+     "score": 0.35083603149371617
+    },
+    {
+     "item_id": "B08FC5L3RG",
+     "title": "PlayStation 5 Console",
+     "category": "PlayStation 5",
+     "store": "PlayStation",
+     "price": 448.19,
+     "position": 4,
+     "score": 0.2673872354380087
+    },
+    {
+     "item_id": "B07PZ8NZSZ",
+     "title": "PlayStation 4 Pro 1TB Console",
+     "category": "PlayStation 4",
+     "store": "PlayStation",
+     "price": null,
+     "position": 5,
+     "score": 0.15323230731786575
+    },
+    {
+     "item_id": "B01GY35W22",
+     "title": "Marvel’s Spider-Man - PlayStation 4",
+     "category": "PlayStation 4",
+     "store": "PlayStation",
+     "price": 16.93,
+     "position": 6,
+     "score": 0.05100737139582634
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {
+     "brands_include": 86959
+    },
+    "intent_categories": [],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 295.58,
+    "retrieve": 14.83,
+    "features": 2.39,
+    "rank": 5.59,
+    "rerank": 0.73
+   }
+  }
+ },
+ {
+  "text": "Nintendo Switch games for kids",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [
+      "NINTENDO",
+      "Nintendo",
+      "Nintendo Switch",
+      "Switch"
+     ],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Nintendo Switch games for kids",
+    "ambiguities": [],
+    "confidence": 0.5
+   },
+   "detail": "",
+   "parser": "rule baseline (Gemini not configured)"
+  },
+  "feed": {
+   "request_id": "586543b57c024fd09d50e316e333e2bf",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B08JHZHWZ3",
+     "title": "Super Mario 3D All-Stars - Nintendo Switch, 175 pieces",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": null,
+     "position": 0,
+     "score": 1.1346826367816467
+    },
+    {
+     "item_id": "B087NN2K41",
+     "title": "Mario Kart 8 Deluxe – Booster Course Pass - Nintendo Switch [Digital Code]",
+     "category": "Game Genre of the Month",
+     "store": "Nintendo",
+     "price": 24.88,
+     "position": 1,
+     "score": 1.1022241786122322
+    },
+    {
+     "item_id": "B07HTFD1SG",
+     "title": "Nintendo Animal Crossing: New Horizons - Nintendo Switch (European Version)",
+     "category": "Nintendo Switch",
+     "store": "Switch",
+     "price": 48.31,
+     "position": 2,
+     "score": 0.572811668223169
+    },
+    {
+     "item_id": "B087NNPYP3",
+     "title": "The Legend of Zelda: Breath of the Wild Master Edition - Nintendo Switch",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": null,
+     "position": 3,
+     "score": 1.072506268152744
+    },
+    {
+     "item_id": "B07V3G6C1F",
+     "title": "Nintendo Switch Lite - Yellow",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": 197.49,
+     "position": 4,
+     "score": 1.0468431088791768
+    },
+    {
+     "item_id": "B08KB652Q2",
+     "title": "Nintendo Switch w/ Neon Blue & Neon Red Joy-Con + Mario Kart 8 Deluxe (Full Game Download) + 3 Month Online Individual Membership",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": 333.98,
+     "position": 5,
+     "score": 1.0310155149586404
+    },
+    {
+     "item_id": "B08D3XL1KF",
+     "title": "Super Smash Bros. Ultimate: Challenger Pack 2 - [Switch Digital Code]",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": 5.99,
+     "position": 6,
+     "score": 1.045206950859434
+    },
+    {
+     "item_id": "B0892HRCST",
+     "title": "Paper Mario: The Origami King - Nintendo Switch",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": 49.0,
+     "position": 7,
+     "score": 1.0168182298738189
+    },
+    {
+     "item_id": "B08N7VJBH6",
+     "title": "Super Mario Maker 2 - Nintendo Switch",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": 49.94,
+     "position": 8,
+     "score": 1.012505683865737
+    },
+    {
+     "item_id": "B07ZJ6RY1W",
+     "title": "$45 Nintendo eShop Gift Card [Digital Code]",
+     "category": "Online Game Services",
+     "store": "Nintendo",
+     "price": 45.0,
+     "position": 9,
+     "score": 1.0141499832516323
+    },
+    {
+     "item_id": "B07V3T7WF1",
+     "title": "Nintendo Switch Lite - Blue with SanDisk 128GB microSDXC Card, Licensed for Nintendo Switch",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": 212.92,
+     "position": 10,
+     "score": 0.9759630302318888
+    },
+    {
+     "item_id": "B077TB64KB",
+     "title": "Xenoblade Chronicles 2 - Expansion Pass - Nintendo Switch [Digital Code]",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": 29.88,
+     "position": 11,
+     "score": 0.9510453771312408
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {
+     "brands_include": 84798
+    },
+    "intent_categories": [],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 302.88,
+    "retrieve": 15.7,
+    "features": 2.5,
+    "rank": 5.51,
+    "rerank": 1.29
+   }
+  }
+ },
+ {
+  "text": "Premium mechanical keyboard",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "high",
+    "desired_attributes": [],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Premium mechanical keyboard",
+    "ambiguities": [],
+    "confidence": 0.5
+   },
+   "detail": "",
+   "parser": "rule baseline (Gemini not configured)"
+  },
+  "feed": {
+   "request_id": "b2fbde181c3e40d5852020d2ed078221",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B08LT6PT1X",
+     "title": "Xbox Elite Wireless Controller Series 2 – Black",
+     "category": "Xbox One",
+     "store": "Microsoft",
+     "price": 144.99,
+     "position": 0,
+     "score": 1.126229484124433
+    },
+    {
+     "item_id": "B077GG9D5D",
+     "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
+     "category": "PlayStation 4",
+     "store": "PlayStation",
+     "price": 57.0,
+     "position": 1,
+     "score": 1.102321083158937
+    },
+    {
+     "item_id": "B0BN942894",
+     "title": "BENGOO Stereo Pro Gaming Headset for PS4, PC, Xbox One Controller, Noise Cancelling Over Ear Headphones with Mic, LED Light, Bass Surround, Soft Memory Earmuffs for Laptop Mac Wii Accessory Kits",
+     "category": "PC",
+     "store": "BENGOO",
+     "price": 33.99,
+     "position": 2,
+     "score": 1.0782402364343802
+    },
+    {
+     "item_id": "B01N3ASPNV",
+     "title": "amFilm Tempered Glass Screen Protector for Nintendo Switch 2017 (2-Pack)",
+     "category": "Nintendo Switch",
+     "store": "amFilm",
+     "price": 8.91,
+     "position": 3,
+     "score": 1.0627036690711975
+    },
+    {
+     "item_id": "B0823F9NB8",
+     "title": "Hori Nintendo Switch D-Pad Controller (L) (Pokemon: Black & Gold Pikachu) By & PowerA Pokemon Joy-Con Comfort Grip for Nintendo Switch - Pikachu, Works with Nintendo Switch Lite - Nintendo Switch",
+     "category": null,
+     "store": "HORI",
+     "price": 37.98,
+     "position": 4,
+     "score": 1.0052576996109994
+    },
+    {
+     "item_id": "B0BYVN9ZK2",
+     "title": "Razer Kraken Gaming Headset: Lightweight Aluminum Frame - Retractable Noise Isolating Microphone - for PC, PS4, PS5, Switch, Xbox One, Xbox Series X & S, Mobile - 3.5 mm Headphone Jack - Black/Blue",
+     "category": "PC",
+     "store": "Razer",
+     "price": 44.95,
+     "position": 5,
+     "score": 1.0115225163207773
+    },
+    {
+     "item_id": "B07V3G6C1F",
+     "title": "Nintendo Switch Lite - Yellow",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": 197.49,
+     "position": 6,
+     "score": 0.9948607736832639
+    },
+    {
+     "item_id": "B07KRWJCQW",
+     "title": "$40 Xbox Gift Card [Digital Code]",
+     "category": "Online Game Services",
+     "store": "Xbox",
+     "price": 40.0,
+     "position": 7,
+     "score": 0.9943015102713807
+    },
+    {
+     "item_id": "B07ZJ6RY1W",
+     "title": "$45 Nintendo eShop Gift Card [Digital Code]",
+     "category": "Online Game Services",
+     "store": "Nintendo",
+     "price": 45.0,
+     "position": 8,
+     "score": 0.9834288138345358
+    },
+    {
+     "item_id": "B07V8YSBFG",
+     "title": "Roblox Digital Gift Code for 1,200 Robux [Redeem Worldwide - Includes Exclusive Virtual Item] [Online Game Code]",
+     "category": "Digital for the Holidays",
+     "store": "Roblox",
+     "price": 15.0,
+     "position": 9,
+     "score": 0.9660486949414412
+    },
+    {
+     "item_id": "B094Y1G4F4",
+     "title": "PowerA Enhanced - Seafoam Fade, Gamepad, Wired Video Game Controller, Gaming Controller, Xbox Series X|S, Xbox One (Only at Amazon)",
+     "category": "Xbox One",
+     "store": "PowerA",
+     "price": 37.99,
+     "position": 10,
+     "score": 0.9342654998178281
+    },
+    {
+     "item_id": "B000N5Z2L4",
+     "title": "Xbox Live Gold: 1 Month Membership [Digital Code]",
+     "category": "Xbox Digital Content",
+     "store": "Xbox",
+     "price": 9.99,
+     "position": 11,
+     "score": 0.9498004610253321
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {},
+    "intent_categories": [],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 303.89,
+    "retrieve": 19.02,
+    "features": 2.21,
+    "rank": 6.33,
+    "rerank": 7.2
+   }
+  }
+ },
+ {
+  "text": "Portable charger for travel, at least 4 stars",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": 4.0,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [
+     {
+      "aspect": "portability",
+      "importance": "medium"
+     }
+    ],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Portable charger for travel, at least 4 stars",
+    "ambiguities": [],
+    "confidence": 0.5
+   },
+   "detail": "",
+   "parser": "rule baseline (Gemini not configured)"
+  },
+  "feed": {
+   "request_id": "4d224c66bf9e47c6ade23ced91ec138c",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B01N3ASPNV",
+     "title": "amFilm Tempered Glass Screen Protector for Nintendo Switch 2017 (2-Pack)",
+     "category": "Nintendo Switch",
+     "store": "amFilm",
+     "price": 8.91,
+     "position": 0,
+     "score": 1.0461561232805252
+    },
+    {
+     "item_id": "B07D36WX84",
+     "title": "FastSnail Controller Charger Compatible with Nintendo Switch & OLED Model for Joycon, Charging Dock Station for Joy con and for Pro Controller with Charger Indicator and Type C Charging Cable",
+     "category": "Legacy Systems",
+     "store": "FASTSNAIL",
+     "price": 19.99,
+     "position": 1,
+     "score": 0.9954603450398908
+    },
+    {
+     "item_id": "B08JHZHWZ3",
+     "title": "Super Mario 3D All-Stars - Nintendo Switch, 175 pieces",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": null,
+     "position": 2,
+     "score": 0.9850434593761708
+    },
+    {
+     "item_id": "B087NN2K41",
+     "title": "Mario Kart 8 Deluxe – Booster Course Pass - Nintendo Switch [Digital Code]",
+     "category": "Game Genre of the Month",
+     "store": "Nintendo",
+     "price": 24.88,
+     "position": 3,
+     "score": 0.9648884033515077
+    },
+    {
+     "item_id": "B0BN942894",
+     "title": "BENGOO Stereo Pro Gaming Headset for PS4, PC, Xbox One Controller, Noise Cancelling Over Ear Headphones with Mic, LED Light, Bass Surround, Soft Memory Earmuffs for Laptop Mac Wii Accessory Kits",
+     "category": "PC",
+     "store": "BENGOO",
+     "price": 33.99,
+     "position": 4,
+     "score": 0.9565848325124029
+    },
+    {
+     "item_id": "B07KYHBVYH",
+     "title": "FastSnail Charging Dock Compatible with Nintendo Switch for Joy Con & OLED Model Controller with Lamppost LED Indication, Charger Stand Station with Charging Cable",
+     "category": "Legacy Systems",
+     "store": "FASTSNAIL",
+     "price": 19.99,
+     "position": 5,
+     "score": 0.9061586551740818
+    },
+    {
+     "item_id": "B094WQR3H3",
+     "title": "Immortals Fenyx Rising - Xbox One Standard Edition",
+     "category": "Xbox One",
+     "store": "Ubisoft",
+     "price": 9.91,
+     "position": 6,
+     "score": 0.8866609083350653
+    },
+    {
+     "item_id": "B0BL65X86R",
+     "title": "$25 PlayStation Store Gift Card [Digital Code]",
+     "category": "Online Game Services",
+     "store": "PlayStation",
+     "price": 25.0,
+     "position": 7,
+     "score": 0.8167078933917098
+    },
+    {
+     "item_id": "B07ZGJB3WG",
+     "title": "Xbox Game Pass Ultimate: 3 Month Membership [Digital Code]",
+     "category": "Online Game Services",
+     "store": "Xbox",
+     "price": 41.66,
+     "position": 8,
+     "score": 0.7771335326285829
+    },
+    {
+     "item_id": "B0086VPUHI",
+     "title": "Grand Theft Auto V: Premium Edition - Xbox One [Digital Code]",
+     "category": "Xbox One",
+     "store": "Rockstar Games",
+     "price": 15.0,
+     "position": 9,
+     "score": 0.7275932567036771
+    },
+    {
+     "item_id": "B07BY1MB34",
+     "title": "Spyro Reignited Trilogy - PlayStation 4",
+     "category": "PlayStation 4",
+     "store": "ACTIVISION",
+     "price": 24.99,
+     "position": 10,
+     "score": 0.6594873643600699
+    },
+    {
+     "item_id": "B07V5CFMY4",
+     "title": "8Bitdo Sn30 Pro+ Bluetooth Controller Wireless Gamepad for Switch, PC, macOS, Android, Steam and Raspberry Pi (G Classic Edition)",
+     "category": "Mac",
+     "store": "8Bitdo",
+     "price": null,
+     "position": 11,
+     "score": 0.6493696738058595
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {
+     "min_avg_rating": 39066
+    },
+    "intent_categories": [],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 262.59,
+    "retrieve": 9.76,
+    "features": 1.26,
+    "rank": 4.13,
+    "rerank": 1.44
+   }
+  }
+ },
+ {
+  "text": "Comfortable headphones for long sessions",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [
+     {
+      "aspect": "comfort",
+      "importance": "medium"
+     }
+    ],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Comfortable headphones for long sessions",
+    "ambiguities": [],
+    "confidence": 0.5
+   },
+   "detail": "",
+   "parser": "rule baseline (Gemini not configured)"
+  },
+  "feed": {
+   "request_id": "13b5f18d65cb4b6bade74b98e68b0599",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B01N3ASPNV",
+     "title": "amFilm Tempered Glass Screen Protector for Nintendo Switch 2017 (2-Pack)",
+     "category": "Nintendo Switch",
+     "store": "amFilm",
+     "price": 8.91,
+     "position": 0,
+     "score": 1.0192302409559488
+    },
+    {
+     "item_id": "B0BN942894",
+     "title": "BENGOO Stereo Pro Gaming Headset for PS4, PC, Xbox One Controller, Noise Cancelling Over Ear Headphones with Mic, LED Light, Bass Surround, Soft Memory Earmuffs for Laptop Mac Wii Accessory Kits",
+     "category": "PC",
+     "store": "BENGOO",
+     "price": 33.99,
+     "position": 1,
+     "score": 1.0204859107359971
+    },
+    {
+     "item_id": "B08LT6PT1X",
+     "title": "Xbox Elite Wireless Controller Series 2 – Black",
+     "category": "Xbox One",
+     "store": "Microsoft",
+     "price": 144.99,
+     "position": 2,
+     "score": 0.9871757623534089
+    },
+    {
+     "item_id": "B077GG9D5D",
+     "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
+     "category": "PlayStation 4",
+     "store": "PlayStation",
+     "price": 57.0,
+     "position": 3,
+     "score": 0.9862351151375054
+    },
+    {
+     "item_id": "B0BYVN9ZK2",
+     "title": "Razer Kraken Gaming Headset: Lightweight Aluminum Frame - Retractable Noise Isolating Microphone - for PC, PS4, PS5, Switch, Xbox One, Xbox Series X & S, Mobile - 3.5 mm Headphone Jack - Black/Blue",
+     "category": "PC",
+     "store": "Razer",
+     "price": 44.95,
+     "position": 4,
+     "score": 0.9658089008612196
+    },
+    {
+     "item_id": "B08N7RDR45",
+     "title": "PowerA Nintendo Switch Car Charger,USB - Nintendo Switch",
+     "category": "Nintendo Switch",
+     "store": "PowerA",
+     "price": 9.88,
+     "position": 5,
+     "score": 0.9203811666767396
+    },
+    {
+     "item_id": "B000N5Z2L4",
+     "title": "Xbox Live Gold: 1 Month Membership [Digital Code]",
+     "category": "Xbox Digital Content",
+     "store": "Xbox",
+     "price": 9.99,
+     "position": 6,
+     "score": 0.9266272296168908
+    },
+    {
+     "item_id": "B0883P3VSH",
+     "title": "Turtle Beach Recon 50 Xbox Gaming Headset for Xbox Series X/ S, Xbox One, PS5, PS4, PlayStation, Nintendo Switch, Mobile & PC with 3.5mm - Removable Mic, 40mm Speakers - Black",
+     "category": "Legacy Systems",
+     "store": "Turtle Beach",
+     "price": 24.95,
+     "position": 7,
+     "score": 0.9219980619282595
+    },
+    {
+     "item_id": "B07V8YSBFG",
+     "title": "Roblox Digital Gift Code for 1,200 Robux [Redeem Worldwide - Includes Exclusive Virtual Item] [Online Game Code]",
+     "category": "Digital for the Holidays",
+     "store": "Roblox",
+     "price": 15.0,
+     "position": 8,
+     "score": 0.9193338045477596
+    },
+    {
+     "item_id": "B087NN2K41",
+     "title": "Mario Kart 8 Deluxe – Booster Course Pass - Nintendo Switch [Digital Code]",
+     "category": "Game Genre of the Month",
+     "store": "Nintendo",
+     "price": 24.88,
+     "position": 9,
+     "score": 0.9070727678243803
+    },
+    {
+     "item_id": "B07D36WX84",
+     "title": "FastSnail Controller Charger Compatible with Nintendo Switch & OLED Model for Joycon, Charging Dock Station for Joy con and for Pro Controller with Charger Indicator and Type C Charging Cable",
+     "category": "Legacy Systems",
+     "store": "FASTSNAIL",
+     "price": 19.99,
+     "position": 10,
+     "score": 0.8961837582526606
+    },
+    {
+     "item_id": "B094WQR3H3",
+     "title": "Immortals Fenyx Rising - Xbox One Standard Edition",
+     "category": "Xbox One",
+     "store": "Ubisoft",
+     "price": 9.91,
+     "position": 11,
+     "score": 0.8872756911283746
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {},
+    "intent_categories": [],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 329.18,
+    "retrieve": 14.38,
+    "features": 1.91,
+    "rank": 5.5,
+    "rerank": 5.69
+   }
+  }
+ },
+ {
+  "text": "Anything but Sony, a fast SSD under $120",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [],
+    "hard": {
+     "max_price_usd": 120.0,
+     "min_avg_rating": null,
+     "brands_include": [
+      "SONY",
+      "Sony"
+     ],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Anything but Sony, a fast SSD under $120",
+    "ambiguities": [],
+    "confidence": 0.5
+   },
+   "detail": "",
+   "parser": "rule baseline (Gemini not configured)"
+  },
+  "feed": {
+   "request_id": "9d25a4860ebb4f6283a61538c851416c",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B0007V46JI",
+     "title": "PSP Portable Memory 32MB",
+     "category": "Legacy Systems",
+     "store": "Sony",
+     "price": 9.02,
+     "position": 0,
+     "score": 1.1353826075792313
+    },
+    {
+     "item_id": "B00005MA97",
+     "title": "Sony Playstation Memory Card",
+     "category": "Legacy Systems",
+     "store": "Sony",
+     "price": 29.98,
+     "position": 1,
+     "score": 0.18723100689845104
+    },
+    {
+     "item_id": "B002L2V8LA",
+     "title": "4 GB Sony PRO DUO (Mark 2) Memory Stick for PSP",
+     "category": "Legacy Systems",
+     "store": "Sony",
+     "price": 25.96,
+     "position": 2,
+     "score": 0.14871015244132565
+    },
+    {
+     "item_id": "B00000PLUW",
+     "title": "Playstation (1) Video Game Console",
+     "category": "Legacy Systems",
+     "store": "Sony",
+     "price": 74.97,
+     "position": 3,
+     "score": 0.12137142568826675
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {
+     "unknown_price": 41350,
+     "max_price_usd": 44452,
+     "brands_include": 42646
+    },
+    "intent_categories": [],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 233.43,
+    "retrieve": 26.87,
+    "features": 6.04,
+    "rank": 6.58,
+    "rerank": 0.44
+   }
+  }
+ },
+ {
+  "text": "Cheap accessories for Xbox",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [
+      "Xbox"
+     ],
+     "brands_exclude": []
+    },
+    "price_preference": "low",
+    "desired_attributes": [],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Cheap accessories for Xbox",
+    "ambiguities": [],
+    "confidence": 0.5
+   },
+   "detail": "",
+   "parser": "rule baseline (Gemini not configured)"
+  },
+  "feed": {
+   "request_id": "021bf58035324d86b8b8227105c763dc",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B000N5Z2L4",
+     "title": "Xbox Live Gold: 1 Month Membership [Digital Code]",
+     "category": "Xbox Digital Content",
+     "store": "Xbox",
+     "price": 9.99,
+     "position": 0,
+     "score": 1.2376942396163941
+    },
+    {
+     "item_id": "B07KRWJCQW",
+     "title": "$40 Xbox Gift Card [Digital Code]",
+     "category": "Online Game Services",
+     "store": "Xbox",
+     "price": 40.0,
+     "position": 1,
+     "score": 1.0606377491081003
+    },
+    {
+     "item_id": "B0C1K1R6HK",
+     "title": "Xbox Series X",
+     "category": "Legacy Systems",
+     "store": "Xbox",
+     "price": 499.99,
+     "position": 2,
+     "score": 0.9721137045236234
+    },
+    {
+     "item_id": "B07ZGJB3WG",
+     "title": "Xbox Game Pass Ultimate: 3 Month Membership [Digital Code]",
+     "category": "Online Game Services",
+     "store": "Xbox",
+     "price": 41.66,
+     "position": 3,
+     "score": 0.944494990271871
+    },
+    {
+     "item_id": "B01GW3H3U8",
+     "title": "Xbox Wireless Controller – White",
+     "category": "Xbox One",
+     "store": "Xbox",
+     "price": 63.3,
+     "position": 4,
+     "score": 0.37953256674681396
+    },
+    {
+     "item_id": "B01GY35T4S",
+     "title": "Xbox One S 1TB Console - NBA 2K20 Bundle - [DISCONTINUED]",
+     "category": "Xbox One",
+     "store": "Xbox",
+     "price": 275.0,
+     "position": 5,
+     "score": 0.26416846518379866
+    },
+    {
+     "item_id": "B07GHWHFR5",
+     "title": "Xbox Wireless Controller – Grey And Blue",
+     "category": "Xbox One",
+     "store": "Xbox",
+     "price": 59.0,
+     "position": 6,
+     "score": 0.21855665133705277
+    },
+    {
+     "item_id": "B00OEA4ADU",
+     "title": "Xbox 360 4GB System Console with Peggle 2 Bundle",
+     "category": "Legacy Systems",
+     "store": "Xbox",
+     "price": 229.99,
+     "position": 7,
+     "score": 0.1675780564546585
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {
+     "brands_include": 87435
+    },
+    "intent_categories": [],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 291.63,
+    "retrieve": 21.01,
+    "features": 2.65,
+    "rank": 5.52,
+    "rerank": 0.68
+   }
+  }
+ },
+ {
+  "text": "Durable carrying case",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [
+     {
+      "aspect": "durability",
+      "importance": "medium"
+     }
+    ],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Durable carrying case",
+    "ambiguities": [],
+    "confidence": 0.5
+   },
+   "detail": "",
+   "parser": "rule baseline (Gemini not configured)"
+  },
+  "feed": {
+   "request_id": "29a30e6630614daf8bee62c7cd7df60b",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B01N3ASPNV",
+     "title": "amFilm Tempered Glass Screen Protector for Nintendo Switch 2017 (2-Pack)",
+     "category": "Nintendo Switch",
+     "store": "amFilm",
+     "price": 8.91,
+     "position": 0,
+     "score": 1.0684466361999512
+    },
+    {
+     "item_id": "B091T4Y9WT",
+     "title": "Fintie Carrying Case for Nintendo Switch OLED Model 2021/Switch 2017, [Shockproof] Hard Shell Protective Cover Travel Bag w/10 Game Card Slots for Switch Console Joy-Con & Accessories, Black",
+     "category": "Nintendo Switch",
+     "store": "Fintie",
+     "price": 19.99,
+     "position": 1,
+     "score": 0.972759431029386
+    },
+    {
+     "item_id": "B08LT6PT1X",
+     "title": "Xbox Elite Wireless Controller Series 2 – Black",
+     "category": "Xbox One",
+     "store": "Microsoft",
+     "price": 144.99,
+     "position": 2,
+     "score": 0.9795155919190088
+    },
+    {
+     "item_id": "B077GG9D5D",
+     "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
+     "category": "PlayStation 4",
+     "store": "PlayStation",
+     "price": 57.0,
+     "position": 3,
+     "score": 0.9805030055432534
+    },
+    {
+     "item_id": "B087NN2K41",
+     "title": "Mario Kart 8 Deluxe – Booster Course Pass - Nintendo Switch [Digital Code]",
+     "category": "Game Genre of the Month",
+     "store": "Nintendo",
+     "price": 24.88,
+     "position": 4,
+     "score": 0.9509932022451731
+    },
+    {
+     "item_id": "B0BN942894",
+     "title": "BENGOO Stereo Pro Gaming Headset for PS4, PC, Xbox One Controller, Noise Cancelling Over Ear Headphones with Mic, LED Light, Bass Surround, Soft Memory Earmuffs for Laptop Mac Wii Accessory Kits",
+     "category": "PC",
+     "store": "BENGOO",
+     "price": 33.99,
+     "position": 5,
+     "score": 0.9413918774821337
+    },
+    {
+     "item_id": "B094WQR3H3",
+     "title": "Immortals Fenyx Rising - Xbox One Standard Edition",
+     "category": "Xbox One",
+     "store": "Ubisoft",
+     "price": 9.91,
+     "position": 6,
+     "score": 0.9135190663191871
+    },
+    {
+     "item_id": "B07D36WX84",
+     "title": "FastSnail Controller Charger Compatible with Nintendo Switch & OLED Model for Joycon, Charging Dock Station for Joy con and for Pro Controller with Charger Indicator and Type C Charging Cable",
+     "category": "Legacy Systems",
+     "store": "FASTSNAIL",
+     "price": 19.99,
+     "position": 7,
+     "score": 0.9204306356111558
+    },
+    {
+     "item_id": "B000N5Z2L4",
+     "title": "Xbox Live Gold: 1 Month Membership [Digital Code]",
+     "category": "Xbox Digital Content",
+     "store": "Xbox",
+     "price": 9.99,
+     "position": 8,
+     "score": 0.9212824390708818
+    },
+    {
+     "item_id": "B0CB8LZT7K",
+     "title": "Daydayup Switch Carrying Case Compatible with Nintendo Switch/Switch OLED, with 20 Games Cartridges Protective Hard Shell Travel Carrying Case Pouch for Console & Accessories, Black",
+     "category": "Legacy Systems",
+     "store": "daydayup",
+     "price": 21.99,
+     "position": 9,
+     "score": 0.91314781978714
+    },
+    {
+     "item_id": "B07V8YSBFG",
+     "title": "Roblox Digital Gift Code for 1,200 Robux [Redeem Worldwide - Includes Exclusive Virtual Item] [Online Game Code]",
+     "category": "Digital for the Holidays",
+     "store": "Roblox",
+     "price": 15.0,
+     "position": 10,
+     "score": 0.9150732063003357
+    },
+    {
+     "item_id": "B0BYVN9ZK2",
+     "title": "Razer Kraken Gaming Headset: Lightweight Aluminum Frame - Retractable Noise Isolating Microphone - for PC, PS4, PS5, Switch, Xbox One, Xbox Series X & S, Mobile - 3.5 mm Headphone Jack - Black/Blue",
+     "category": "PC",
+     "store": "Razer",
+     "price": 44.95,
+     "position": 11,
+     "score": 0.9092276117345441
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {},
+    "intent_categories": [],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 265.3,
+    "retrieve": 21.86,
+    "features": 2.41,
+    "rank": 6.26,
+    "rerank": 2.72
+   }
+  }
+ },
+ {
+  "text": "Something nice for my brother",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Something nice for my brother",
+    "ambiguities": [],
+    "confidence": 0.5
+   },
+   "detail": "",
+   "parser": "rule baseline (Gemini not configured)"
+  },
+  "feed": {
+   "request_id": "cf2e0b2d1a17469186bae0f52bb8bd88",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B01N3ASPNV",
+     "title": "amFilm Tempered Glass Screen Protector for Nintendo Switch 2017 (2-Pack)",
+     "category": "Nintendo Switch",
+     "store": "amFilm",
+     "price": 8.91,
+     "position": 0,
+     "score": 1.0167966894805431
+    },
+    {
+     "item_id": "B08LT6PT1X",
+     "title": "Xbox Elite Wireless Controller Series 2 – Black",
+     "category": "Xbox One",
+     "store": "Microsoft",
+     "price": 144.99,
+     "position": 1,
+     "score": 0.9756982213327328
+    },
+    {
+     "item_id": "B08JHZHWZ3",
+     "title": "Super Mario 3D All-Stars - Nintendo Switch, 175 pieces",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": null,
+     "position": 2,
+     "score": 0.9569816633964325
+    },
+    {
+     "item_id": "B077GG9D5D",
+     "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
+     "category": "PlayStation 4",
+     "store": "PlayStation",
+     "price": 57.0,
+     "position": 3,
+     "score": 0.9620161797963634
+    },
+    {
+     "item_id": "B07V8YSBFG",
+     "title": "Roblox Digital Gift Code for 1,200 Robux [Redeem Worldwide - Includes Exclusive Virtual Item] [Online Game Code]",
+     "category": "Digital for the Holidays",
+     "store": "Roblox",
+     "price": 15.0,
+     "position": 4,
+     "score": 0.9456394527783636
+    },
+    {
+     "item_id": "B0BN942894",
+     "title": "BENGOO Stereo Pro Gaming Headset for PS4, PC, Xbox One Controller, Noise Cancelling Over Ear Headphones with Mic, LED Light, Bass Surround, Soft Memory Earmuffs for Laptop Mac Wii Accessory Kits",
+     "category": "PC",
+     "store": "BENGOO",
+     "price": 33.99,
+     "position": 5,
+     "score": 0.9528102230956796
+    },
+    {
+     "item_id": "B087NN2K41",
+     "title": "Mario Kart 8 Deluxe – Booster Course Pass - Nintendo Switch [Digital Code]",
+     "category": "Game Genre of the Month",
+     "store": "Nintendo",
+     "price": 24.88,
+     "position": 6,
+     "score": 0.9262507158993702
+    },
+    {
+     "item_id": "B000N5Z2L4",
+     "title": "Xbox Live Gold: 1 Month Membership [Digital Code]",
+     "category": "Xbox Digital Content",
+     "store": "Xbox",
+     "price": 9.99,
+     "position": 7,
+     "score": 0.9303453520717629
+    },
+    {
+     "item_id": "B07D36WX84",
+     "title": "FastSnail Controller Charger Compatible with Nintendo Switch & OLED Model for Joycon, Charging Dock Station for Joy con and for Pro Controller with Charger Indicator and Type C Charging Cable",
+     "category": "Legacy Systems",
+     "store": "FASTSNAIL",
+     "price": 19.99,
+     "position": 8,
+     "score": 0.9059680724542604
+    },
+    {
+     "item_id": "B094WQR3H3",
+     "title": "Immortals Fenyx Rising - Xbox One Standard Edition",
+     "category": "Xbox One",
+     "store": "Ubisoft",
+     "price": 9.91,
+     "position": 9,
+     "score": 0.8884072294320816
+    },
+    {
+     "item_id": "B07KRWJCQW",
+     "title": "$40 Xbox Gift Card [Digital Code]",
+     "category": "Online Game Services",
+     "store": "Xbox",
+     "price": 40.0,
+     "position": 10,
+     "score": 0.8982980237738912
+    },
+    {
+     "item_id": "B0BYVN9ZK2",
+     "title": "Razer Kraken Gaming Headset: Lightweight Aluminum Frame - Retractable Noise Isolating Microphone - for PC, PS4, PS5, Switch, Xbox One, Xbox Series X & S, Mobile - 3.5 mm Headphone Jack - Black/Blue",
+     "category": "PC",
+     "store": "Razer",
+     "price": 44.95,
+     "position": 11,
+     "score": 0.8964233341358474
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {},
+    "intent_categories": [],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 309.63,
+    "retrieve": 18.55,
+    "features": 3.43,
+    "rank": 7.39,
+    "rerank": 5.96
+   }
+  }
+ },
+ {
+  "text": "A webcam for streaming that is easy to use",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [
+     {
+      "aspect": "ease_of_use",
+      "importance": "medium"
+     }
+    ],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "A webcam for streaming that is easy to use",
+    "ambiguities": [],
+    "confidence": 0.5
+   },
+   "detail": "",
+   "parser": "rule baseline (Gemini not configured)"
+  },
+  "feed": {
+   "request_id": "55754a81ee72455cb059e7d881064842",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B01N3ASPNV",
+     "title": "amFilm Tempered Glass Screen Protector for Nintendo Switch 2017 (2-Pack)",
+     "category": "Nintendo Switch",
+     "store": "amFilm",
+     "price": 8.91,
+     "position": 0,
+     "score": 1.0409355275332928
+    },
+    {
+     "item_id": "B08LT6PT1X",
+     "title": "Xbox Elite Wireless Controller Series 2 – Black",
+     "category": "Xbox One",
+     "store": "Microsoft",
+     "price": 144.99,
+     "position": 1,
+     "score": 0.9967490509860951
+    },
+    {
+     "item_id": "B077GG9D5D",
+     "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
+     "category": "PlayStation 4",
+     "store": "PlayStation",
+     "price": 57.0,
+     "position": 2,
+     "score": 0.9912150378161728
+    },
+    {
+     "item_id": "B0BN942894",
+     "title": "BENGOO Stereo Pro Gaming Headset for PS4, PC, Xbox One Controller, Noise Cancelling Over Ear Headphones with Mic, LED Light, Bass Surround, Soft Memory Earmuffs for Laptop Mac Wii Accessory Kits",
+     "category": "PC",
+     "store": "BENGOO",
+     "price": 33.99,
+     "position": 3,
+     "score": 0.9833198694748628
+    },
+    {
+     "item_id": "B000N5Z2L4",
+     "title": "Xbox Live Gold: 1 Month Membership [Digital Code]",
+     "category": "Xbox Digital Content",
+     "store": "Xbox",
+     "price": 9.99,
+     "position": 4,
+     "score": 0.971115255744346
+    },
+    {
+     "item_id": "B07V8YSBFG",
+     "title": "Roblox Digital Gift Code for 1,200 Robux [Redeem Worldwide - Includes Exclusive Virtual Item] [Online Game Code]",
+     "category": "Digital for the Holidays",
+     "store": "Roblox",
+     "price": 15.0,
+     "position": 5,
+     "score": 0.9598798027498472
+    },
+    {
+     "item_id": "B08JHZHWZ3",
+     "title": "Super Mario 3D All-Stars - Nintendo Switch, 175 pieces",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": null,
+     "position": 6,
+     "score": 0.9416110833619199
+    },
+    {
+     "item_id": "B087NN2K41",
+     "title": "Mario Kart 8 Deluxe – Booster Course Pass - Nintendo Switch [Digital Code]",
+     "category": "Game Genre of the Month",
+     "store": "Nintendo",
+     "price": 24.88,
+     "position": 7,
+     "score": 0.9337360169490718
+    },
+    {
+     "item_id": "B07D36WX84",
+     "title": "FastSnail Controller Charger Compatible with Nintendo Switch & OLED Model for Joycon, Charging Dock Station for Joy con and for Pro Controller with Charger Indicator and Type C Charging Cable",
+     "category": "Legacy Systems",
+     "store": "FASTSNAIL",
+     "price": 19.99,
+     "position": 8,
+     "score": 0.9239005066214142
+    },
+    {
+     "item_id": "B0BYVN9ZK2",
+     "title": "Razer Kraken Gaming Headset: Lightweight Aluminum Frame - Retractable Noise Isolating Microphone - for PC, PS4, PS5, Switch, Xbox One, Xbox Series X & S, Mobile - 3.5 mm Headphone Jack - Black/Blue",
+     "category": "PC",
+     "store": "Razer",
+     "price": 44.95,
+     "position": 9,
+     "score": 0.9289221242984028
+    },
+    {
+     "item_id": "B07KRWJCQW",
+     "title": "$40 Xbox Gift Card [Digital Code]",
+     "category": "Online Game Services",
+     "store": "Xbox",
+     "price": 40.0,
+     "position": 10,
+     "score": 0.9045938252910165
+    },
+    {
+     "item_id": "B094WQR3H3",
+     "title": "Immortals Fenyx Rising - Xbox One Standard Edition",
+     "category": "Xbox One",
+     "store": "Ubisoft",
+     "price": 9.91,
+     "position": 11,
+     "score": 0.8754900517053403
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {},
+    "intent_categories": [],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 238.49,
+    "retrieve": 15.88,
+    "features": 2.23,
+    "rank": 6.2,
+    "rerank": 8.85
+   }
+  }
+ }
+]

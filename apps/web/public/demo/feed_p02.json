@@ -1,0 +1,569 @@
+{
+ "request_id": "4cd8291b321649949a43d41340c5ec78",
+ "user_id": "p02",
+ "items": [
+  {
+   "item_id": "B0B1PB5L93",
+   "title": "Razer Viper Ultimate Lightweight Wireless Gaming Mouse & RGB Charging Dock: Hyperspeed Wireless Technology - 20K DPI Optical Sensor - 74g Lightweight - 70 Hr Battery - Mercury White",
+   "category": "PC",
+   "store": "Razer",
+   "price": 89.99,
+   "position": 0,
+   "score": 0.49875333524681537
+  },
+  {
+   "item_id": "B07CRX5X9T",
+   "title": "UtechSmart Venus Pro RGB Wireless MMO Gaming Mouse, 16,000 DPI Optical Sensor, 2.4 GHz Transmission Technology, Ergonomic Design, 16M Chroma RGB Lighting, 16 programmable Buttons, Up to 70 Hours",
+   "category": "PC",
+   "store": "UtechSmart",
+   "price": 47.99,
+   "position": 1,
+   "score": 0.43741653603220204
+  },
+  {
+   "item_id": "B08DHTZNNF",
+   "title": "Razer Mamba Elite Wired Gaming Mouse: 16,000 DPI Optical Sensor - Chroma RGB Lighting - 9 Programmable Buttons - Mechanical Switches",
+   "category": "Legacy Systems",
+   "store": "Razer",
+   "price": 36.95,
+   "position": 2,
+   "score": 0.001488251930162208
+  },
+  {
+   "item_id": "B07TC8J6HK",
+   "title": "Jeecoo V20U USB Pro Gaming Headset for PC - 7.1 Surround Sound Headphones with Noise Cancelling Microphone- Memory Foam Ear Pads RGB Lights for Laptops",
+   "category": "Legacy Systems",
+   "store": "Jeecoo",
+   "price": 29.99,
+   "position": 3,
+   "score": -0.16928393858416962
+  },
+  {
+   "item_id": "B094YHB1QK",
+   "title": "PlayStation DualSense Wireless Controller – Galactic Purple",
+   "category": "PlayStation 5",
+   "store": "PlayStation",
+   "price": 74.99,
+   "position": 4,
+   "score": -0.2177506117988229
+  },
+  {
+   "item_id": "B08LT6PT1X",
+   "title": "Xbox Elite Wireless Controller Series 2 – Black",
+   "category": "Xbox One",
+   "store": "Microsoft",
+   "price": 144.99,
+   "position": 5,
+   "score": -0.22468766043870397
+  },
+  {
+   "item_id": "B01MRN26ES",
+   "title": "Rii RK100+ Multiple Color Rainbow LED Backlit Large Size USB Wired Mechanical Feeling Multimedia PC Gaming Keyboard,Office Keyboard for Working or Primer Gaming,Office Device",
+   "category": "Mac",
+   "store": "Rii",
+   "price": 14.99,
+   "position": 6,
+   "score": -0.7534579330490325
+  },
+  {
+   "item_id": "B09PNLW45Z",
+   "title": "SteelSeries Arctis Pro Wireless Gaming Headset - Lossless High Fidelity Wireless + Bluetooth for PS5/PS4 and PC - Black",
+   "category": "PlayStation 4",
+   "store": "SteelSeries",
+   "price": 434.51,
+   "position": 7,
+   "score": -0.7830563348143399
+  },
+  {
+   "item_id": "B07WZ78VRN",
+   "title": "8Bitdo SN30 Pro Wireless Bluetooth Controller with Joysticks Rumble Vibration USB-C Cable Gamepad Compatible with Switch,Windows, Mac OS, Android, Steam (Gray Edition)",
+   "category": "Mac",
+   "store": "8Bitdo",
+   "price": 44.99,
+   "position": 8,
+   "score": -0.977247283431591
+  },
+  {
+   "item_id": "B07SBX48TY",
+   "title": "PowerA Spectra Enhanced Illuminated Wired Controller for Xbox One, gamepad, video game, gaming controller, works with Xbox Series X|S",
+   "category": "Xbox One",
+   "store": "PowerA",
+   "price": 60.36,
+   "position": 9,
+   "score": -1.1725001174317526
+  },
+  {
+   "item_id": "B08FC5L3RG",
+   "title": "PlayStation 5 Console",
+   "category": "PlayStation 5",
+   "store": "PlayStation",
+   "price": 448.19,
+   "position": 10,
+   "score": -1.1917789172247708
+  },
+  {
+   "item_id": "B09ZJF8VR1",
+   "title": "Razer Viper Mini Ultralight Gaming Mouse: Fastest Gaming Switches - 8500 DPI Optical Sensor - Chroma RGB Underglow Lighting - 6 Programmable Buttons - Drag-Free Cord - Classic Black",
+   "category": "PC",
+   "store": "Razer",
+   "price": 47.0,
+   "position": 11,
+   "score": 0.40783729127042767
+  },
+  {
+   "item_id": "B0BWXXWVV6",
+   "title": "Logitech G305 LIGHTSPEED Wireless Gaming Mouse, Hero 12K Sensor, 12,000 DPI, Lightweight, 6 Programmable Buttons, 250h Battery Life, On-Board Memory, PC/Mac - Blue",
+   "category": "PC",
+   "store": "Logitech G",
+   "price": 37.99,
+   "position": 12,
+   "score": 0.31978404656465254
+  },
+  {
+   "item_id": "B08KFZQHB3",
+   "title": "Logitech G PRO X SUPERLIGHT Wireless Gaming Mouse, Ultra-Lightweight, HERO 25K Sensor, 25,600 DPI, 5 Programmable Buttons, Long Battery Life, Compatible with PC / Mac - Black",
+   "category": "PC",
+   "store": "Logitech G",
+   "price": 129.99,
+   "position": 13,
+   "score": 0.2792661134588126
+  },
+  {
+   "item_id": "B0BG2DPCKM",
+   "title": "Razer DeathAdder V2 Gaming Mouse: 20K DPI Optical Sensor - Fastest Gaming Mouse Switch - Chroma RGB Lighting - 8 Programmable Buttons - Rubberized Side Grips - Classic Black",
+   "category": "PC",
+   "store": "Razer",
+   "price": 41.0,
+   "position": 14,
+   "score": 0.23333351226375987
+  },
+  {
+   "item_id": "B0BVVTQ5JP",
+   "title": "Logitech G502 HERO High Performance Wired Gaming Mouse, HERO 25K Sensor, 25,600 DPI, RGB, Adjustable Weights, 11 Programmable Buttons, On-Board Memory, PC / Mac, Black",
+   "category": "PC",
+   "store": "Logitech G",
+   "price": 45.87,
+   "position": 15,
+   "score": 0.2444415477725529
+  },
+  {
+   "item_id": "B07V6MHQVP",
+   "title": "Razer Naga X Wired MMO Gaming Mouse: 18K DPI Optical Sensor - 2nd-gen Optical Switch - Chroma RGB Lighting - 16 Programmable Buttons - 85g - Classic Black",
+   "category": "PC",
+   "store": "Razer",
+   "price": 44.99,
+   "position": 16,
+   "score": 0.22458992958920132
+  },
+  {
+   "item_id": "B0C5K2TWD8",
+   "title": "HyperX Cloud Alpha – Gaming Headset - TimTheTatMan Edition - for PC, PS5, and Xbox, Dual Chamber Drivers, Memory Foam, Soft Leatherette, Durable Aluminum Frame, Detachable Noise-Cancelling Microphone",
+   "category": "PC",
+   "store": "HyperX",
+   "price": 109.99,
+   "position": 17,
+   "score": 0.19339690316796398
+  },
+  {
+   "item_id": "B0C3BNJFBV",
+   "title": "Logitech G815 LIGHTSYNC RGB Mechanical Gaming Keyboard with Low Profile GL Tactile switch, 5 programmable G-keys,USB Passthrough, dedicated media control - Linear, Black",
+   "category": "PC",
+   "store": "Logitech G",
+   "price": null,
+   "position": 18,
+   "score": 0.18666284072315106
+  },
+  {
+   "item_id": "B0BX8VPN1L",
+   "title": "Corsair Void RGB Elite USB Premium Gaming Headset with 7.1 Surround Sound, Carbon",
+   "category": "PC",
+   "store": "Corsair",
+   "price": null,
+   "position": 19,
+   "score": 0.17771372988056344
+  }
+ ],
+ "preferences_status": "none",
+ "preferences": null,
+ "stage_ms": {
+  "retrieve": 9.6,
+  "features": 1.44,
+  "rank": 4.16,
+  "rerank": 4.27
+ },
+ "trace": {
+  "candidates": 386,
+  "filtered_out": 0,
+  "hidden": 0,
+  "history_len": 5,
+  "stage_ms": {
+   "retrieve": 9.6,
+   "features": 1.44,
+   "rank": 4.16,
+   "rerank": 4.27
+  },
+  "policy": {
+   "lam": 1.0,
+   "cat_cap": 2,
+   "brand_cap": 2,
+   "novelty_w": 0.05,
+   "dup_cos": 0.95
+  },
+  "items": [
+   {
+    "item": "B0B1PB5L93",
+    "position": 0,
+    "ranker_score": 0.49875333524681537,
+    "rel_norm": 1.0,
+    "novelty_boost": 0.017442279627949888,
+    "diversity_penalty": 0.0,
+    "mmr": 1.0174422796279499,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": 179,
+     "mf": null,
+     "tt": 9,
+     "pop": 25,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07CRX5X9T",
+    "position": 1,
+    "ranker_score": 0.43741653603220204,
+    "rel_norm": 0.9705439037396845,
+    "novelty_boost": 0.005544229870167245,
+    "diversity_penalty": 0.0,
+    "mmr": 0.9760881336098517,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": 252,
+     "mf": null,
+     "tt": 17,
+     "pop": 18,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08DHTZNNF",
+    "position": 2,
+    "ranker_score": 0.001488251930162208,
+    "rel_norm": 0.7611957528168602,
+    "novelty_boost": 0.01351638158203366,
+    "diversity_penalty": 0.0,
+    "mmr": 0.7747121343988939,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": 237,
+     "mf": null,
+     "tt": 3,
+     "pop": null,
+     "sem": 123
+    }
+   },
+   {
+    "item": "B07TC8J6HK",
+    "position": 3,
+    "ranker_score": -0.16928393858416962,
+    "rel_norm": 0.6791849184273044,
+    "novelty_boost": 0.006835726510353137,
+    "diversity_penalty": 0.0,
+    "mmr": 0.6860206449376576,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 69,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B094YHB1QK",
+    "position": 4,
+    "ranker_score": -0.2177506117988229,
+    "rel_norm": 0.6559095110061759,
+    "novelty_boost": 0.01606110608846349,
+    "diversity_penalty": 0.0,
+    "mmr": 0.6719706170946393,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 207,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08LT6PT1X",
+    "position": 5,
+    "ranker_score": -0.22468766043870397,
+    "rel_norm": 0.6525780953614849,
+    "novelty_boost": 0.007570983450132814,
+    "diversity_penalty": 0.0,
+    "mmr": 0.6601490788116178,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 173,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B01MRN26ES",
+    "position": 6,
+    "ranker_score": -0.7534579330490325,
+    "rel_norm": 0.3986439441009107,
+    "novelty_boost": 0.018792855551537778,
+    "diversity_penalty": 0.0,
+    "mmr": 0.41743679965244845,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 217,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09PNLW45Z",
+    "position": 7,
+    "ranker_score": -0.7830563348143399,
+    "rel_norm": 0.3844297467069478,
+    "novelty_boost": 0.016262913115035627,
+    "diversity_penalty": 0.0,
+    "mmr": 0.40069265982198343,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 72,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07WZ78VRN",
+    "position": 8,
+    "ranker_score": -0.977247283431591,
+    "rel_norm": 0.2911723979604399,
+    "novelty_boost": 0.02491444517610411,
+    "diversity_penalty": 0.0,
+    "mmr": 0.316086843136544,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 285,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07SBX48TY",
+    "position": 9,
+    "ranker_score": -1.1725001174317526,
+    "rel_norm": 0.19740509436697315,
+    "novelty_boost": 0.014645894313567899,
+    "diversity_penalty": 0.0,
+    "mmr": 0.21205098868054104,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 267,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08FC5L3RG",
+    "position": 10,
+    "ranker_score": -1.1917789172247708,
+    "rel_norm": 0.18814673413693367,
+    "novelty_boost": 0.012222822865800202,
+    "diversity_penalty": 0.0,
+    "mmr": 0.20036955700273387,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 36,
+     "tt": 234,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09ZJF8VR1",
+    "position": 11,
+    "ranker_score": 0.40783729127042767,
+    "rel_norm": 0.9563389062150879,
+    "novelty_boost": 0.01928553503655503,
+    "diversity_penalty": 0.0,
+    "mmr": 0.9756244412516429,
+    "cap_relaxed": true,
+    "source_ranks": {
+     "knn": 89,
+     "mf": null,
+     "tt": 1,
+     "pop": 17,
+     "sem": 219
+    }
+   },
+   {
+    "item": "B0BWXXWVV6",
+    "position": 12,
+    "ranker_score": 0.31978404656465254,
+    "rel_norm": 0.9140526297008663,
+    "novelty_boost": 0.01580558761194936,
+    "diversity_penalty": 0.0,
+    "mmr": 0.9298582173128157,
+    "cap_relaxed": true,
+    "source_ranks": {
+     "knn": 229,
+     "mf": 133,
+     "tt": 8,
+     "pop": 3,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08KFZQHB3",
+    "position": 13,
+    "ranker_score": 0.2792661134588126,
+    "rel_norm": 0.8945944878819777,
+    "novelty_boost": 0.030974199743088255,
+    "diversity_penalty": 0.0,
+    "mmr": 0.925568687625066,
+    "cap_relaxed": true,
+    "source_ranks": {
+     "knn": 41,
+     "mf": null,
+     "tt": 189,
+     "pop": 12,
+     "sem": 355
+    }
+   },
+   {
+    "item": "B0BG2DPCKM",
+    "position": 14,
+    "ranker_score": 0.23333351226375987,
+    "rel_norm": 0.8725360313010577,
+    "novelty_boost": 0.020985554526496496,
+    "diversity_penalty": 0.0,
+    "mmr": 0.8935215858275543,
+    "cap_relaxed": true,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 19,
+     "pop": 22,
+     "sem": 117
+    }
+   },
+   {
+    "item": "B0BVVTQ5JP",
+    "position": 15,
+    "ranker_score": 0.2444415477725529,
+    "rel_norm": 0.8778705020820511,
+    "novelty_boost": 0.010369972821475112,
+    "diversity_penalty": 0.0,
+    "mmr": 0.8882404749035262,
+    "cap_relaxed": true,
+    "source_ranks": {
+     "knn": 163,
+     "mf": null,
+     "tt": 2,
+     "pop": 1,
+     "sem": 1
+    }
+   },
+   {
+    "item": "B07V6MHQVP",
+    "position": 16,
+    "ranker_score": 0.22458992958920132,
+    "rel_norm": 0.8683370542396583,
+    "novelty_boost": 0.014384949097408464,
+    "diversity_penalty": 0.0,
+    "mmr": 0.8827220033370669,
+    "cap_relaxed": true,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 16,
+     "pop": 30,
+     "sem": 64
+    }
+   },
+   {
+    "item": "B0C5K2TWD8",
+    "position": 17,
+    "ranker_score": 0.19339690316796398,
+    "rel_norm": 0.853357061793368,
+    "novelty_boost": 0.015446024676102874,
+    "diversity_penalty": 0.0,
+    "mmr": 0.8688030864694709,
+    "cap_relaxed": true,
+    "source_ranks": {
+     "knn": 240,
+     "mf": null,
+     "tt": 78,
+     "pop": 7,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0C3BNJFBV",
+    "position": 18,
+    "ranker_score": 0.18666284072315106,
+    "rel_norm": 0.8501231272852542,
+    "novelty_boost": 0.018559523907593585,
+    "diversity_penalty": 0.0,
+    "mmr": 0.8686826511928478,
+    "cap_relaxed": true,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 27,
+     "pop": 26,
+     "sem": 350
+    }
+   },
+   {
+    "item": "B0BX8VPN1L",
+    "position": 19,
+    "ranker_score": 0.17771372988056344,
+    "rel_norm": 0.8458254483421266,
+    "novelty_boost": 0.013147652778935523,
+    "diversity_penalty": 0.0,
+    "mmr": 0.8589731011210621,
+    "cap_relaxed": true,
+    "source_ranks": {
+     "knn": 203,
+     "mf": null,
+     "tt": 49,
+     "pop": 10,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07CGVGMLD",
+    "dropped": "near_duplicate",
+    "of": 22233,
+    "cos": 0.9885096549987793,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 73,
+     "pop": null,
+     "sem": null
+    }
+   }
+  ],
+  "preferences": null
+ }
+}

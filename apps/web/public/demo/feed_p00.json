@@ -1,0 +1,556 @@
+{
+ "request_id": "89be283b29934ff19e6c3758d9dd06d0",
+ "user_id": "p00",
+ "items": [
+  {
+   "item_id": "B01N3ASPNV",
+   "title": "amFilm Tempered Glass Screen Protector for Nintendo Switch 2017 (2-Pack)",
+   "category": "Nintendo Switch",
+   "store": "amFilm",
+   "price": 8.91,
+   "position": 0,
+   "score": 0.08397594787048351
+  },
+  {
+   "item_id": "B08LT6PT1X",
+   "title": "Xbox Elite Wireless Controller Series 2 – Black",
+   "category": "Xbox One",
+   "store": "Microsoft",
+   "price": 144.99,
+   "position": 1,
+   "score": -0.015270493284292476
+  },
+  {
+   "item_id": "B077GG9D5D",
+   "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
+   "category": "PlayStation 4",
+   "store": "PlayStation",
+   "price": 57.0,
+   "position": 2,
+   "score": -0.010157826330370415
+  },
+  {
+   "item_id": "B08JHZHWZ3",
+   "title": "Super Mario 3D All-Stars - Nintendo Switch, 175 pieces",
+   "category": "Nintendo Switch",
+   "store": "Nintendo",
+   "price": null,
+   "position": 3,
+   "score": -0.05630690177848844
+  },
+  {
+   "item_id": "B07V8YSBFG",
+   "title": "Roblox Digital Gift Code for 1,200 Robux [Redeem Worldwide - Includes Exclusive Virtual Item] [Online Game Code]",
+   "category": "Digital for the Holidays",
+   "store": "Roblox",
+   "price": 15.0,
+   "position": 4,
+   "score": -0.07689531588191698
+  },
+  {
+   "item_id": "B000N5Z2L4",
+   "title": "Xbox Live Gold: 1 Month Membership [Digital Code]",
+   "category": "Xbox Digital Content",
+   "store": "Xbox",
+   "price": 9.99,
+   "position": 5,
+   "score": -0.08434095430542196
+  },
+  {
+   "item_id": "B0BN942894",
+   "title": "BENGOO Stereo Pro Gaming Headset for PS4, PC, Xbox One Controller, Noise Cancelling Over Ear Headphones with Mic, LED Light, Bass Surround, Soft Memory Earmuffs for Laptop Mac Wii Accessory Kits",
+   "category": "PC",
+   "store": "BENGOO",
+   "price": 33.99,
+   "position": 6,
+   "score": -0.07689531588191698
+  },
+  {
+   "item_id": "B07D36WX84",
+   "title": "FastSnail Controller Charger Compatible with Nintendo Switch & OLED Model for Joycon, Charging Dock Station for Joy con and for Pro Controller with Charger Indicator and Type C Charging Cable",
+   "category": "Legacy Systems",
+   "store": "FASTSNAIL",
+   "price": 19.99,
+   "position": 7,
+   "score": -0.13364898779809659
+  },
+  {
+   "item_id": "B094WQR3H3",
+   "title": "Immortals Fenyx Rising - Xbox One Standard Edition",
+   "category": "Xbox One",
+   "store": "Ubisoft",
+   "price": 9.91,
+   "position": 8,
+   "score": -0.14820368559642483
+  },
+  {
+   "item_id": "B07KRWJCQW",
+   "title": "$40 Xbox Gift Card [Digital Code]",
+   "category": "Online Game Services",
+   "store": "Xbox",
+   "price": 40.0,
+   "position": 9,
+   "score": -0.17868646506966868
+  },
+  {
+   "item_id": "B0BYVN9ZK2",
+   "title": "Razer Kraken Gaming Headset: Lightweight Aluminum Frame - Retractable Noise Isolating Microphone - for PC, PS4, PS5, Switch, Xbox One, Xbox Series X & S, Mobile - 3.5 mm Headphone Jack - Black/Blue",
+   "category": "PC",
+   "store": "Razer",
+   "price": 44.95,
+   "position": 10,
+   "score": -0.17895120987228433
+  },
+  {
+   "item_id": "B0823F9NB8",
+   "title": "Hori Nintendo Switch D-Pad Controller (L) (Pokemon: Black & Gold Pikachu) By & PowerA Pokemon Joy-Con Comfort Grip for Nintendo Switch - Pikachu, Works with Nintendo Switch Lite - Nintendo Switch",
+   "category": null,
+   "store": "HORI",
+   "price": 37.98,
+   "position": 11,
+   "score": -0.2392975180718485
+  },
+  {
+   "item_id": "B0883P3VSH",
+   "title": "Turtle Beach Recon 50 Xbox Gaming Headset for Xbox Series X/ S, Xbox One, PS5, PS4, PlayStation, Nintendo Switch, Mobile & PC with 3.5mm - Removable Mic, 40mm Speakers - Black",
+   "category": "Legacy Systems",
+   "store": "Turtle Beach",
+   "price": 24.95,
+   "position": 12,
+   "score": -0.25044884586772526
+  },
+  {
+   "item_id": "B087NN2K41",
+   "title": "Mario Kart 8 Deluxe – Booster Course Pass - Nintendo Switch [Digital Code]",
+   "category": "Game Genre of the Month",
+   "store": "Nintendo",
+   "price": 24.88,
+   "position": 13,
+   "score": -0.26259784090297233
+  },
+  {
+   "item_id": "B0BL65X86R",
+   "title": "$25 PlayStation Store Gift Card [Digital Code]",
+   "category": "Online Game Services",
+   "store": "PlayStation",
+   "price": 25.0,
+   "position": 14,
+   "score": -0.3011004397447674
+  },
+  {
+   "item_id": "B07BY1MB34",
+   "title": "Spyro Reignited Trilogy - PlayStation 4",
+   "category": "PlayStation 4",
+   "store": "ACTIVISION",
+   "price": 24.99,
+   "position": 15,
+   "score": -0.5261259273385277
+  },
+  {
+   "item_id": "B07V5CFMY4",
+   "title": "8Bitdo Sn30 Pro+ Bluetooth Controller Wireless Gamepad for Switch, PC, macOS, Android, Steam and Raspberry Pi (G Classic Edition)",
+   "category": "Mac",
+   "store": "8Bitdo",
+   "price": null,
+   "position": 16,
+   "score": -0.6407949251538693
+  },
+  {
+   "item_id": "B00DDIRERI",
+   "title": "Kingdom Hearts III - PlayStation 4",
+   "category": "PlayStation Digital Content",
+   "store": "Square Enix",
+   "price": 13.21,
+   "position": 17,
+   "score": -0.7343283352280267
+  },
+  {
+   "item_id": "B09683PRX3",
+   "title": "TFY Ninitendo Switch Car Mount Swivel Car Headrest Mount Silicon Holder for Game Machine Nintendo Switch",
+   "category": "Video Games Accessories",
+   "store": "TFY",
+   "price": 22.65,
+   "position": 18,
+   "score": -1.0645995269899713
+  },
+  {
+   "item_id": "B09ZQR22JL",
+   "title": "Collective Minds Switch-Up - Nintendo Switch",
+   "category": null,
+   "store": "Collective Minds",
+   "price": 20.07,
+   "position": 19,
+   "score": -1.1658140026850978
+  }
+ ],
+ "preferences_status": "none",
+ "preferences": null,
+ "stage_ms": {
+  "retrieve": 110.72,
+  "features": 1.87,
+  "rank": 3.27,
+  "rerank": 2.97
+ },
+ "trace": {
+  "candidates": 423,
+  "filtered_out": 0,
+  "hidden": 0,
+  "history_len": 5,
+  "stage_ms": {
+   "retrieve": 110.72,
+   "features": 1.87,
+   "rank": 3.27,
+   "rerank": 2.97
+  },
+  "policy": {
+   "lam": 1.0,
+   "cat_cap": 2,
+   "brand_cap": 2,
+   "novelty_w": 0.05,
+   "dup_cos": 0.95
+  },
+  "items": [
+   {
+    "item": "B01N3ASPNV",
+    "position": 0,
+    "ranker_score": 0.08397594787048351,
+    "rel_norm": 1.0,
+    "novelty_boost": 0.002844657903389657,
+    "diversity_penalty": 0.0,
+    "mmr": 1.0028446579033896,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": 2,
+     "mf": 11,
+     "tt": 1,
+     "pop": 9,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08LT6PT1X",
+    "position": 1,
+    "ranker_score": -0.015270493284292476,
+    "rel_norm": 0.9386454075901275,
+    "novelty_boost": 0.007873108185950582,
+    "diversity_penalty": 0.0,
+    "mmr": 0.946518515776078,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 162,
+     "pop": 2,
+     "sem": null
+    }
+   },
+   {
+    "item": "B077GG9D5D",
+    "position": 2,
+    "ranker_score": -0.010157826330370415,
+    "rel_norm": 0.9418060810957509,
+    "novelty_boost": 0.0021629932534734837,
+    "diversity_penalty": 0.0,
+    "mmr": 0.9439690743492244,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 68,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08JHZHWZ3",
+    "position": 3,
+    "ranker_score": -0.05630690177848844,
+    "rel_norm": 0.9132765168991259,
+    "novelty_boost": 0.01612115769055336,
+    "diversity_penalty": 0.0,
+    "mmr": 0.9293976745896793,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 20,
+     "pop": 72,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07V8YSBFG",
+    "position": 4,
+    "ranker_score": -0.07689531588191698,
+    "rel_norm": 0.9005486675074127,
+    "novelty_boost": 0.00874386567703375,
+    "diversity_penalty": 0.0,
+    "mmr": 0.9092925331844465,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 85,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B000N5Z2L4",
+    "position": 5,
+    "ranker_score": -0.08434095430542196,
+    "rel_norm": 0.8959457406377932,
+    "novelty_boost": 0.007907121565059877,
+    "diversity_penalty": 0.0,
+    "mmr": 0.9038528622028531,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 54,
+     "tt": 71,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0BN942894",
+    "position": 6,
+    "ranker_score": -0.07689531588191698,
+    "rel_norm": 0.9005486675074127,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.9005486675074127,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 81,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07D36WX84",
+    "position": 7,
+    "ranker_score": -0.13364898779809659,
+    "rel_norm": 0.865463294493881,
+    "novelty_boost": 0.017558260039677087,
+    "diversity_penalty": 0.0,
+    "mmr": 0.8830215545335581,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 433,
+     "tt": 35,
+     "pop": 293,
+     "sem": null
+    }
+   },
+   {
+    "item": "B094WQR3H3",
+    "position": 8,
+    "ranker_score": -0.14820368559642483,
+    "rel_norm": 0.8564655154231671,
+    "novelty_boost": 0.025341121759916416,
+    "diversity_penalty": 0.0,
+    "mmr": 0.8818066371830835,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 87,
+     "pop": 444,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07KRWJCQW",
+    "position": 9,
+    "ranker_score": -0.17868646506966868,
+    "rel_norm": 0.8376209252460319,
+    "novelty_boost": 0.014041174919778708,
+    "diversity_penalty": 0.0,
+    "mmr": 0.8516621001658107,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 149,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0BYVN9ZK2",
+    "position": 10,
+    "ranker_score": -0.17895120987228433,
+    "rel_norm": 0.8374572588286964,
+    "novelty_boost": 0.010735375893945359,
+    "diversity_penalty": 0.0,
+    "mmr": 0.8481926347226417,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 169,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0823F9NB8",
+    "position": 11,
+    "ranker_score": -0.2392975180718485,
+    "rel_norm": 0.8001509020470897,
+    "novelty_boost": 0.020954900149564665,
+    "diversity_penalty": 0.0,
+    "mmr": 0.8211058021966544,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 60,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0883P3VSH",
+    "position": 12,
+    "ranker_score": -0.25044884586772526,
+    "rel_norm": 0.7932571014857385,
+    "novelty_boost": 0.010207182663989395,
+    "diversity_penalty": 0.0,
+    "mmr": 0.8034642841497278,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": null,
+     "pop": 25,
+     "sem": null
+    }
+   },
+   {
+    "item": "B087NN2K41",
+    "position": 13,
+    "ranker_score": -0.26259784090297233,
+    "rel_norm": 0.785746538588932,
+    "novelty_boost": 0.014143928121483277,
+    "diversity_penalty": 0.0,
+    "mmr": 0.7998904667104152,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": 81,
+     "mf": null,
+     "tt": 6,
+     "pop": null,
+     "sem": 333
+    }
+   },
+   {
+    "item": "B0BL65X86R",
+    "position": 14,
+    "ranker_score": -0.3011004397447674,
+    "rel_norm": 0.7619440603219771,
+    "novelty_boost": 0.010107306652801537,
+    "diversity_penalty": 0.0,
+    "mmr": 0.7720513669747787,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 2,
+     "tt": 146,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07BY1MB34",
+    "position": 15,
+    "ranker_score": -0.5261259273385277,
+    "rel_norm": 0.6228323006205202,
+    "novelty_boost": 0.01840649117532599,
+    "diversity_penalty": 0.0,
+    "mmr": 0.6412387917958462,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 100,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07V5CFMY4",
+    "position": 16,
+    "ranker_score": -0.6407949251538693,
+    "rel_norm": 0.5519434149219696,
+    "novelty_boost": 0.014374471641138448,
+    "diversity_penalty": 0.0,
+    "mmr": 0.5663178865631081,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 59,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B00DDIRERI",
+    "position": 17,
+    "ranker_score": -0.7343283352280267,
+    "rel_norm": 0.4941206437975541,
+    "novelty_boost": 0.013892220707099837,
+    "diversity_penalty": 0.0,
+    "mmr": 0.508012864504654,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 112,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09683PRX3",
+    "position": 18,
+    "ranker_score": -1.0645995269899713,
+    "rel_norm": 0.2899455205437586,
+    "novelty_boost": 0.0268271304708777,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3167726510146363,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 266,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09ZQR22JL",
+    "position": 19,
+    "ranker_score": -1.1658140026850978,
+    "rel_norm": 0.22737428040660435,
+    "novelty_boost": 0.02852211684941613,
+    "diversity_penalty": 0.0,
+    "mmr": 0.2558963972560205,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 272,
+     "pop": null,
+     "sem": null
+    }
+   }
+  ],
+  "preferences": null
+ }
+}
