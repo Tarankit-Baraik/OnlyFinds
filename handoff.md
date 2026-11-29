@@ -1,0 +1,124 @@
+# OnlyFinds handoff
+
+Start here in a new chat. Read this file, then `PROGRESS.md`, then the handbook phase you touch
+(`PULSERANK_BUILD.md` at repo root: local only, git-excluded; original in the user's Downloads).
+Repo: https://github.com/Tarankit-Baraik/OnlyFinds (branch `main`, last pushed `ae2f9ad`, CI green).
+
+## 1. Aim
+
+A full multi-stage product recommender (retrieve -> filter -> rank -> re-rank -> feed -> feedback) on Amazon
+Reviews 2023, with Gemini (free tier) turning plain-language preferences into a validated spec the engine applies.
+Offline-evaluated on a chronological split (W0 train | W1 ranker labels | W2 validation | W3 test, once).
+No business-impact claims. The handbook (`PULSERANK_BUILD.md`, project renamed OnlyFinds, package `onlyfinds`)
+defines phases P0-P9 and the Definition of Done (section 6).
+
+## 2. Working rules (user + handbook)
+
+- **Never** add `Co-Authored-By` or any AI attribution to commits/PRs (hook `scripts/hooks/commit-msg` rejects it;
+  CI runs `scripts/check_commits.sh HEAD`). Before push: `git log origin/main..HEAD --format=%B | grep -i co-authored`.
+- One task = one Conventional commit; push after each phase/gate. Keep going phase to phase without stopping;
+  ask the user only for keys, hardware/disk limits or material decisions.
+- All numbers come from `reports/*/*.json`; `RESULTS.md` is generated (`scripts/make_results_md.py`). Never hand-type
+  metrics. W3 runs only through `scripts/run_test_once.py` (once per config hash; `--force` is logged).
+- Never commit `.env`, `data/`, `artifacts/`, `reports/prefs_cache.db`, `reports/*/prefs_checkpoint*.jsonl`.
+- Style the user set: caveman (terse) + ponytail ultra (smallest complete change; push back on unjustified scope).
+
+## 3. Environment
+
+- Windows 11, Ryzen 7 (16 threads), 15.4 GB RAM, RTX 3050 4 GB. Disk C: ~21 GB free (watch it).
+- `.venv` (Python 3.12): torch `2.15.0+cu132` (GPU used for MiniLM fp16 encode and AMP two-tower training; serving and
+  CI are CPU). CI installs CPU torch first. Node 24 / npm for `apps/web` (Next 16).
+- Docker Desktop works: `docker compose up --build` (api + postgres 16) serves the newest bundle.
+- `.env` exists (gitignored) with `GEMINI_API_KEY` and `GEMINI_MODEL=gemini-3.5-flash-lite`. Entry points that read it:
+  `uvicorn onlyfinds.api.app:serve --factory`, `scripts/eval_prefs.py`, `scripts/export_demo.py`. Tests never read it.
+- Gemini daily guard `GEMINI_MAX_CALLS_PER_DAY=200`; 176 used on 2026-11-29 (counter in `reports/prefs_cache.db`).
+
+## 4. Data and decisions (do not re-deliberate)
+
+| Item | Decision |
+|---|---|
+| Dev category | **Video_Games**, full raw reviews from 2019 (`configs/default.yaml`) |
+| Final category | **Electronics**, UCSD 5-core ratings CSV from 2021 + meta filtered to 5-core items (`configs/electronics.yaml`, `source: 5core`) |
+| Dropped | All_Beauty (only 51 W2 eval users) |
+| Raw host | `mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/` (handbook URL is 404) |
+| Leakage caveat | 5-core filter uses the full timeline (documented in docs and RESULTS limitations) |
+| Quotas (P3 gate) | VG `tt 300, pop 200`; Electronics `tt 500`; other sources quota 0 but still ranker features |
+| Ranker shipped | VG lambdarank; Electronics logistic (best on W2; scored in numpy for latency) |
+| Re-rank policy | VG lambda 1.0, cat_cap 2 (`configs/policy.yaml`); Electronics disabled (no policy within 5% NDCG loss) |
+| Gemini prompt | v2 hardened (`PROMPT_VERSION = "2"`): 15/15 injections resisted, fact F1 0.848 |
+| Not used (by choice) | FAISS, polars, implicit ALS, C_* features, pruning users with < 3 interactions |
+
+Per-category dirs: `data/processed/{cat}`, `artifacts/{cat}/{retrieval,ranker,bundles}`, `reports/{cat}`.
+Window column is `win` (DuckDB reserves `window`).
+
+## 5. Phase status
+
+| Phase | Status | Key outputs |
+|---|---|---|
+| P0 scaffold, guards, CI | done | `pyproject.toml`, config loader, hooks, compose, toy data, `.github/workflows/ci.yml` (actions v7) |
+| P1 data | done (both) | `pipelines/download.py`, `build_dataset.py`, `src/onlyfinds/data/splits.py`, manifests |
+| P2 eval harness + baselines | done (both) | `evaluation/{metrics,protocol,baselines}.py`, `reports/*/{random,pop,pop_cat}_W2.json` |
+| P3 retrieval | done (both) | knn, BPR-MF, MiniLM semantic, two-tower, pop, merge; `reports/*/retrieval_W2.json` |
+| P4 features + ranker | done (both) | `features/{asof,build,registry}.py`, `pipelines/train_ranker.py`, `reports/*/ranker_W2.json` |
+| P5 re-rank + serving | done (both) | `reranking/mmr.py`, `scripts/eval_rerank.py`, bundles, `/api/v1`, `reports/*/latency.json` (both within budget) |
+| P6 Gemini | done (live) | `preferences/*`, `reports/*/prefs_eval.json`, opt-in live test |
+| P7 W3 + simulation | done (both, W3 claimed) | `reports/*/*_W3.json`, `simulation.json`, `test_runs.json`, `RESULTS.md` |
+| P8 web + demo | done (VG demo) | `apps/web`, `apps/web/public/demo/*.json` (real Gemini parses) |
+| P9 docs + review | done | README, `docs/*`, audit fixes, clean-clone test pass |
+
+Tests: `pytest -q` -> 106 passed, 1 skipped (live Gemini test, opt-in).
+
+## 6. What is left
+
+### 6.1 Needs the user
+1. **Review the preference labels** in `tests/evaluation/pref_set.jsonl` (77 rows, all `"reviewed": false`; drafted by
+   the agent). Steps: fix each `expected` block, set `"reviewed": true`, then re-run
+   `.venv/Scripts/python scripts/eval_prefs.py` and `--config configs/electronics.yaml` (uses cache; few or no calls),
+   then `scripts/make_results_md.py`, commit, push.
+2. **Deploy the demo to Vercel**: import repo, Root Directory `apps/web`, env `NEXT_PUBLIC_DEMO=1`, deploy.
+   Never put secrets in `NEXT_PUBLIC_*`.
+
+### 6.2 Optional improvements (agent can do; each needs the user's OK)
+1. **Preference relevance is weak.** At `pref_blend_w: 0.3` the ranker dominates ("Xbox controller under $60" returns
+   mostly other accessories). Steps:
+   a. Build a small relevance check: for ~30 preference sentences, label which returned items match intent (or use
+      retrieval_text cosine as proxy). Save as `tests/evaluation/pref_relevance.jsonl` (`reviewed: false`).
+   b. Add a script that sweeps `pref_blend_w` (e.g. 0.3, 0.6, 1.0, 2.0) and reports intent-match@20 vs NDCG@20 on W2.
+   c. Pick by a pre-set rule (e.g. max intent-match with <= 5% NDCG loss), update config, re-export bundles
+      (`pipelines/export_artifacts.py`, both configs), re-run `bench_latency.py`, `export_demo.py`, `make_results_md.py`.
+2. **Brand aliases** ("Sony" vs store "PlayStation"): marked `shortcut:` in `preferences/apply.py::brand_hits`.
+   Add a small alias map only if users rely on parent brands.
+3. **Electronics web demo**: `scripts/export_demo.py` exports the default config only; add a `--config` pass and a
+   category switch in `apps/web/lib/api.ts` if wanted.
+4. **eslint 9** is out of support (npm warning in CI): bump `eslint`/`eslint-config-next` when Next supports eslint 10.
+5. **Re-run with GPU** (only if retraining): `pipelines/train_retrieval.py` now uses CUDA automatically; retraining
+   changes artifacts, so then re-run P3-P7 for that category (W3 needs `--force`, logged).
+
+## 7. How to re-run a category end to end (reference)
+
+```
+C=configs/electronics.yaml            # or omit --config for Video_Games
+python pipelines/download.py --category Electronics --five-core          # VG: --category Video_Games
+python pipelines/build_dataset.py --config $C
+python scripts/eval_baselines.py --config $C
+python pipelines/train_retrieval.py --config $C
+python scripts/eval_retrieval.py --config $C      # then set quotas by the P3 rule in the config
+python pipelines/train_ranker.py --config $C
+python scripts/eval_rerank.py --config $C         # writes configs/policy.yaml[category]
+python pipelines/export_artifacts.py --config $C  # bundle + LATEST
+python scripts/eval_prefs.py --config $C          # live Gemini if key set (watch daily budget)
+python scripts/run_test_once.py --config $C       # W3, once per config hash
+python -m onlyfinds.evaluation.simulator --config $C
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 python scripts/bench_latency.py --config $C
+python scripts/export_demo.py && python scripts/make_results_md.py
+```
+Use `.venv/Scripts/python` on Windows. In chained shells use `set -o pipefail` (a pipe into `tail` hides failures).
+
+## 8. Gotchas learned
+
+- DuckDB 2.x: use `con.execute(...).fetch*()`; relations have no `fetchone()`; views cannot take `?` params.
+- Git Bash has no `/usr/bin/time`; heredoc `\\n` inside Python strings turns into real newlines (use the Edit tool).
+- google-genai 3.x uses `httpx2`; timeouts are caught for both `httpx2` and `httpx`.
+- sklearn `predict_proba` retries failed optional imports per call (import-lock contention); logistic is scored in numpy.
+- In-memory SQLite is per thread under FastAPI TestClient; use a file DB for parsers in scripts.
+- Bundles are sha256-verified at API startup; any file change needs a re-export.
