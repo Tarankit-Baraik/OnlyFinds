@@ -29,7 +29,7 @@
    "parser": "rule baseline (Gemini not configured)"
   },
   "feed": {
-   "request_id": "59b4e74c26a14da8bf9eb0d55f357c30",
+   "request_id": "7972a7977383469eab42db8854dc9f7d",
    "user_id": "p00",
    "items": [
     {
@@ -152,11 +152,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 12506.63,
-    "retrieve": 10.52,
-    "features": 1.49,
-    "rank": 4.73,
-    "rerank": 2.22
+    "preferences": 9084.92,
+    "retrieve": 16.27,
+    "features": 1.93,
+    "rank": 7.75,
+    "rerank": 4.66
    }
   }
  },
@@ -190,7 +190,7 @@
    "parser": "rule baseline (Gemini not configured)"
   },
   "feed": {
-   "request_id": "31e4e658ba314d798dd988a13e8c09ec",
+   "request_id": "2f2607dd6a4a414f9312990bbd19f7bb",
    "user_id": "p00",
    "items": [
     {
@@ -310,11 +310,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 228.68,
-    "retrieve": 9.35,
-    "features": 1.1,
-    "rank": 4.21,
-    "rerank": 1.71
+    "preferences": 16.52,
+    "retrieve": 10.81,
+    "features": 2.37,
+    "rank": 4.01,
+    "rerank": 3.3
    }
   }
  },
@@ -346,7 +346,7 @@
    "parser": "rule baseline (Gemini not configured)"
   },
   "feed": {
-   "request_id": "4e533df11ebe446d9365bbbd133a198a",
+   "request_id": "c1b7725df08a48cfaa29f47c633a1d39",
    "user_id": "p00",
    "items": [
     {
@@ -416,18 +416,18 @@
    "preferences_status": "ok",
    "preferences": {
     "excluded_by": {
-     "brands_include": 86959
+     "brands_include": 86948
     },
     "intent_categories": [],
     "text_retrieval": true,
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 295.58,
-    "retrieve": 14.83,
-    "features": 2.39,
-    "rank": 5.59,
-    "rerank": 0.73
+    "preferences": 438.73,
+    "retrieve": 18.67,
+    "features": 2.69,
+    "rank": 5.02,
+    "rerank": 0.62
    }
   }
  },
@@ -461,7 +461,7 @@
    "parser": "rule baseline (Gemini not configured)"
   },
   "feed": {
-   "request_id": "586543b57c024fd09d50e316e333e2bf",
+   "request_id": "5d4a80bb442f4546901edfe8e402acc3",
    "user_id": "p00",
    "items": [
     {
@@ -576,18 +576,18 @@
    "preferences_status": "ok",
    "preferences": {
     "excluded_by": {
-     "brands_include": 84798
+     "brands_include": 84675
     },
     "intent_categories": [],
     "text_retrieval": true,
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 302.88,
-    "retrieve": 15.7,
-    "features": 2.5,
-    "rank": 5.51,
-    "rerank": 1.29
+    "preferences": 570.13,
+    "retrieve": 18.43,
+    "features": 2.31,
+    "rank": 5.47,
+    "rerank": 1.08
    }
   }
  },
@@ -616,7 +616,7 @@
    "parser": "rule baseline (Gemini not configured)"
   },
   "feed": {
-   "request_id": "b2fbde181c3e40d5852020d2ed078221",
+   "request_id": "d5e9c8eb96e741f69d7c4ac7f03e9765",
    "user_id": "p00",
    "items": [
     {
@@ -736,11 +736,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 303.89,
-    "retrieve": 19.02,
-    "features": 2.21,
-    "rank": 6.33,
-    "rerank": 7.2
+    "preferences": 26.34,
+    "retrieve": 17.36,
+    "features": 3.23,
+    "rank": 8.77,
+    "rerank": 2.69
    }
   }
  },
@@ -774,7 +774,7 @@
    "parser": "rule baseline (Gemini not configured)"
   },
   "feed": {
-   "request_id": "4d224c66bf9e47c6ade23ced91ec138c",
+   "request_id": "4053fb25c1864b8cb6498c309fc1b1a9",
    "user_id": "p00",
    "items": [
     {
@@ -896,11 +896,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 262.59,
-    "retrieve": 9.76,
-    "features": 1.26,
-    "rank": 4.13,
-    "rerank": 1.44
+    "preferences": 22.22,
+    "retrieve": 21.65,
+    "features": 4.44,
+    "rank": 4.87,
+    "rerank": 2.32
    }
   }
  },
@@ -934,7 +934,7 @@
    "parser": "rule baseline (Gemini not configured)"
   },
   "feed": {
-   "request_id": "13b5f18d65cb4b6bade74b98e68b0599",
+   "request_id": "42522f45374f417b953f1192976a8bbc",
    "user_id": "p00",
    "items": [
     {
@@ -1054,11 +1054,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 329.18,
-    "retrieve": 14.38,
-    "features": 1.91,
-    "rank": 5.5,
-    "rerank": 5.69
+    "preferences": 25.38,
+    "retrieve": 14.36,
+    "features": 3.22,
+    "rank": 7.67,
+    "rerank": 2.64
    }
   }
  },
@@ -1090,7 +1090,7 @@
    "parser": "rule baseline (Gemini not configured)"
   },
   "feed": {
-   "request_id": "9d25a4860ebb4f6283a61538c851416c",
+   "request_id": "72f061769d7642aaae2d195f5649ccb9",
    "user_id": "p00",
    "items": [
     {
@@ -1135,18 +1135,18 @@
     "excluded_by": {
      "unknown_price": 41350,
      "max_price_usd": 44452,
-     "brands_include": 42646
+     "brands_include": 42615
     },
     "intent_categories": [],
     "text_retrieval": true,
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 233.43,
-    "retrieve": 26.87,
-    "features": 6.04,
-    "rank": 6.58,
-    "rerank": 0.44
+    "preferences": 409.94,
+    "retrieve": 22.59,
+    "features": 2.08,
+    "rank": 5.28,
+    "rerank": 0.76
    }
   }
  },
@@ -1177,7 +1177,7 @@
    "parser": "rule baseline (Gemini not configured)"
   },
   "feed": {
-   "request_id": "021bf58035324d86b8b8227105c763dc",
+   "request_id": "d46ad78d45be41a48a3515dc645079a5",
    "user_id": "p00",
    "items": [
     {
@@ -1256,18 +1256,18 @@
    "preferences_status": "ok",
    "preferences": {
     "excluded_by": {
-     "brands_include": 87435
+     "brands_include": 87396
     },
     "intent_categories": [],
     "text_retrieval": true,
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 291.63,
-    "retrieve": 21.01,
-    "features": 2.65,
-    "rank": 5.52,
-    "rerank": 0.68
+    "preferences": 363.2,
+    "retrieve": 16.23,
+    "features": 1.66,
+    "rank": 4.67,
+    "rerank": 1.09
    }
   }
  },
@@ -1301,7 +1301,7 @@
    "parser": "rule baseline (Gemini not configured)"
   },
   "feed": {
-   "request_id": "29a30e6630614daf8bee62c7cd7df60b",
+   "request_id": "d18a0e01daa940699701225516367eaa",
    "user_id": "p00",
    "items": [
     {
@@ -1421,11 +1421,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 265.3,
-    "retrieve": 21.86,
-    "features": 2.41,
-    "rank": 6.26,
-    "rerank": 2.72
+    "preferences": 23.14,
+    "retrieve": 18.45,
+    "features": 3.07,
+    "rank": 6.32,
+    "rerank": 4.56
    }
   }
  },
@@ -1454,7 +1454,7 @@
    "parser": "rule baseline (Gemini not configured)"
   },
   "feed": {
-   "request_id": "cf2e0b2d1a17469186bae0f52bb8bd88",
+   "request_id": "e11162867eca4688bc87aad9ee04aa16",
    "user_id": "p00",
    "items": [
     {
@@ -1574,11 +1574,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 309.63,
-    "retrieve": 18.55,
-    "features": 3.43,
-    "rank": 7.39,
-    "rerank": 5.96
+    "preferences": 25.55,
+    "retrieve": 18.08,
+    "features": 3.76,
+    "rank": 9.81,
+    "rerank": 2.76
    }
   }
  },
@@ -1612,7 +1612,7 @@
    "parser": "rule baseline (Gemini not configured)"
   },
   "feed": {
-   "request_id": "55754a81ee72455cb059e7d881064842",
+   "request_id": "ae2671c296274564b6e4828904fcf9cc",
    "user_id": "p00",
    "items": [
     {
@@ -1732,11 +1732,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 238.49,
-    "retrieve": 15.88,
-    "features": 2.23,
-    "rank": 6.2,
-    "rerank": 8.85
+    "preferences": 18.58,
+    "retrieve": 13.77,
+    "features": 1.6,
+    "rank": 4.04,
+    "rerank": 6.3
    }
   }
  }

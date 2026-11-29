@@ -57,12 +57,12 @@
     "parser": "rules",
     "queries": 25,
     "all_items_satisfy_rate": 1.0,
-    "empty_feeds": 9
+    "empty_feeds": 4
   },
   "provenance": {
     "config_hash": "cef13a671f3ea15e",
     "bundle": "cef13a67-6bb0eeff",
-    "git_commit": "229bbbefe6c54b84b7705e11599e12b8ea94ea59",
+    "git_commit": "54fdf1025504e3699e51f13d6eee89b46914b5a2",
     "model": null
   }
 }
