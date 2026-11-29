@@ -49,6 +49,15 @@ def build_queries(ds: Dataset, window: int, min_hist: int = WARM_MIN_HIST) -> Qu
     return Queries(window, ds.window_start(window), users, hists, hts, pos)
 
 
+def subsample(q: Queries, n: int) -> Queries:
+    """At most n queries, chosen with the fixed seed (order preserved)."""
+    if len(q.users) <= n:
+        return q
+    sel = np.sort(np.random.default_rng(SEED).choice(len(q.users), n, replace=False))
+    return Queries(q.window, q.t_ms, q.users[sel], [q.histories[i] for i in sel], [q.hist_ts[i] for i in sel],
+                   [q.positives[i] for i in sel])
+
+
 def retrieve_dense(q: Queries, k: int, n_items: int, score_fn, batch: int = 512) -> tuple[np.ndarray, np.ndarray]:
     """Top-k of score_fn(query_indices) -> [b, n_items] per query, excluding history.
 

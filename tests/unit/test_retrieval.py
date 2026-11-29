@@ -26,7 +26,7 @@ def trained(toy, toy_cfg, tmp_path_factory):
 def test_all_sources_return_valid_lists(trained):
     ds, sources, log, _ = trained
     q = build_queries(ds, 2)
-    assert [e["epoch"] for e in log["mf_epochs"]] == [2] and [e["epoch"] for e in log["tt_epochs"]] == [1]
+    assert [e["epoch"] for e in log["mf_epochs"]] == [1, 2] and [e["epoch"] for e in log["tt_epochs"]] == [1]
     for name, s in sources.items():
         idx, score = s.retrieve(q, 50)
         assert idx.shape == (len(q.users), 50), name
@@ -72,4 +72,4 @@ def test_retrieval_report(trained, toy_cfg, tmp_path):
     r = evaluate_retrieval(toy_cfg, ds, sources, out_dir=tmp_path)
     assert (tmp_path / "retrieval_W2.json").exists()
     assert set(r["recall"]) == {"knn", "mf", "tt", "pop", "sem", "union"}
-    assert set(r["leave_one_out_union_recall@500"]) == {"knn", "mf", "tt", "pop", "sem"}
+    assert set(r["leave_one_out_union_recall@500"]) == {k for k, v in toy_cfg.quotas.model_dump().items() if v}

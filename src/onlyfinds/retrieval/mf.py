@@ -19,8 +19,8 @@ class MF:
         self.row_of_code = np.array([row.get(u, -1) for u in ds.user_ids])
 
     @classmethod
-    def train(cls, ds: Dataset, dim: int = 64, epochs: int = 40, lr: float = 5e-3, reg: float = 1e-5,
-              batch: int = 8192, eval_fn=None, eval_every: int = 5) -> tuple["MF", list]:
+    def train(cls, ds: Dataset, dim: int = 64, epochs: int = 20, lr: float = 5e-3, reg: float = 1e-5,
+              batch: int = 8192, eval_fn=None, eval_every: int = 1) -> tuple["MF", list]:
         """Train BPR; if eval_fn(model) -> float is given, keep the best checkpoint. Returns (model, log)."""
         torch.manual_seed(SEED)
         rng = np.random.default_rng(SEED)
@@ -28,11 +28,11 @@ class MF:
         m = (ds.inter_win == 0) & (ds.inter_item < v)
         codes, items = ds.row_user()[m], ds.inter_item[m].astype(np.int64)
         uniq, u_rows = np.unique(codes, return_inverse=True)
-        ue = torch.nn.Embedding(len(uniq), dim)
-        ie = torch.nn.Embedding(v, dim)
+        ue = torch.nn.Embedding(len(uniq), dim, sparse=True)  # sparse: each step touches only its batch rows
+        ie = torch.nn.Embedding(v, dim, sparse=True)
         for e in (ue, ie):
             torch.nn.init.normal_(e.weight, std=0.1)
-        opt = torch.optim.Adam([ue.weight, ie.weight], lr=lr)
+        opt = torch.optim.SparseAdam([ue.weight, ie.weight], lr=lr)
         log, best = [], None
         for epoch in range(1, epochs + 1):
             perm = rng.permutation(len(items))

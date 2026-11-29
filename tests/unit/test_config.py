@@ -17,7 +17,7 @@ def test_default_config_loads():
     cfg = load_config()
     assert cfg.category == "Video_Games"
     assert cfg.rerank.lambda_ == 0.7
-    assert cfg.quotas.tt == 150
+    assert cfg.quotas.tt == 300 and cfg.quotas.knn == 0
     assert cfg.start_date.isoformat() == "2019-01-01"
 
 

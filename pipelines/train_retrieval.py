@@ -1,4 +1,6 @@
-"""Train retrieval sources on W0; pick MF/two-tower epochs by W2 Recall@300 -> artifacts/{category}/retrieval/.
+"""Train retrieval sources on W0 -> artifacts/{category}/retrieval/.
+
+MF and two-tower epochs are picked by Recall@300 on a <= 20K-user W2 subsample.
 
 Usage: python pipelines/train_retrieval.py [--config configs/default.yaml]
 """
@@ -13,7 +15,7 @@ import scipy.sparse as sp
 
 from onlyfinds.config import Config, config_hash, load_config
 from onlyfinds.data.load import Dataset, load, processed_dir
-from onlyfinds.evaluation.protocol import build_queries, candidate_recall
+from onlyfinds.evaluation.protocol import build_queries, candidate_recall, subsample
 from onlyfinds.retrieval.item_knn import ItemKNN
 from onlyfinds.retrieval.mf import MF
 from onlyfinds.retrieval.semantic import embed, load_or_embed
@@ -21,11 +23,12 @@ from onlyfinds.retrieval.sources import artifacts_dir
 from onlyfinds.retrieval.two_tower import TwoTower
 
 SELECT_N = 300
+SELECT_USERS = 20_000  # epoch selection on a fixed W2 subsample keeps per-epoch eval cheap
 
 
-def train_all(cfg: Config, ds: Dataset, out: Path, embed_fn=embed, mf_epochs: int = 40, tt_epochs: int = 10) -> dict:
+def train_all(cfg: Config, ds: Dataset, out: Path, embed_fn=embed, mf_epochs: int = 20, tt_epochs: int = 10) -> dict:
     out.mkdir(parents=True, exist_ok=True)
-    q2 = build_queries(ds, 2)
+    q2 = subsample(build_queries(ds, 2), SELECT_USERS)
 
     def w2_recall(source) -> float:
         return float(candidate_recall(source.retrieve(q2, SELECT_N)[0], q2, [SELECT_N])[f"recall@{SELECT_N}"].mean())
@@ -37,7 +40,7 @@ def train_all(cfg: Config, ds: Dataset, out: Path, embed_fn=embed, mf_epochs: in
     emb = load_or_embed(ds, out, embed_fn)
     log["embed_s"] = round(time.time() - t0, 1)
     t0 = time.time()
-    mf, log["mf_epochs"] = MF.train(ds, epochs=mf_epochs, eval_fn=w2_recall, eval_every=min(5, mf_epochs))
+    mf, log["mf_epochs"] = MF.train(ds, epochs=mf_epochs, eval_fn=w2_recall)
     mf.save(out / "mf.npz")
     log["mf_s"] = round(time.time() - t0, 1)
     t0 = time.time()

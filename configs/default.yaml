@@ -5,7 +5,7 @@ window_quantiles: [0.60, 0.75, 0.875]  # W0|W1|W2|W3 by timestamp
 min_user_train: 5
 min_item_w0: 5
 N_candidates: 500
-quotas: {knn: 100, mf: 100, tt: 150, pop: 50, sem: 50}
+quotas: {knn: 0, mf: 0, tt: 300, pop: 200, sem: 0}  # P3 gate on W2: knn/mf/sem < pop@300; reports/Video_Games/retrieval_W2.json
 K_eval: [10, 20, 50]
 K_feed: 20
 bootstrap: 1000
