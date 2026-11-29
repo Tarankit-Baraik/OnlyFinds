@@ -57,7 +57,7 @@ def retrieve_dense(q: Queries, k: int, n_items: int, score_fn, batch: int = 512)
     idx_out, score_out = [], []
     for lo in range(0, len(q.users), batch):
         rows = np.arange(lo, min(lo + batch, len(q.users)))
-        scores = np.array(score_fn(rows), dtype=np.float64)
+        scores = np.array(score_fn(rows), dtype=np.float32)  # float32 halves memory at full-catalog width
         for r, i in enumerate(rows):
             h = q.histories[i]
             scores[r, h[h < n_items]] = -np.inf
@@ -83,10 +83,15 @@ def candidate_recall(idx: np.ndarray, q: Queries, ks: list[int]) -> dict[str, np
 
 def bootstrap_ci(per_user: dict[str, np.ndarray], n_boot: int) -> dict[str, dict]:
     n = len(next(iter(per_user.values())))
-    # shortcut: holds n_boot * n_users ints in memory; chunk if eval users exceed ~1e5.
-    idx = np.random.default_rng(SEED).integers(0, n, size=(n_boot, n))
+    rng = np.random.default_rng(SEED)
+    means = {name: [] for name in per_user}
+    for lo in range(0, n_boot, 50):  # chunks keep memory at 50 * n_users ints
+        idx = rng.integers(0, n, size=(min(50, n_boot - lo), n))
+        for name, v in per_user.items():
+            means[name].append(v[idx].mean(1))
     return {
-        name: {"mean": float(v.mean()), "ci95": [float(x) for x in np.percentile(v[idx].mean(1), [2.5, 97.5])]}
+        name: {"mean": float(v.mean()),
+               "ci95": [float(x) for x in np.percentile(np.concatenate(means[name]), [2.5, 97.5])]}
         for name, v in per_user.items()
     }
 

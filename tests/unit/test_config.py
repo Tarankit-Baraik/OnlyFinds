@@ -60,4 +60,4 @@ def test_non_mapping_rejected(tmp_path):
 
 def test_electronics_config_loads():
     cfg = load_config("configs/electronics.yaml")
-    assert cfg.category == "Electronics" and cfg.user_sample_pct == 10
+    assert cfg.category == "Electronics" and cfg.user_sample_pct == 100

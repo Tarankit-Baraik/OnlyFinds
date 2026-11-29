@@ -65,3 +65,11 @@ def test_beyond_accuracy():
     assert out["coverage@2"] == 0.5
     assert out["novelty@2"] == pytest.approx((1 + 2 + 1) / 3)
     assert out["cat_entropy@2"] == pytest.approx(0.5)
+
+
+def test_topk_partition_path_matches_full_sort():
+    rng = np.random.default_rng(1)
+    scores = rng.integers(0, 5, size=(20, 300)).astype(np.float32)  # heavy ties
+    scores[:, ::7] = -np.inf
+    full = np.argsort(-scores, axis=1, kind="stable")[:, :10]
+    assert (topk(scores, 10) == np.where(np.isneginf(np.take_along_axis(scores, full, 1)), -1, full)).all()

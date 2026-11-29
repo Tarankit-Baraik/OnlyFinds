@@ -9,7 +9,15 @@ import numpy as np
 
 def topk(scores: np.ndarray, k: int) -> np.ndarray:
     """Top-k indices per row by score desc; ties go to the lower index. -inf entries become -1 padding."""
-    order = np.argsort(-scores, axis=1, kind="stable")[:, :k]
+    if k < scores.shape[1]:
+        # partition finds each row's k-th largest score; only items at or above it get the exact (score, index) sort
+        thr = -np.partition(-scores, k - 1, axis=1)[:, k - 1]
+        order = np.empty((len(scores), k), dtype=np.int64)
+        for r, row in enumerate(scores):
+            cand = np.flatnonzero(row >= thr[r])
+            order[r] = cand[np.lexsort((cand, -row[cand]))][:k]
+    else:
+        order = np.argsort(-scores, axis=1, kind="stable")
     order = np.where(np.isneginf(np.take_along_axis(scores, order, 1)), -1, order)
     return np.pad(order, ((0, 0), (0, k - order.shape[1])), constant_values=-1)  # fewer items than k
 

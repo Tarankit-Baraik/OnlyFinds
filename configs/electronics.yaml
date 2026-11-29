@@ -1,6 +1,6 @@
 category: Electronics
 start_date: "2019-01-01"
-user_sample_pct: 10
+user_sample_pct: 100
 window_quantiles: [0.60, 0.75, 0.875]  # W0|W1|W2|W3 by timestamp
 min_user_train: 5
 min_item_w0: 5
