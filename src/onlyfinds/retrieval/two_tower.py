@@ -66,12 +66,12 @@ def history_tensor(histories: list[np.ndarray], hist_len: int) -> torch.Tensor:
 
 
 def training_examples(ds: Dataset, hist_len: int) -> tuple[np.ndarray, np.ndarray]:
-    """W0 examples: (history [N, hist_len] catalog idx -1 padded, target [N] vocab idx)."""
+    """W0 examples: (history [N, hist_len] int32 catalog idx -1 padded, target [N] vocab idx)."""
     starts = ds.user_start[ds.row_user()]
     g = np.flatnonzero((ds.inter_win == 0) & (ds.inter_item < ds.n_vocab) & (np.arange(len(ds.inter_item)) > starts))
     cols = g[:, None] - hist_len + np.arange(hist_len)[None, :]
     hist = np.where(cols >= starts[g][:, None], ds.inter_item[np.maximum(cols, 0)], -1)  # earlier rows are all W0
-    return hist.astype(np.int64), ds.inter_item[g].astype(np.int64)
+    return hist.astype(np.int32), ds.inter_item[g].astype(np.int64)  # int32 history: ~1 GB less at full scale
 
 
 class TwoTower:
@@ -98,7 +98,7 @@ class TwoTower:
             perm = rng.permutation(len(target))
             for lo in range(0, len(perm), batch):
                 sel = perm[lo : lo + batch]
-                h, t = torch.from_numpy(hist[sel]), torch.from_numpy(target[sel])
+                h, t = torch.from_numpy(hist[sel].astype(np.int64)), torch.from_numpy(target[sel])
                 logits = model.user_vec(feats, h) @ model.item_vec(feats, t).T / temp - logq[t][None, :]
                 same = (t[:, None] == t[None, :]) & ~torch.eye(len(t), dtype=torch.bool)
                 loss = F.cross_entropy(logits.masked_fill(same, float("-inf")), torch.arange(len(t)))

@@ -3,7 +3,7 @@
 import hashlib
 from datetime import date
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -57,6 +57,7 @@ class Gemini(Strict):
 
 class Config(Strict):
     category: Annotated[str, Field(min_length=1)]
+    source: Literal["raw", "5core"] = "raw"  # 5core: UCSD benchmark ratings CSV + streamed meta
     start_date: date
     user_sample_pct: Annotated[float, Field(gt=0, le=100)]
     window_quantiles: tuple[float, float, float]

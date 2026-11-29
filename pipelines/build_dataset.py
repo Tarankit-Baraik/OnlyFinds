@@ -24,6 +24,20 @@ META_COLS = {"parent_asin": "VARCHAR", "title": "VARCHAR", "main_category": "VAR
 EARLIEST_SANE = datetime(1995, 1, 1, tzinfo=UTC)
 
 
+def raw_files(cfg: Config, raw_dir: Path) -> tuple[Path, Path]:
+    reviews = f"{cfg.category}.5core.csv.gz" if cfg.source == "5core" else f"{cfg.category}.jsonl.gz"
+    return raw_dir / reviews, raw_dir / f"meta_{cfg.category}.jsonl.gz"
+
+
+def reviews_sql(cfg: Config, raw_dir: Path) -> str:
+    path = raw_files(cfg, raw_dir)[0]
+    if cfg.source == "5core":  # benchmark CSV has user_id, parent_asin, rating, timestamp only
+        cols = "{'user_id': 'VARCHAR', 'parent_asin': 'VARCHAR', 'rating': 'DOUBLE', 'timestamp': 'BIGINT'}"
+        return (f"(SELECT *, NULL::BOOLEAN AS verified_purchase FROM "
+                f"read_csv('{path.as_posix()}', header = true, columns = {cols}))")
+    return read_json(path, REVIEW_COLS)
+
+
 def read_json(path: Path, cols: dict[str, str]) -> str:
     spec = ", ".join(f"'{k}': '{v}'" for k, v in cols.items())
     return f"read_json('{path.as_posix()}', format='newline_delimited', columns={{{spec}}})"
@@ -54,7 +68,7 @@ def build(cfg: Config, raw_dir: Path, out_dir: Path) -> dict:
     con = connect()
     con.execute(
         "CREATE TABLE raw AS SELECT user_id, parent_asin, rating, epoch_ms(timestamp)::TIMESTAMPTZ AS ts, "
-        f"verified_purchase FROM {read_json(raw_dir / f'{cfg.category}.jsonl.gz', REVIEW_COLS)}"
+        f"verified_purchase FROM {reviews_sql(cfg, raw_dir)}"
     )
     stats = validate_raw(con)
 
@@ -75,7 +89,7 @@ def build(cfg: Config, raw_dir: Path, out_dir: Path) -> dict:
         raise ValueError(f"no interactions on/after start_date {cfg.start_date}")
     stats |= {"rows": n, "users": users, "items": items}
 
-    con.execute(f"CREATE TABLE meta AS SELECT * FROM {read_json(raw_dir / f'meta_{cfg.category}.jsonl.gz', META_COLS)}")
+    con.execute(f"CREATE TABLE meta AS SELECT * FROM {read_json(raw_files(cfg, raw_dir)[1], META_COLS)}")
     con.execute(
         """CREATE TABLE items0 AS SELECT parent_asin, title, main_category, categories, store,
         try_cast(price AS DOUBLE) AS price, description, features FROM meta
@@ -118,7 +132,7 @@ def run(cfg: Config, raw: Path, out: Path) -> dict:
     """Full pipeline: build, splits, manifest.json. Returns the manifest."""
     build_stats = build(cfg, raw, out)
     splits = make_splits(cfg, out)
-    files = [raw / f"{cfg.category}.jsonl.gz", raw / f"meta_{cfg.category}.jsonl.gz",
+    files = [*raw_files(cfg, raw),
              *(out / f"{n}.parquet" for n in ("interactions", "items", "splits"))]
     manifest = {
         "category": cfg.category,

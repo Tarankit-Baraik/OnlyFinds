@@ -1,3 +1,4 @@
+import gzip
 from datetime import UTC, datetime
 
 import duckdb
@@ -109,3 +110,15 @@ def test_user_sample_keeps_full_histories(tmp_path, toy, toy_cfg):
     full, part = counts(out), counts(half)
     assert 0.3 < len(part) / len(full) < 0.7
     assert all(full[u] == n for u, n in part.items())
+
+
+def test_five_core_csv_source(tmp_path, toy_cfg):
+    cfg = toy_cfg.model_copy(update={"source": "5core"})
+    raw, out = tmp_path / "raw", tmp_path / "out"
+    raw.mkdir()
+    csv = b"user_id,parent_asin,rating,timestamp\nU1,A1,5.0,1640995200123\nU1,A1,2.0,1640995300000\n"
+    (raw / f"{cfg.category}.5core.csv.gz").write_bytes(gzip.compress(csv))
+    _write(raw / f"meta_{cfg.category}.jsonl.gz", META)
+    build(cfg, raw, out)
+    rows = duckdb.execute(f"SELECT * FROM '{(out / 'interactions.parquet').as_posix()}'").fetchall()
+    assert rows == [("U1", "A1", 5.0, datetime(2022, 1, 1, 0, 0, 0, 123000, tzinfo=UTC), None)]

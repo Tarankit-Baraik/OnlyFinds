@@ -3,6 +3,15 @@
 Source: Amazon Reviews 2023 raw files from `https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/`
 (the handbook's `datarepo.eng.ucsd.edu` host returns 404). Built by `pipelines/build_dataset.py`.
 
+Categories (one processed dir each, `data/processed/{category}/`):
+- **Video_Games** (dev, `configs/default.yaml`): full raw reviews + meta, start 2019-01-01.
+- **Electronics** (final, `configs/electronics.yaml`, `source: 5core`): UCSD 5-core benchmark ratings CSV
+  (`benchmark/5core/rating_only/Electronics.csv.gz`: user_id, parent_asin, rating, timestamp) from 2021-01-01;
+  meta streamed and filtered to 5-core items (full 1.3 GB meta never stored). `verified_purchase` is NULL.
+  **Leakage caveat:** the 5-core filter (users and items with >= 5 ratings) was computed by UCSD over the full
+  timeline, so population selection uses future (W2/W3) activity. Train-window core flags below still apply.
+  Reported Electronics metrics carry this limitation.
+
 ## data/processed/interactions.parquet
 One row per (user_id, parent_asin): earliest interaction on/after `start_date`, after user hash-sampling.
 
@@ -34,8 +43,7 @@ images, videos, details.
 
 **cat_leaf rule:** the first `categories` level (1-based) with 10-200 distinct values over the item table.
 If no level qualifies, `main_category` is used. Recorded in `manifest.json` as `build.cat_leaf_source`.
-- All_Beauty: `categories` is empty for 100% of items, so cat_leaf = main_category (2 values: All Beauty,
-  Premium Beauty). Category features are near-constant in dev; this is expected.
+- Video_Games: level 2. All_Beauty (dropped: 51 W2 eval users) had empty `categories`, hence the fallback.
 - Toy fixture: level 3 (18 values).
 
 ## data/processed/splits.parquet

@@ -1,8 +1,8 @@
 """Stream-download raw Amazon Reviews 2023 files for one category; sha256 recorded in checksums.json.
 
-Full download (resumable): python pipelines/download.py --category Video_Games
-Sampled (no full raw on disk): python pipelines/download.py --category Electronics --sample-pct 10
-  keeps reviews of hash-sampled users (same rule as build_dataset) and meta rows for their items.
+Full raw (resumable): python pipelines/download.py --category Video_Games
+5-core: python pipelines/download.py --category Electronics --five-core
+  fetches the benchmark ratings CSV, then streams meta keeping only rows for its items (full meta never stored).
 """
 
 import argparse
@@ -16,11 +16,10 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from onlyfinds.data.provenance import sha256_file
-from onlyfinds.data.sample import keep_user
 
 # Handbook URL (datarepo.eng.ucsd.edu) returns 404 since the dataset moved; this is the current host.
 BASE = "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw"
-USER_RE = re.compile(rb'"user_id":\s*"([^"]+)"')
+BENCH = "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only"
 ASIN_RE = re.compile(rb'"parent_asin":\s*"([^"]+)"')
 
 
@@ -84,39 +83,38 @@ def stream_filter(url: str, dest: Path, keep) -> str:
     return src.h.hexdigest()
 
 
-def download(category: str, out: Path, sample_pct: float = 100) -> dict:
+def five_core_asins(path: Path) -> set[bytes]:
+    with gzip.open(path, "rb") as f:
+        header = next(f).strip()
+        if header != b"user_id,parent_asin,rating,timestamp":
+            raise ValueError(f"{path}: unexpected 5-core header {header!r}")
+        return {line.split(b",", 2)[1] for line in f}
+
+
+def download(category: str, out: Path, five_core: bool = False) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     sums_path = out / "checksums.json"
     sums = json.loads(sums_path.read_text()) if sums_path.exists() else {}
-    files = urls(category)
-    for name in files:
-        had = sums.get(name, {}).get("sample_pct", 100)
-        if (out / name).exists() and had != sample_pct:
-            raise ValueError(f"{out / name} was sampled at {had}%, not {sample_pct}%; delete it first")
-
-    if sample_pct >= 100:
-        for name, url in files.items():
-            if not (out / name).exists():
-                print(f"downloading {url}")
-                fetch(url, out / name)
-                sums[name] = {}
-    elif not all((out / name).exists() for name in files):
-        asins: set[bytes] = set()
-
-        def keep_review(line: bytes) -> bool:
-            if keep_user(USER_RE.search(line).group(1), sample_pct):
-                asins.add(ASIN_RE.search(line).group(1))
-                return True
-            return False
-
-        (r_name, r_url), (m_name, m_url) = files.items()
-        print(f"streaming {r_url} (keeping {sample_pct}% of users)")
-        sums[r_name] = {"source_sha256": stream_filter(r_url, out / r_name, keep_review), "sample_pct": sample_pct}
-        print(f"streaming {m_url} (keeping meta for {len(asins)} items)")
-        src = stream_filter(m_url, out / m_name, lambda line: ASIN_RE.search(line).group(1) in asins)
-        sums[m_name] = {"source_sha256": src, "sample_pct": sample_pct}
-
-    for name in files:
+    (r_name, r_url), (m_name, m_url) = urls(category).items()
+    if five_core:
+        r_name, r_url = f"{category}.5core.csv.gz", f"{BENCH}/{category}.csv.gz"
+    elif sums.get(m_name, {}).get("filtered_to"):
+        raise ValueError(f"{out / m_name} is filtered to 5-core items; delete it before a full download")
+    if not (out / r_name).exists():
+        print(f"downloading {r_url}")
+        fetch(r_url, out / r_name)
+        sums[r_name] = {}
+    if not (out / m_name).exists():
+        if five_core:
+            asins = five_core_asins(out / r_name)
+            print(f"streaming {m_url} (keeping meta for {len(asins)} 5-core items)")
+            src = stream_filter(m_url, out / m_name, lambda line: ASIN_RE.search(line).group(1) in asins)
+            sums[m_name] = {"source_sha256": src, "filtered_to": r_name}
+        else:
+            print(f"downloading {m_url}")
+            fetch(m_url, out / m_name)
+            sums[m_name] = {}
+    for name in (r_name, m_name):
         sums[name] = sums.get(name, {}) | {"sha256": sha256_file(out / name)}
         print(f"{name} {sums[name]}")
     sums_path.write_text(json.dumps(sums, indent=2, sort_keys=True))
@@ -127,6 +125,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--category", required=True)
     ap.add_argument("--out", type=Path, default=Path("data/raw"))
-    ap.add_argument("--sample-pct", type=float, default=100)
+    ap.add_argument("--five-core", action="store_true", help="UCSD 5-core ratings CSV + meta for its items only")
     a = ap.parse_args()
-    download(a.category, a.out, a.sample_pct)
+    download(a.category, a.out, a.five_core)
