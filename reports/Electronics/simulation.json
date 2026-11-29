@@ -1,0 +1,31 @@
+{
+  "label": "simulated (replay of logged W3 interactions)",
+  "users": 500,
+  "K": 20,
+  "hit_rate_per_step": [
+    0.04,
+    0.05673758865248227,
+    0.061224489795918366,
+    0.038461538461538464,
+    0.0625
+  ],
+  "hit_rate_overall": 0.045081967213114756,
+  "users_per_step": [
+    500,
+    141,
+    49,
+    26,
+    16
+  ],
+  "discovery_rate_of_hits": 0.030303030303030304,
+  "tail_share_of_hits": 0.030303030303030304,
+  "catalog_coverage": 0.015240655947183473,
+  "mean_ild": 0.6253757298074133,
+  "repetition_between_steps": 0.8215517241379311,
+  "provenance": {
+    "config_hash": "7bed586c02ae2ec9",
+    "bundle": "7bed586c-c4e96362",
+    "git_commit": "d9da4627c3d3456886c5c1e5f0644dae85756d27-dirty",
+    "seed": 42
+  }
+}

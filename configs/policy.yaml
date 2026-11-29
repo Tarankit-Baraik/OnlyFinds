@@ -1,3 +1,10 @@
+Electronics:
+  brand_cap: 1000000000
+  cat_cap: 1000000000
+  dup_cos: 1.01
+  lambda: 1.0
+  novelty_w: 0.0
+  source: rerank_W2.json
 Video_Games:
   brand_cap: 2
   cat_cap: 2
