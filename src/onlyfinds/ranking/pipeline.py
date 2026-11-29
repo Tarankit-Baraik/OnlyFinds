@@ -1,14 +1,20 @@
 """Candidate generation + features + labels for ranker training, evaluation and re-rank sweeps (chunked)."""
 
+from pathlib import Path
+
 import numpy as np
 
 from onlyfinds.config import Config
+from onlyfinds.data.load import Dataset
 from onlyfinds.evaluation.protocol import Queries
-from onlyfinds.features.build import build_matrix
+from onlyfinds.features.build import build_matrix, context
+from onlyfinds.ranking.ranker import Ranker
 from onlyfinds.retrieval.merge import merge
-from onlyfinds.retrieval.sources import ORDER
+from onlyfinds.retrieval.semantic import load_or_embed
+from onlyfinds.retrieval.sources import ORDER, load_sources
 
 CHUNK = 2_000
+TOP = 100  # ranked candidates kept per query for re-ranking
 
 
 def candidates(sources: dict, q: Queries, cfg: Config):
@@ -36,3 +42,22 @@ def featurize(q: Queries, sources: dict, cfg: Config, ctx, m: int):
 def keep_positive_groups(x, y, rq, ri):
     has = np.bincount(rq, weights=y)[rq] > 0
     return x[has], y[has], rq[has], ri[has]
+
+
+def ranked_candidates(cfg: Config, ds: Dataset, q: Queries, art: Path) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Per query: (top-TOP items, ranker scores) from the trained ranker."""
+    sources, ranker = load_sources(cfg, ds, art), Ranker.load(art.parent / "ranker" / "ranker.pkl")
+    ctx = context(ds, load_or_embed(ds, art), sources["knn"].sim, cfg.hist_len, q.t_ms)
+    x, _, rq, ri, _ = featurize(q, sources, cfg, ctx, len(ds.item_ids) + 1)
+    return top_by_score(rq, ri, ranker.predict(x), len(q.users), TOP)
+
+
+def top_by_score(rq, ri, scores, n_queries: int, top: int) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Per query: its top candidates by score (stable) with their scores. Rows are contiguous per query."""
+    bounds = np.searchsorted(rq, np.arange(n_queries + 1))
+    out = []
+    for i in range(n_queries):
+        items, sc = ri[bounds[i]:bounds[i + 1]], scores[bounds[i]:bounds[i + 1]]
+        o = np.argsort(-sc, kind="stable")[:top]
+        out.append((items[o], sc[o]))
+    return out

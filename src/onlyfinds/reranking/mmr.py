@@ -75,3 +75,12 @@ def rerank(items: np.ndarray, rel: np.ndarray, emb: np.ndarray, cat: np.ndarray,
                                       "cos": float(sim[j, d])}
         alive &= ~dup
     return items[chosen], trace + list(dropped.values())
+
+
+def apply_policy(ranked, ds: Dataset, emb, nov, p: Policy, k: int, width: int) -> np.ndarray:
+    """Re-rank each (items, scores) pair to k items; returns [n, width] -1 padded."""
+    recs = np.full((len(ranked), width), -1, dtype=np.int64)
+    for i, (items, sc) in enumerate(ranked):
+        sel, _ = rerank(items, sc, emb, ds.item_cat, ds.item_store, nov, k, p)
+        recs[i, : len(sel)] = sel
+    return recs

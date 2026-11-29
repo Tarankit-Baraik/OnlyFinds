@@ -87,3 +87,11 @@ def test_no_bundle_gives_503(toy_cfg, db):
     assert c.get("/api/v1/health").json()["engine"] == "unavailable"
     r = c.get("/api/v1/feed", params={"user_id": "p00"})
     assert r.status_code == 503 and r.json()["error"]["code"] == "unavailable"
+
+
+def test_simulator_on_toy(engine, toy_cfg):
+    from onlyfinds.evaluation.simulator import simulate
+
+    r = simulate(engine, toy_cfg, n_users=20, max_steps=3)
+    assert r["users"] == 20 and len(r["hit_rate_per_step"]) == 3 and 0 <= r["hit_rate_overall"] <= 1
+    assert r["label"].startswith("simulated")
