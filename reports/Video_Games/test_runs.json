@@ -1,0 +1,20 @@
+[
+  {
+    "config_hash": "cef13a671f3ea15e",
+    "git_commit": "cf4e0fc88f8f430a6d6749737b1fac839a7a9abc",
+    "utc": "2026-11-29T08:39:12.742586+00:00",
+    "names": [
+      "random",
+      "pop",
+      "pop_cat",
+      "knn",
+      "mf",
+      "tt",
+      "sem",
+      "union",
+      "ranker",
+      "rerank"
+    ],
+    "forced": false
+  }
+]
