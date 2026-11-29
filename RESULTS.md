@@ -51,8 +51,8 @@ No policy met the rule; re-ranking disabled.
 
 | concurrency | p50 ms | p95 ms | p99 ms | within budget |
 |---|---|---|---|---|
-| 1 | 21.11 | 26.42 | 27.32 | True |
-| 8 | 124.85 | 290.5 | 382.46 | False |
+| 1 | 16.67 | 17.73 | 18.68 | True |
+| 8 | 102.02 | 136.9 | 193.83 | True |
 
 Budget p95 <= 150 ms. Hardware: AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, 16 logical CPUs, 15.4 GB RAM, Windows-11-10.0.26300-SP0.
 
@@ -116,8 +116,8 @@ Chosen lambda=1.0, cat_cap=2: NDCG@20 0.0384 (loss 0.050), ILD@20 0.673, distinc
 
 | concurrency | p50 ms | p95 ms | p99 ms | within budget |
 |---|---|---|---|---|
-| 1 | 12.76 | 13.75 | 14.1 | True |
-| 8 | 89.61 | 115.57 | 166.4 | True |
+| 1 | 10.94 | 11.87 | 12.46 | True |
+| 8 | 93.5 | 116.15 | 179.02 | True |
 
 Budget p95 <= 150 ms. Hardware: AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, 16 logical CPUs, 15.4 GB RAM, Windows-11-10.0.26300-SP0.
 
