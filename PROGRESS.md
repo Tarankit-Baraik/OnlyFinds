@@ -1,30 +1,28 @@
 # PROGRESS
 
-Current: P3 candidate generation on both categories. P0, P1, P2 gates passed (2026-11-29).
+Current: P0-P9 built. Video_Games (dev) passed every gate incl. W3 once. Electronics (final) running P3 training.
 
-## Datasets
-- Video_Games (dev, configs/default.yaml): full raw from 2019. 2.0M rows, 1.44M users, 87.7K items, vocab 22,470;
-  W2 warm users 9,220 (5,398 with vocab positive).
-- Electronics (final, configs/electronics.yaml, source 5core): UCSD 5-core ratings from 2021, meta downloaded
-  resumably, filtered to 368K 5-core items, full meta deleted. 3.4M rows, 979K users, 195K items, vocab 75,128;
-  warm users W1/W2/W3 81,346 / 77,573 / 89,813.
+## Gates
+- P0-P2: passed (both categories have W2 baselines; pop > random; random ~ K/|vocab|).
+- P3 VG: only tt beats pop@300 -> quotas tt 300 / pop 200; union@500 >= best single. Electronics: pending.
+- P4 VG: lambdarank NDCG@20 > union order (non-overlapping CIs). P5 VG: API tests, click/hide, tampered bundle,
+  latency (c=1 p95 within 150 ms; c=8 over budget, reported). P6: mocked tests green; hard constraints 100%.
+- P7 VG: W3 ladder run once (reports/Video_Games/test_runs.json), simulation, RESULTS.md generated.
+- P8: web build + lint pass; demo renders all routes from static JSON (checked in browser). P9: docs written.
 
-## Done
-- P0-P2 (see git log). VG W2 recall@50: random 0.0018, pop 0.0677, pop_cat 0.1072.
-- P3 code: knn, mf, sem, tt, pop, merge, train_retrieval, eval_retrieval (toy-tested).
-- Full-catalog scale: partition top-k (exact ties), chunked bootstrap, float32 scores.
-
-## Running / next
-- Electronics baselines W2; VG train_retrieval; then Electronics train_retrieval; eval_retrieval both; P3 gate.
+## Next (Electronics, configs/electronics.yaml)
+train_retrieval (running) -> eval_retrieval -> set quotas by P3 rule -> train_ranker -> eval_rerank ->
+export_artifacts -> bench_latency -> eval_prefs -> run_test_once -> simulator -> make_results_md.
 
 ## Decisions
-- Package `onlyfinds`; raw host mcauleylab.ucsd.edu (handbook URL 404); All_Beauty dropped (too sparse).
-- Electronics 5-core: population selected on full timeline (UCSD), documented leakage caveat; no extra <3 pruning
-  (eval already needs >= 3 history). verified_purchase NULL for 5core.
-- Offline data prep only: download.py is the sole network step; build/train/serve read local files.
-- No FAISS: exact matmul (handbook); artifacts bundled at P5 export.
-- Per-category dirs data/processed/{cat}, reports/{cat}, artifacts/{cat}; window column `win`.
-- Eval positives = window items in vocab. MF/TT epochs selected on W2 Recall@300.
+- Package onlyfinds; raw host mcauleylab.ucsd.edu (handbook URL 404); All_Beauty dropped (51 eval users).
+- Electronics = UCSD 5-core ratings from 2021, meta downloaded resumably then filtered (leakage caveat documented).
+- Offline prep is the only network step; serving reads a sha256-verified bundle (incl. MiniLM encoder).
+- No FAISS (exact matmul); no C_* features (constant per window); no extra <3-user pruning.
+- Gemini: lax twin schema to SDK, strict re-validation; SDK uses httpx2 (timeouts caught for httpx2 and httpx).
+- Window column `win`; eval positives = vocab items; MF/TT epochs on a <= 20K-user W2 subsample.
 
-## Blockers / unverified
-- CI not re-checked since CPU-torch change. Node 20 actions deprecated warning.
+## Unverified / needs user
+- Live Gemini eval pending: needs GEMINI_API_KEY + GEMINI_MODEL (scripts/eval_prefs.py resumes).
+- tests/evaluation/pref_set.jsonl labels are drafts ("reviewed": false) until the user reviews them.
+- Vercel deploy of apps/web demo is the user's step. CI Node 20 action deprecation warning.
