@@ -2,7 +2,7 @@
 
 Start here in a new chat. Read this file, then `PROGRESS.md`, then the handbook phase you touch
 (`PULSERANK_BUILD.md` at repo root: local only, git-excluded; original in the user's Downloads).
-Repo: https://github.com/Tarankit-Baraik/OnlyFinds (branch `main`, last pushed `ae2f9ad`, CI green).
+Repo: https://github.com/Tarankit-Baraik/OnlyFinds (branch `main`; `316eb19` CI green, run 46286433582).
 
 ## 1. Aim
 
