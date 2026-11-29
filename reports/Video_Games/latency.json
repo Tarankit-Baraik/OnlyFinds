@@ -1,0 +1,78 @@
+{
+  "requests": 200,
+  "budget_feed_p95_ms": 150,
+  "scope": "in-process engine, no HTTP/LLM",
+  "concurrency": {
+    "1": {
+      "retrieve": {
+        "p50": 11.07,
+        "p95": 23.56,
+        "p99": 37.83
+      },
+      "features": {
+        "p50": 2.1,
+        "p95": 6.44,
+        "p99": 11.97
+      },
+      "rank": {
+        "p50": 0.94,
+        "p95": 1.71,
+        "p99": 4.03
+      },
+      "rerank": {
+        "p50": 7.54,
+        "p95": 13.7,
+        "p99": 18.61
+      },
+      "total": {
+        "p50": 28.4,
+        "p95": 47.31,
+        "p99": 72.23
+      }
+    },
+    "8": {
+      "retrieve": {
+        "p50": 112.01,
+        "p95": 172.91,
+        "p99": 203.59
+      },
+      "features": {
+        "p50": 15.41,
+        "p95": 45.52,
+        "p99": 65.44
+      },
+      "rank": {
+        "p50": 2.56,
+        "p95": 15.29,
+        "p99": 25.18
+      },
+      "rerank": {
+        "p50": 13.23,
+        "p95": 34.96,
+        "p99": 47.27
+      },
+      "total": {
+        "p50": 158.12,
+        "p95": 222.63,
+        "p99": 246.8
+      }
+    }
+  },
+  "hardware": {
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cpus": 16,
+    "ram_gb": 15.4,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3"
+  },
+  "provenance": {
+    "config_hash": "cef13a671f3ea15e",
+    "bundle": "cef13a67-6bb0eeff",
+    "git_commit": "dedae34c051c2b42181d2fe64075560d7c7aa290",
+    "seed": 42
+  },
+  "within_budget": {
+    "1": true,
+    "8": false
+  }
+}
