@@ -15,13 +15,16 @@ from onlyfinds.config import SEED, Config
 from onlyfinds.data.load import load
 from onlyfinds.evaluation.protocol import Queries
 from onlyfinds.features.build import build_matrix, context
+from onlyfinds.preferences.apply import apply_spec
+from onlyfinds.preferences.schema import PreferenceSpec
 from onlyfinds.ranking.ranker import Ranker
-from onlyfinds.reranking.mmr import Policy, novelty, rerank
+from onlyfinds.reranking.mmr import Policy, novelty, rerank, unit
 from onlyfinds.retrieval.merge import merge
 from onlyfinds.retrieval.semantic import load_or_embed
 from onlyfinds.retrieval.sources import ORDER, load_sources
 
 N_PERSONAS = 20
+PREF_SEM_QUOTA = 100  # candidates retrieved by preference text when a spec carries text
 
 
 class Engine:
@@ -42,8 +45,27 @@ class Engine:
                                    [str(bundle / "processed" / "items.parquet")]).fetchall())
         self.meta = [meta.get(a, {}) for a in ds.item_ids]
         self.has_title = np.array([bool((m or {}).get("title")) for m in self.meta])
+        self.store_names = np.array([(m or {}).get("store") or "" for m in self.meta], dtype=object)
+        self._encode, self._cat_vecs = "unloaded", None
         self.index = {a: i for i, a in enumerate(ds.item_ids)}
         self.personas = self._personas()
+
+    @property
+    def encode(self):
+        """Bundled MiniLM text encoder (texts -> normalized vectors), or None if the bundle has none."""
+        if self._encode == "unloaded":
+            path = self.bundle / "encoder"
+            self._encode = None
+            if path.exists():
+                from sentence_transformers import SentenceTransformer
+
+                model = SentenceTransformer(str(path), device="cpu")
+                self._encode = lambda texts: model.encode(texts, normalize_embeddings=True, convert_to_numpy=True)
+        return self._encode
+
+    @encode.setter
+    def encode(self, fn) -> None:
+        self._encode, self._cat_vecs = fn, None
 
     def _personas(self) -> dict[str, int]:
         """Anonymized W3 warm users (>= 5 interactions before t, active in W3) -> user code."""
@@ -67,7 +89,7 @@ class Engine:
                 "store": m.get("store"), "price": m.get("price")}
 
     def recommend(self, hist: np.ndarray, hist_ts: np.ndarray, hidden: set[int], k: int,
-                  user_code: int = -1) -> tuple[list[int], dict]:
+                  user_code: int = -1, spec: PreferenceSpec | None = None) -> tuple[list[int], dict]:
         """Top-k catalog indices for one user plus a trace with per-stage timings and per-item adjustments."""
         ms, t0 = {}, time.perf_counter()
 
@@ -77,15 +99,31 @@ class Engine:
             t0 = time.perf_counter()
 
         q = Queries(3, self.t, np.array([user_code]), [hist], [hist_ts], [np.empty(0, np.int32)])
-        cand = merge({s: self.sources[s].retrieve(q, self.cfg.N_candidates) for s in ORDER},
-                     self.cfg.quotas.model_dump(), self.cfg.N_candidates)
+        pref, quotas = None, self.cfg.quotas.model_dump()
+        if spec is not None:
+            enc = self.encode
+            if enc is not None and self._cat_vecs is None and self.ds.cat_names:
+                self._cat_vecs = enc(self.ds.cat_names)
+            pref = apply_spec(spec, self.ds, self.ctx.items["I_avg_rating"], self.store_names, enc, self._cat_vecs,
+                              self.cfg)
+        results = {s: self.sources[s].retrieve(q, self.cfg.N_candidates) for s in ORDER}
+        if pref is not None and pref.text_vec is not None:  # semantic source follows the preference text
+            results["sem"] = self.sources["sem"].retrieve_text(pref.text_vec, q, self.cfg.N_candidates)
+            quotas["sem"] = max(quotas["sem"], PREF_SEM_QUOTA)
+        cand = merge(results, quotas, self.cfg.N_candidates)
         lap("retrieve")
         x, _, ri = build_matrix(q, cand, self.ctx)
         lap("features")
         keep = self.has_title[ri] & ~np.isin(ri, list(hidden))  # seen items are already excluded by retrieval
+        if pref is not None:
+            keep &= pref.allowed[ri]
         scores = self.ranker.predict(x[keep]) if keep.any() else np.empty(0)
-        lap("rank")
         items = ri[keep]
+        match = np.zeros(len(items))
+        if pref is not None and len(items):
+            match = self.emb[items] @ pref.text_vec if pref.text_vec is not None else match
+            scores = unit(scores) + self.cfg.pref_blend_w * match + pref.boost[items]
+        lap("rank")
         sel, adjustments = rerank(items, scores, self.emb, self.ds.item_cat, self.ds.item_store, self.novelty, k,
                                   self.policy) if len(items) else (np.empty(0, int), [])
         lap("rerank")
@@ -95,6 +133,13 @@ class Engine:
         for a in adjustments:
             a["source_ranks"] = src_rank.get(a["item"])
             a["item"] = self.ds.item_ids[a["item"]]
+        pref_match = {self.ds.item_ids[i]: float(m) for i, m in zip(items, match, strict=True)}
+        for a in adjustments:
+            if pref is not None and "position" in a:
+                a["preference_match"] = pref_match.get(a["item"])
         trace = {"candidates": int(valid.sum()), "filtered_out": int((~keep).sum()), "hidden": len(hidden),
-                 "history_len": len(hist), "stage_ms": ms, "policy": self.policy.__dict__, "items": adjustments}
+                 "history_len": len(hist), "stage_ms": ms, "policy": self.policy.__dict__, "items": adjustments,
+                 "preferences": None if pref is None else {
+                     "excluded_by": pref.excluded, "intent_categories": pref.intent_cats,
+                     "text_retrieval": pref.text_vec is not None, "blend_w": self.cfg.pref_blend_w}}
         return [int(i) for i in sel], trace

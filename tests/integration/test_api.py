@@ -31,7 +31,7 @@ def test_feed_trace_and_personas(client, engine):
     personas = client.get("/api/v1/personas").json()
     assert personas and personas[0]["user_id"] == "p00"
     r = client.get("/api/v1/feed", params={"user_id": "p00", "k": 10}).json()
-    assert len(r["items"]) == 10 and r["preferences_status"] == "disabled"
+    assert len(r["items"]) == 10 and r["preferences_status"] == "none"
     seen = {engine.ds.item_ids[i] for i in engine.history(engine.personas["p00"])[0]}
     assert not seen & set(ids(r))
     trace = client.get(f"/api/v1/feed/{r['request_id']}/trace").json()

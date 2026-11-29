@@ -7,8 +7,9 @@ artifacts/{category}/bundles/LATEST). No bundle: the API still serves /health an
 import json
 import logging
 import os
+import time
 import uuid
-from collections import OrderedDict
+from collections import OrderedDict, defaultdict, deque
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -18,7 +19,7 @@ import numpy as np
 from fastapi import APIRouter, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlalchemy import Engine as DbEngine
 from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
@@ -28,13 +29,16 @@ from starlette.exceptions import HTTPException
 from onlyfinds.api.engine import Engine
 from onlyfinds.config import Config, load_config
 from onlyfinds.db import Base, EventRow, SessionRow, get_engine
+from onlyfinds.preferences.gemini_client import GeminiParser
+from onlyfinds.preferences.schema import PreferenceSpec
 
 log = logging.getLogger(__name__)
 SESSION_RE = r"^[A-Za-z0-9_-]{1,64}$"
 MAX_BODY = 16_384
 TRACE_CACHE = 1_000
+PARSE_LIMIT, PARSE_WINDOW_S = 10, 60  # per client IP
 CODES = {400: "bad_request", 404: "not_found", 405: "method_not_allowed", 413: "payload_too_large",
-         422: "invalid_request", 503: "unavailable"}
+         422: "invalid_request", 429: "rate_limited", 503: "unavailable"}
 
 
 def error(status: int, code: str, message: str) -> JSONResponse:
@@ -47,6 +51,11 @@ class FeedBody(BaseModel):
     session_id: str | None = Field(None, pattern=SESSION_RE)
     k: int = Field(20, ge=1, le=100)
     spec: dict | None = None  # structured preferences (P6)
+
+
+class ParseBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    text: str = Field(max_length=2_000)
 
 
 class EventBody(BaseModel):
@@ -71,12 +80,14 @@ def bundle_path(cfg: Config) -> Path | None:
 
 
 def create_app(config: Config | None = None, engine: DbEngine | None = None, rec: Engine | None | str = "auto",
-               reports: Path = Path("reports")) -> FastAPI:
+               reports: Path = Path("reports"), parser: GeminiParser | None = None) -> FastAPI:
     config = config or load_config()  # invalid config aborts startup
     engine = engine or get_engine()
     if rec == "auto":
         path = bundle_path(config)
         rec = Engine(path, config) if path else None  # a tampered bundle raises here: startup fails
+    parser = parser or GeminiParser(config, engine)
+    parse_calls: dict[str, deque] = defaultdict(deque)
     sessions: dict[str, SessionState] = {}
     tables = []  # created lazily so a down DB fails health checks, not startup
     traces: OrderedDict[str, dict] = OrderedDict()
@@ -117,7 +128,7 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
         elif kind in ("hide", "dislike"):
             st.hidden.add(idx)
 
-    def feed(persona: str | None, st: SessionState | None, k: int) -> dict:
+    def feed(persona: str | None, st: SessionState | None, k: int, spec: PreferenceSpec | None = None) -> dict:
         eng = need_engine()
         if persona is not None and persona not in eng.personas:
             raise HTTPException(404, f"unknown persona {persona}")
@@ -129,14 +140,15 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
             hist = np.concatenate([hist, extra])
             hts = np.concatenate([hts, np.full(len(extra), eng.t - 1)])  # session events count as "just before t"
             hidden = st.hidden
-        items, trace = eng.recommend(hist, hts, hidden, k, code)
+        items, trace = eng.recommend(hist, hts, hidden, k, code, spec=spec)
         request_id = uuid.uuid4().hex
         traces[request_id] = trace
         while len(traces) > TRACE_CACHE:
             traces.popitem(last=False)
         scores = {a["item"]: a.get("ranker_score") for a in trace["items"]}
         out = [eng.item(i) | {"position": p, "score": scores.get(eng.ds.item_ids[i])} for p, i in enumerate(items)]
-        return {"request_id": request_id, "user_id": persona, "items": out, "preferences_status": "disabled",
+        return {"request_id": request_id, "user_id": persona, "items": out,
+                "preferences_status": "ok" if spec else "none", "preferences": trace["preferences"],
                 "stage_ms": trace["stage_ms"]}
 
     @router.get("/health")
@@ -155,6 +167,10 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
 
     @router.post("/feed")
     def post_feed(body: FeedBody):
+        try:
+            spec = PreferenceSpec.model_validate(body.spec) if body.spec is not None else None
+        except ValidationError as e:
+            raise HTTPException(422, f"spec: {e.errors()[0]['loc']}: {e.errors()[0]['msg']}") from None
         st = None
         if body.session_id:
             st = session(body.session_id)
@@ -166,7 +182,19 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
                     s.merge(row)
                     s.commit()
                 st.persona = body.user_id
-        return feed(st.persona if st else body.user_id, st, body.k)
+        return feed(st.persona if st else body.user_id, st, body.k, spec)
+
+    @router.post("/preferences/parse")
+    def parse_preferences(body: ParseBody, request: Request):
+        calls, now = parse_calls[request.client.host if request.client else "?"], time.monotonic()
+        while calls and now - calls[0] > PARSE_WINDOW_S:
+            calls.popleft()
+        if len(calls) >= PARSE_LIMIT:
+            raise HTTPException(429, f"at most {PARSE_LIMIT} parse requests per {PARSE_WINDOW_S}s")
+        calls.append(now)
+        r = parser.parse(body.text)
+        return {"status": r.status, "spec": r.spec.model_dump(mode="json") if r.spec else None, "detail": r.detail,
+                "cached": r.cached, "latency_ms": r.latency_ms}
 
     @router.post("/events")
     def post_event(body: EventBody):
