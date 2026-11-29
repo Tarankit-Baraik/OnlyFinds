@@ -6,7 +6,7 @@
    "spec": {
     "schema_version": "1",
     "intent_categories": [
-     "gaming controllers"
+     "controller"
     ],
     "hard": {
      "max_price_usd": 60.0,
@@ -14,16 +14,14 @@
      "brands_include": [],
      "brands_exclude": []
     },
-    "price_preference": "low",
+    "price_preference": "unspecified",
     "desired_attributes": [
      {
       "aspect": "wireless",
       "importance": "high"
      }
     ],
-    "use_cases": [
-     "gaming"
-    ],
+    "use_cases": [],
     "negations": [],
     "retrieval_text": "Wireless controller under $60",
     "ambiguities": [],
@@ -33,17 +31,26 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "d5f7b76daa3b43389f9e69ca5426f923",
+   "request_id": "b83ebcc3244c4bd1a473fce5df75dab0",
    "user_id": "p00",
    "items": [
+    {
+     "item_id": "B077GG9D5D",
+     "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
+     "category": "PlayStation 4",
+     "store": "PlayStation",
+     "price": 57.0,
+     "position": 0,
+     "score": 1.0368990825580857
+    },
     {
      "item_id": "B01N3ASPNV",
      "title": "amFilm Tempered Glass Screen Protector for Nintendo Switch 2017 (2-Pack)",
      "category": "Nintendo Switch",
      "store": "amFilm",
      "price": 8.91,
-     "position": 0,
-     "score": 1.1364603772759438
+     "position": 1,
+     "score": 1.0194789450615644
     },
     {
      "item_id": "B087NN2K41",
@@ -51,8 +58,8 @@
      "category": "Game Genre of the Month",
      "store": "Nintendo",
      "price": 24.88,
-     "position": 1,
-     "score": 1.0919443257529318
+     "position": 2,
+     "score": 0.9682601444799481
     },
     {
      "item_id": "B000N5Z2L4",
@@ -60,17 +67,8 @@
      "category": "Xbox Digital Content",
      "store": "Xbox",
      "price": 9.99,
-     "position": 2,
-     "score": 1.0935927916711943
-    },
-    {
-     "item_id": "B07D36WX84",
-     "title": "FastSnail Controller Charger Compatible with Nintendo Switch & OLED Model for Joycon, Charging Dock Station for Joy con and for Pro Controller with Charger Indicator and Type C Charging Cable",
-     "category": "Legacy Systems",
-     "store": "FASTSNAIL",
-     "price": 19.99,
      "position": 3,
-     "score": 1.0581459030340394
+     "score": 0.9589537907785551
     },
     {
      "item_id": "B08N7RDR45",
@@ -79,34 +77,16 @@
      "store": "PowerA",
      "price": 9.88,
      "position": 4,
-     "score": 1.0519318801155353
+     "score": 0.9391212177267337
     },
     {
-     "item_id": "B07V8YSBFG",
-     "title": "Roblox Digital Gift Code for 1,200 Robux [Redeem Worldwide - Includes Exclusive Virtual Item] [Online Game Code]",
-     "category": "Digital for the Holidays",
-     "store": "Roblox",
-     "price": 15.0,
+     "item_id": "B07D36WX84",
+     "title": "FastSnail Controller Charger Compatible with Nintendo Switch & OLED Model for Joycon, Charging Dock Station for Joy con and for Pro Controller with Charger Indicator and Type C Charging Cable",
+     "category": "Legacy Systems",
+     "store": "FASTSNAIL",
+     "price": 19.99,
      "position": 5,
-     "score": 1.058919926390384
-    },
-    {
-     "item_id": "B077GG9D5D",
-     "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
-     "category": "PlayStation 4",
-     "store": "PlayStation",
-     "price": 57.0,
-     "position": 6,
-     "score": 1.0597344042825005
-    },
-    {
-     "item_id": "B094WQR3H3",
-     "title": "Immortals Fenyx Rising - Xbox One Standard Edition",
-     "category": "Xbox One",
-     "store": "Ubisoft",
-     "price": 9.91,
-     "position": 7,
-     "score": 1.011879765687481
+     "score": 0.9401152223180016
     },
     {
      "item_id": "B0BN942894",
@@ -114,8 +94,17 @@
      "category": "PC",
      "store": "BENGOO",
      "price": 33.99,
-     "position": 8,
-     "score": 0.9945355940911514
+     "position": 6,
+     "score": 0.9550180312547428
+    },
+    {
+     "item_id": "B07V8YSBFG",
+     "title": "Roblox Digital Gift Code for 1,200 Robux [Redeem Worldwide - Includes Exclusive Virtual Item] [Online Game Code]",
+     "category": "Digital for the Holidays",
+     "store": "Roblox",
+     "price": 15.0,
+     "position": 7,
+     "score": 0.935906640097831
     },
     {
      "item_id": "B07KRWJCQW",
@@ -123,17 +112,17 @@
      "category": "Online Game Services",
      "store": "Xbox",
      "price": 40.0,
-     "position": 9,
-     "score": 0.942616981767487
+     "position": 8,
+     "score": 0.9101476346481556
     },
     {
-     "item_id": "B07L3VQ1RL",
-     "title": "FUNLAB Metal Switch Game Card Case with 6 game storage, Compatible with Nintendo Switch(OLED/Lite) Games Holder – Pokedex Red",
-     "category": "Legacy Systems",
-     "store": "FUNLAB",
-     "price": 9.99,
-     "position": 10,
-     "score": 0.9231742795047093
+     "item_id": "B094WQR3H3",
+     "title": "Immortals Fenyx Rising - Xbox One Standard Edition",
+     "category": "Xbox One",
+     "store": "Ubisoft",
+     "price": 9.91,
+     "position": 9,
+     "score": 0.8725574639420662
     },
     {
      "item_id": "B07ZJ6RY1W",
@@ -141,8 +130,17 @@
      "category": "Online Game Services",
      "store": "Nintendo",
      "price": 45.0,
+     "position": 10,
+     "score": 0.8826281373638777
+    },
+    {
+     "item_id": "B0BYVN9ZK2",
+     "title": "Razer Kraken Gaming Headset: Lightweight Aluminum Frame - Retractable Noise Isolating Microphone - for PC, PS4, PS5, Switch, Xbox One, Xbox Series X & S, Mobile - 3.5 mm Headphone Jack - Black/Blue",
+     "category": "PC",
+     "store": "Razer",
+     "price": 44.95,
      "position": 11,
-     "score": 0.9111369048494963
+     "score": 0.879443002120764
     }
    ],
    "preferences_status": "ok",
@@ -151,18 +149,16 @@
      "unknown_price": 41350,
      "max_price_usd": 48891
     },
-    "intent_categories": [
-     "Video Games Accessories"
-    ],
+    "intent_categories": [],
     "text_retrieval": true,
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 6154.42,
-    "retrieve": 8.11,
-    "features": 1.39,
-    "rank": 6.61,
-    "rerank": 1.97
+    "preferences": 5925.6,
+    "retrieve": 9.23,
+    "features": 1.22,
+    "rank": 6.07,
+    "rerank": 3.73
    }
   }
  },
@@ -173,7 +169,8 @@
    "spec": {
     "schema_version": "1",
     "intent_categories": [
-     "Gaming Headset"
+     "gaming headset",
+     "headphones"
     ],
     "hard": {
      "max_price_usd": null,
@@ -192,7 +189,7 @@
      "gaming"
     ],
     "negations": [],
-    "retrieval_text": "gaming headset with good microphone budget friendly",
+    "retrieval_text": "gaming headset budget friendly good microphone",
     "ambiguities": [],
     "confidence": 0.95
    },
@@ -200,7 +197,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "1b1ff189de5a4df39120c9819655da58",
+   "request_id": "e167c6effd5d475eba0ff2f9cd32b45a",
    "user_id": "p00",
    "items": [
     {
@@ -210,16 +207,7 @@
      "store": "amFilm",
      "price": 8.91,
      "position": 0,
-     "score": 1.1359310917556287
-    },
-    {
-     "item_id": "B0BN942894",
-     "title": "BENGOO Stereo Pro Gaming Headset for PS4, PC, Xbox One Controller, Noise Cancelling Over Ear Headphones with Mic, LED Light, Bass Surround, Soft Memory Earmuffs for Laptop Mac Wii Accessory Kits",
-     "category": "PC",
-     "store": "BENGOO",
-     "price": 33.99,
-     "position": 1,
-     "score": 1.0933708875998582
+     "score": 1.1321981385350228
     },
     {
      "item_id": "B000N5Z2L4",
@@ -227,8 +215,17 @@
      "category": "Xbox Digital Content",
      "store": "Xbox",
      "price": 9.99,
+     "position": 1,
+     "score": 1.0819803104707106
+    },
+    {
+     "item_id": "B0BN942894",
+     "title": "BENGOO Stereo Pro Gaming Headset for PS4, PC, Xbox One Controller, Noise Cancelling Over Ear Headphones with Mic, LED Light, Bass Surround, Soft Memory Earmuffs for Laptop Mac Wii Accessory Kits",
+     "category": "PC",
+     "store": "BENGOO",
+     "price": 33.99,
      "position": 2,
-     "score": 1.0813425854750975
+     "score": 1.0841870635375108
     },
     {
      "item_id": "B087NN2K41",
@@ -237,7 +234,7 @@
      "store": "Nintendo",
      "price": 24.88,
      "position": 3,
-     "score": 1.049195091821699
+     "score": 1.0478204541136311
     },
     {
      "item_id": "B094WQR3H3",
@@ -246,7 +243,7 @@
      "store": "Ubisoft",
      "price": 9.91,
      "position": 4,
-     "score": 1.0352475097244993
+     "score": 1.0307285239762083
     },
     {
      "item_id": "B07V8YSBFG",
@@ -255,7 +252,16 @@
      "store": "Roblox",
      "price": 15.0,
      "position": 5,
-     "score": 1.0452350206300345
+     "score": 1.0460978164896098
+    },
+    {
+     "item_id": "B08D3XL1KF",
+     "title": "Super Smash Bros. Ultimate: Challenger Pack 2 - [Switch Digital Code]",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": 5.99,
+     "position": 6,
+     "score": 1.0323465000211272
     },
     {
      "item_id": "B07D36WX84",
@@ -263,17 +269,8 @@
      "category": "Legacy Systems",
      "store": "FASTSNAIL",
      "price": 19.99,
-     "position": 6,
-     "score": 1.0270954702285928
-    },
-    {
-     "item_id": "B08N7RDR45",
-     "title": "PowerA Nintendo Switch Car Charger,USB - Nintendo Switch",
-     "category": "Nintendo Switch",
-     "store": "PowerA",
-     "price": 9.88,
      "position": 7,
-     "score": 1.023996873835782
+     "score": 1.0231854986635847
     },
     {
      "item_id": "B0BYVN9ZK2",
@@ -282,16 +279,7 @@
      "store": "Razer",
      "price": 44.95,
      "position": 8,
-     "score": 1.0268441018147032
-    },
-    {
-     "item_id": "B08LT6PT1X",
-     "title": "Xbox Elite Wireless Controller Series 2 – Black",
-     "category": "Xbox One",
-     "store": "Microsoft",
-     "price": 144.99,
-     "position": 9,
-     "score": 1.0268077437560446
+     "score": 1.0210628685040037
     },
     {
      "item_id": "B077GG9D5D",
@@ -299,8 +287,17 @@
      "category": "PlayStation 4",
      "store": "PlayStation",
      "price": 57.0,
+     "position": 9,
+     "score": 1.024944140967536
+    },
+    {
+     "item_id": "B08LT6PT1X",
+     "title": "Xbox Elite Wireless Controller Series 2 – Black",
+     "category": "Xbox One",
+     "store": "Microsoft",
+     "price": 144.99,
      "position": 10,
-     "score": 1.0320616582600355
+     "score": 1.0176442821304685
     },
     {
      "item_id": "B0883P3VSH",
@@ -309,7 +306,7 @@
      "store": "Turtle Beach",
      "price": 24.95,
      "position": 11,
-     "score": 0.9866419739456049
+     "score": 0.977960304114329
     }
    ],
    "preferences_status": "ok",
@@ -322,11 +319,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 27.2,
-    "retrieve": 9.79,
-    "features": 1.41,
-    "rank": 6.95,
-    "rerank": 3.8
+    "preferences": 22.52,
+    "retrieve": 9.17,
+    "features": 1.16,
+    "rank": 6.2,
+    "rerank": 3.97
    }
   }
  },
@@ -337,8 +334,9 @@
    "spec": {
     "schema_version": "1",
     "intent_categories": [
-     "gaming",
-     "racing wheel"
+     "gaming accessories",
+     "racing wheel",
+     "pedals"
     ],
     "hard": {
      "max_price_usd": null,
@@ -349,19 +347,18 @@
     "price_preference": "unspecified",
     "desired_attributes": [],
     "use_cases": [
-     "racing games",
-     "PlayStation gaming"
+     "PlayStation"
     ],
     "negations": [],
     "retrieval_text": "Racing wheel with pedals for PlayStation",
     "ambiguities": [],
-    "confidence": 0.9
+    "confidence": 0.95
    },
    "detail": "",
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "6d47339b39f945bab90fa2e7a7b6ae74",
+   "request_id": "aa5420be0b8844a5982873c7e1815239",
    "user_id": "p00",
    "items": [
     {
@@ -371,7 +368,7 @@
      "store": "PlayStation",
      "price": 57.0,
      "position": 0,
-     "score": 1.0621708529229863
+     "score": 1.0698123919006093
     },
     {
      "item_id": "B087NN2K41",
@@ -380,7 +377,7 @@
      "store": "Nintendo",
      "price": 24.88,
      "position": 1,
-     "score": 1.02130291845855
+     "score": 1.0195342176800657
     },
     {
      "item_id": "B08LT6PT1X",
@@ -389,7 +386,7 @@
      "store": "Microsoft",
      "price": 144.99,
      "position": 2,
-     "score": 1.0196633634865302
+     "score": 1.0169821975529212
     },
     {
      "item_id": "B08JHZHWZ3",
@@ -398,7 +395,7 @@
      "store": "Nintendo",
      "price": null,
      "position": 3,
-     "score": 1.0087674522159864
+     "score": 0.9958845713494588
     },
     {
      "item_id": "B01N3ASPNV",
@@ -407,7 +404,7 @@
      "store": "amFilm",
      "price": 8.91,
      "position": 4,
-     "score": 1.0124529339373112
+     "score": 1.0023207729682326
     },
     {
      "item_id": "B0BN942894",
@@ -416,7 +413,7 @@
      "store": "BENGOO",
      "price": 33.99,
      "position": 5,
-     "score": 1.007727041435259
+     "score": 1.0007976438522512
     },
     {
      "item_id": "B07V8YSBFG",
@@ -425,7 +422,7 @@
      "store": "Roblox",
      "price": 15.0,
      "position": 6,
-     "score": 0.9730487759828741
+     "score": 0.974829703164118
     },
     {
      "item_id": "B094WQR3H3",
@@ -434,7 +431,7 @@
      "store": "Ubisoft",
      "price": 9.91,
      "position": 7,
-     "score": 0.9530853860087873
+     "score": 0.9446899302311422
     },
     {
      "item_id": "B000N5Z2L4",
@@ -443,7 +440,7 @@
      "store": "Xbox",
      "price": 9.99,
      "position": 8,
-     "score": 0.9646182551669191
+     "score": 0.9532154060589384
     },
     {
      "item_id": "B07D36WX84",
@@ -452,7 +449,7 @@
      "store": "FASTSNAIL",
      "price": 19.99,
      "position": 9,
-     "score": 0.9480832596727493
+     "score": 0.9416023497887733
     },
     {
      "item_id": "B0BYVN9ZK2",
@@ -461,33 +458,33 @@
      "store": "Razer",
      "price": 44.95,
      "position": 10,
-     "score": 0.9409243636920878
+     "score": 0.9339147308066317
     },
     {
-     "item_id": "B07KRWJCQW",
-     "title": "$40 Xbox Gift Card [Digital Code]",
-     "category": "Online Game Services",
-     "store": "Xbox",
-     "price": 40.0,
+     "item_id": "B0823F9NB8",
+     "title": "Hori Nintendo Switch D-Pad Controller (L) (Pokemon: Black & Gold Pikachu) By & PowerA Pokemon Joy-Con Comfort Grip for Nintendo Switch - Pikachu, Works with Nintendo Switch Lite - Nintendo Switch",
+     "category": null,
+     "store": "HORI",
+     "price": 37.98,
      "position": 11,
-     "score": 0.9154521158945499
+     "score": 0.896169938792121
     }
    ],
    "preferences_status": "ok",
    "preferences": {
     "excluded_by": {},
     "intent_categories": [
-     "Video & PC Games"
+     "Video Games Accessories"
     ],
     "text_retrieval": true,
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 28.82,
-    "retrieve": 9.59,
-    "features": 1.65,
-    "rank": 6.72,
-    "rerank": 2.74
+    "preferences": 21.1,
+    "retrieve": 8.06,
+    "features": 1.1,
+    "rank": 6.11,
+    "rerank": 1.47
    }
   }
  },
@@ -499,7 +496,7 @@
     "schema_version": "1",
     "intent_categories": [
      "video games",
-     "kids games"
+     "children's games"
     ],
     "hard": {
      "max_price_usd": null,
@@ -512,7 +509,7 @@
     "price_preference": "unspecified",
     "desired_attributes": [],
     "use_cases": [
-     "kids"
+     "for kids"
     ],
     "negations": [],
     "retrieval_text": "Nintendo Switch games for kids",
@@ -523,7 +520,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "a3c635e17e5c441583ed25dc1ee869d7",
+   "request_id": "b71d79c588f548558845b3d23b3f0d18",
    "user_id": "p00",
    "items": [
     {
@@ -533,7 +530,7 @@
      "store": "Nintendo",
      "price": null,
      "position": 0,
-     "score": 1.1313001476964493
+     "score": 1.1299575977763672
     },
     {
      "item_id": "B087NN2K41",
@@ -542,7 +539,7 @@
      "store": "Nintendo",
      "price": 24.88,
      "position": 1,
-     "score": 1.0955640897154808
+     "score": 1.1007384285330772
     },
     {
      "item_id": "B087NNPYP3",
@@ -551,7 +548,7 @@
      "store": "Nintendo",
      "price": null,
      "position": 2,
-     "score": 1.0660133032293622
+     "score": 1.0693497328253094
     },
     {
      "item_id": "B07V3G6C1F",
@@ -560,16 +557,16 @@
      "store": "Nintendo",
      "price": 197.49,
      "position": 3,
-     "score": 1.037214336143581
+     "score": 1.0379950079785267
     },
     {
-     "item_id": "B08KB5FBH8",
-     "title": "Nintendo Switch Fortnite Wildcat Bundle",
+     "item_id": "B08KB652Q2",
+     "title": "Nintendo Switch w/ Neon Blue & Neon Red Joy-Con + Mario Kart 8 Deluxe (Full Game Download) + 3 Month Online Individual Membership",
      "category": "Nintendo Switch",
      "store": "Nintendo",
-     "price": null,
+     "price": 333.98,
      "position": 4,
-     "score": 1.016460362397023
+     "score": 1.0215167250521386
     },
     {
      "item_id": "B08D3XL1KF",
@@ -578,7 +575,7 @@
      "store": "Nintendo",
      "price": 5.99,
      "position": 5,
-     "score": 1.036351075277931
+     "score": 1.038938941316015
     },
     {
      "item_id": "B0892HRCST",
@@ -587,7 +584,7 @@
      "store": "Nintendo",
      "price": 49.0,
      "position": 6,
-     "score": 1.0136262372333236
+     "score": 1.0113803714710898
     },
     {
      "item_id": "B08N7VJBH6",
@@ -596,7 +593,7 @@
      "store": "Nintendo",
      "price": 49.94,
      "position": 7,
-     "score": 1.0028646325733175
+     "score": 1.0050087755586614
     },
     {
      "item_id": "B07ZJ6RY1W",
@@ -605,16 +602,7 @@
      "store": "Nintendo",
      "price": 45.0,
      "position": 8,
-     "score": 1.0053188324218403
-    },
-    {
-     "item_id": "B08KB652Q2",
-     "title": "Nintendo Switch w/ Neon Blue & Neon Red Joy-Con + Mario Kart 8 Deluxe (Full Game Download) + 3 Month Online Individual Membership",
-     "category": "Nintendo Switch",
-     "store": "Nintendo",
-     "price": 333.98,
-     "position": 9,
-     "score": 0.9755213588748083
+     "score": 1.0116508648043285
     },
     {
      "item_id": "B07V3T7WF1",
@@ -622,8 +610,8 @@
      "category": "Nintendo Switch",
      "store": "Nintendo",
      "price": 212.92,
-     "position": 10,
-     "score": 0.9754328320154505
+     "position": 9,
+     "score": 0.9762675354608851
     },
     {
      "item_id": "B077TB64KB",
@@ -631,8 +619,17 @@
      "category": "Nintendo Switch",
      "store": "Nintendo",
      "price": 29.88,
+     "position": 10,
+     "score": 0.9525201823074989
+    },
+    {
+     "item_id": "B08KB5FBH8",
+     "title": "Nintendo Switch Fortnite Wildcat Bundle",
+     "category": "Nintendo Switch",
+     "store": "Nintendo",
+     "price": null,
      "position": 11,
-     "score": 0.9473442714173965
+     "score": 0.944995105023687
     }
    ],
    "preferences_status": "ok",
@@ -647,11 +644,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 220.45,
-    "retrieve": 8.72,
-    "features": 1.21,
-    "rank": 6.82,
-    "rerank": 0.99
+    "preferences": 176.65,
+    "retrieve": 7.97,
+    "features": 1.06,
+    "rank": 6.03,
+    "rerank": 0.83
    }
   }
  },
@@ -677,18 +674,14 @@
     "use_cases": [],
     "negations": [],
     "retrieval_text": "Premium mechanical keyboard",
-    "ambiguities": [
-     "Specific switch type not specified",
-     "Form factor or size not specified",
-     "Wired or wireless preference not specified"
-    ],
-    "confidence": 0.5
+    "ambiguities": [],
+    "confidence": 0.9
    },
    "detail": "",
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "5d00b150bc674ed4b606234c0eb8fa24",
+   "request_id": "0b38e0be884a42a3a03161af3a76ff37",
    "user_id": "p00",
    "items": [
     {
@@ -810,11 +803,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 26.07,
-    "retrieve": 8.82,
-    "features": 1.23,
-    "rank": 7.6,
-    "rerank": 3.19
+    "preferences": 19.79,
+    "retrieve": 7.85,
+    "features": 0.94,
+    "rank": 6.04,
+    "rerank": 1.45
    }
   }
  },
@@ -826,8 +819,7 @@
     "schema_version": "1",
     "intent_categories": [
      "Portable charger",
-     "Power bank",
-     "Travel accessories"
+     "Power bank"
     ],
     "hard": {
      "max_price_usd": null,
@@ -854,7 +846,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "42df3a27a0564ed1ad286da2d130fb4b",
+   "request_id": "cfd227d13f6e4ec28280eb9d63115f55",
    "user_id": "p00",
    "items": [
     {
@@ -971,18 +963,16 @@
     "excluded_by": {
      "min_avg_rating": 39066
     },
-    "intent_categories": [
-     "Gift Guide - Accessories"
-    ],
+    "intent_categories": [],
     "text_retrieval": true,
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 28.92,
-    "retrieve": 9.37,
-    "features": 1.53,
-    "rank": 6.97,
-    "rerank": 2.77
+    "preferences": 21.87,
+    "retrieve": 8.44,
+    "features": 1.18,
+    "rank": 6.12,
+    "rerank": 2.95
    }
   }
  },
@@ -993,8 +983,7 @@
    "spec": {
     "schema_version": "1",
     "intent_categories": [
-     "headphones",
-     "audio"
+     "headphones"
     ],
     "hard": {
      "max_price_usd": null,
@@ -1015,13 +1004,13 @@
     "negations": [],
     "retrieval_text": "Comfortable headphones for long sessions",
     "ambiguities": [],
-    "confidence": 0.9
+    "confidence": 0.95
    },
    "detail": "",
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "69841a3ed25245be8a6ca50ce9fa1ccf",
+   "request_id": "ad4d830bdd9f4315a9c59a3aad4cc234",
    "user_id": "p00",
    "items": [
     {
@@ -1141,11 +1130,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 25.74,
-    "retrieve": 9.18,
-    "features": 1.59,
-    "rank": 7.66,
-    "rerank": 2.35
+    "preferences": 19.24,
+    "retrieve": 8.08,
+    "features": 1.0,
+    "rank": 5.99,
+    "rerank": 2.17
    }
   }
  },
@@ -1167,13 +1156,13 @@
       "Sony"
      ]
     },
-    "price_preference": "low",
+    "price_preference": "unspecified",
     "desired_attributes": [],
     "use_cases": [],
     "negations": [
      "Sony"
     ],
-    "retrieval_text": "fast SSD under $120 excluding Sony",
+    "retrieval_text": "fast SSD under $120",
     "ambiguities": [],
     "confidence": 0.9
    },
@@ -1181,7 +1170,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "8d38c08d2137484a8a2d8c9606357274",
+   "request_id": "22558e7be5d14803bce2789834c6238f",
    "user_id": "p00",
    "items": [
     {
@@ -1191,7 +1180,7 @@
      "store": "amFilm",
      "price": 8.91,
      "position": 0,
-     "score": 1.1599001236259938
+     "score": 1.0530695356428623
     },
     {
      "item_id": "B087NN2K41",
@@ -1200,7 +1189,16 @@
      "store": "Nintendo",
      "price": 24.88,
      "position": 1,
-     "score": 1.062612505591324
+     "score": 0.9612116336342119
+    },
+    {
+     "item_id": "B077GG9D5D",
+     "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
+     "category": "PlayStation 4",
+     "store": "PlayStation",
+     "price": 57.0,
+     "position": 2,
+     "score": 0.9519592592757559
     },
     {
      "item_id": "B07V8YSBFG",
@@ -1208,8 +1206,8 @@
      "category": "Digital for the Holidays",
      "store": "Roblox",
      "price": 15.0,
-     "position": 2,
-     "score": 1.047375989777706
+     "position": 3,
+     "score": 0.9358534473953695
     },
     {
      "item_id": "B08D3XL1KF",
@@ -1217,17 +1215,8 @@
      "category": "Nintendo Switch",
      "store": "Nintendo",
      "price": 5.99,
-     "position": 3,
-     "score": 1.0309887009651795
-    },
-    {
-     "item_id": "B000N5Z2L4",
-     "title": "Xbox Live Gold: 1 Month Membership [Digital Code]",
-     "category": "Xbox Digital Content",
-     "store": "Xbox",
-     "price": 9.99,
      "position": 4,
-     "score": 1.0316005264756711
+     "score": 0.9330044928971416
     },
     {
      "item_id": "B07D36WX84",
@@ -1236,7 +1225,16 @@
      "store": "FASTSNAIL",
      "price": 19.99,
      "position": 5,
-     "score": 1.018594351496993
+     "score": 0.9195576847970394
+    },
+    {
+     "item_id": "B000N5Z2L4",
+     "title": "Xbox Live Gold: 1 Month Membership [Digital Code]",
+     "category": "Xbox Digital Content",
+     "store": "Xbox",
+     "price": 9.99,
+     "position": 6,
+     "score": 0.9223209042852932
     },
     {
      "item_id": "B094WQR3H3",
@@ -1244,17 +1242,8 @@
      "category": "Xbox One",
      "store": "Ubisoft",
      "price": 9.91,
-     "position": 6,
-     "score": 0.9880720002659683
-    },
-    {
-     "item_id": "B077GG9D5D",
-     "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
-     "category": "PlayStation 4",
-     "store": "PlayStation",
-     "price": 57.0,
      "position": 7,
-     "score": 0.9736729891004734
+     "score": 0.8863074751219077
     },
     {
      "item_id": "B0BN942894",
@@ -1263,25 +1252,7 @@
      "store": "BENGOO",
      "price": 33.99,
      "position": 8,
-     "score": 0.9205638182141999
-    },
-    {
-     "item_id": "B0BL65X86R",
-     "title": "$25 PlayStation Store Gift Card [Digital Code]",
-     "category": "Online Game Services",
-     "store": "PlayStation",
-     "price": 25.0,
-     "position": 9,
-     "score": 0.9013049944278433
-    },
-    {
-     "item_id": "B07L3VQ1RL",
-     "title": "FUNLAB Metal Switch Game Card Case with 6 game storage, Compatible with Nintendo Switch(OLED/Lite) Games Holder – Pokedex Red",
-     "category": "Legacy Systems",
-     "store": "FUNLAB",
-     "price": 9.99,
-     "position": 10,
-     "score": 0.8882495772286573
+     "score": 0.9037046601092369
     },
     {
      "item_id": "B07KRWJCQW",
@@ -1289,8 +1260,26 @@
      "category": "Online Game Services",
      "store": "Xbox",
      "price": 40.0,
+     "position": 9,
+     "score": 0.8668335842211582
+    },
+    {
+     "item_id": "B0BYVN9ZK2",
+     "title": "Razer Kraken Gaming Headset: Lightweight Aluminum Frame - Retractable Noise Isolating Microphone - for PC, PS4, PS5, Switch, Xbox One, Xbox Series X & S, Mobile - 3.5 mm Headphone Jack - Black/Blue",
+     "category": "PC",
+     "store": "Razer",
+     "price": 44.95,
+     "position": 10,
+     "score": 0.8438869286006431
+    },
+    {
+     "item_id": "B07KYHBVYH",
+     "title": "FastSnail Charging Dock Compatible with Nintendo Switch for Joy Con & OLED Model Controller with Lamppost LED Indication, Charger Stand Station with Charging Cable",
+     "category": "Legacy Systems",
+     "store": "FASTSNAIL",
+     "price": 19.99,
      "position": 11,
-     "score": 0.8750814104749833
+     "score": 0.8258343596032777
     }
    ],
    "preferences_status": "ok",
@@ -1305,11 +1294,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 238.95,
-    "retrieve": 7.92,
-    "features": 1.41,
-    "rank": 6.89,
-    "rerank": 1.51
+    "preferences": 148.0,
+    "retrieve": 8.6,
+    "features": 1.05,
+    "rank": 6.2,
+    "rerank": 2.29
    }
   }
  },
@@ -1320,8 +1309,7 @@
    "spec": {
     "schema_version": "1",
     "intent_categories": [
-     "Video Games",
-     "Accessories"
+     "gaming accessories"
     ],
     "hard": {
      "max_price_usd": null,
@@ -1330,9 +1318,14 @@
      "brands_exclude": []
     },
     "price_preference": "low",
-    "desired_attributes": [],
+    "desired_attributes": [
+     {
+      "aspect": "value",
+      "importance": "high"
+     }
+    ],
     "use_cases": [
-     "gaming"
+     "Xbox"
     ],
     "negations": [],
     "retrieval_text": "Cheap accessories for Xbox",
@@ -1343,26 +1336,26 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "aecfb1dc0d0d435d9cb8df8489621eb6",
+   "request_id": "7cfba30c524d4e64b06d8d17790dc044",
    "user_id": "p00",
    "items": [
-    {
-     "item_id": "B000N5Z2L4",
-     "title": "Xbox Live Gold: 1 Month Membership [Digital Code]",
-     "category": "Xbox Digital Content",
-     "store": "Xbox",
-     "price": 9.99,
-     "position": 0,
-     "score": 1.1431553160746983
-    },
     {
      "item_id": "B01N3ASPNV",
      "title": "amFilm Tempered Glass Screen Protector for Nintendo Switch 2017 (2-Pack)",
      "category": "Nintendo Switch",
      "store": "amFilm",
      "price": 8.91,
+     "position": 0,
+     "score": 1.1460153855383397
+    },
+    {
+     "item_id": "B000N5Z2L4",
+     "title": "Xbox Live Gold: 1 Month Membership [Digital Code]",
+     "category": "Xbox Digital Content",
+     "store": "Xbox",
+     "price": 9.99,
      "position": 1,
-     "score": 1.1443945042788983
+     "score": 1.1382829492886952
     },
     {
      "item_id": "B087NN2K41",
@@ -1371,16 +1364,7 @@
      "store": "Nintendo",
      "price": 24.88,
      "position": 2,
-     "score": 1.099464873360272
-    },
-    {
-     "item_id": "B07D36WX84",
-     "title": "FastSnail Controller Charger Compatible with Nintendo Switch & OLED Model for Joycon, Charging Dock Station for Joy con and for Pro Controller with Charger Indicator and Type C Charging Cable",
-     "category": "Legacy Systems",
-     "store": "FASTSNAIL",
-     "price": 19.99,
-     "position": 3,
-     "score": 1.089903798038152
+     "score": 1.0899958708749968
     },
     {
      "item_id": "B08LT6PT1X",
@@ -1388,8 +1372,8 @@
      "category": "Xbox One",
      "store": "Microsoft",
      "price": 144.99,
-     "position": 4,
-     "score": 1.089632273857482
+     "position": 3,
+     "score": 1.0912622366521298
     },
     {
      "item_id": "B07V8YSBFG",
@@ -1397,8 +1381,17 @@
      "category": "Digital for the Holidays",
      "store": "Roblox",
      "price": 15.0,
+     "position": 4,
+     "score": 1.0892416328304821
+    },
+    {
+     "item_id": "B07D36WX84",
+     "title": "FastSnail Controller Charger Compatible with Nintendo Switch & OLED Model for Joycon, Charging Dock Station for Joy con and for Pro Controller with Charger Indicator and Type C Charging Cable",
+     "category": "Legacy Systems",
+     "store": "FASTSNAIL",
+     "price": 19.99,
      "position": 5,
-     "score": 1.0886743456238324
+     "score": 1.079225678080705
     },
     {
      "item_id": "B094WQR3H3",
@@ -1407,7 +1400,7 @@
      "store": "Ubisoft",
      "price": 9.91,
      "position": 6,
-     "score": 1.0603885508770572
+     "score": 1.0549222089047061
     },
     {
      "item_id": "B08N7RDR45",
@@ -1416,7 +1409,7 @@
      "store": "PowerA",
      "price": 9.88,
      "position": 7,
-     "score": 1.0650883211647493
+     "score": 1.0594954459821206
     },
     {
      "item_id": "B077GG9D5D",
@@ -1425,7 +1418,7 @@
      "store": "PlayStation",
      "price": 57.0,
      "position": 8,
-     "score": 1.0621942402319262
+     "score": 1.0505118788675616
     },
     {
      "item_id": "B0BN942894",
@@ -1434,16 +1427,7 @@
      "store": "BENGOO",
      "price": 33.99,
      "position": 9,
-     "score": 1.0465641200655513
-    },
-    {
-     "item_id": "B07L3VQ1RL",
-     "title": "FUNLAB Metal Switch Game Card Case with 6 game storage, Compatible with Nintendo Switch(OLED/Lite) Games Holder – Pokedex Red",
-     "category": "Legacy Systems",
-     "store": "FUNLAB",
-     "price": 9.99,
-     "position": 10,
-     "score": 0.9848645596381812
+     "score": 1.0371931076162868
     },
     {
      "item_id": "B07KRWJCQW",
@@ -1451,26 +1435,34 @@
      "category": "Online Game Services",
      "store": "Xbox",
      "price": 40.0,
+     "position": 10,
+     "score": 0.9893363009108336
+    },
+    {
+     "item_id": "B07L3VQ1RL",
+     "title": "FUNLAB Metal Switch Game Card Case with 6 game storage, Compatible with Nintendo Switch(OLED/Lite) Games Holder – Pokedex Red",
+     "category": "Legacy Systems",
+     "store": "FUNLAB",
+     "price": 9.99,
      "position": 11,
-     "score": 0.9893633763207228
+     "score": 0.9743357344147353
     }
    ],
    "preferences_status": "ok",
    "preferences": {
     "excluded_by": {},
     "intent_categories": [
-     "Video & PC Games",
      "Video Games Accessories"
     ],
     "text_retrieval": true,
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 26.76,
-    "retrieve": 9.22,
-    "features": 1.33,
-    "rank": 7.13,
-    "rerank": 3.16
+    "preferences": 19.02,
+    "retrieve": 7.96,
+    "features": 1.05,
+    "rank": 6.13,
+    "rerank": 1.59
    }
   }
  },
@@ -1500,13 +1492,13 @@
     "negations": [],
     "retrieval_text": "Durable carrying case",
     "ambiguities": [],
-    "confidence": 0.8
+    "confidence": 0.9
    },
    "detail": "",
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "7d1a9006a017459eaa2c077cd04eb57f",
+   "request_id": "bb9e413c17014525a665cd869d7dcd29",
    "user_id": "p00",
    "items": [
     {
@@ -1626,11 +1618,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 22.65,
-    "retrieve": 9.32,
-    "features": 1.37,
-    "rank": 6.79,
-    "rerank": 2.18
+    "preferences": 17.25,
+    "retrieve": 8.42,
+    "features": 1.1,
+    "rank": 6.03,
+    "rerank": 3.99
    }
   }
  },
@@ -1640,9 +1632,7 @@
    "status": "ok",
    "spec": {
     "schema_version": "1",
-    "intent_categories": [
-     "gifts"
-    ],
+    "intent_categories": [],
     "hard": {
      "max_price_usd": null,
      "min_avg_rating": null,
@@ -1651,13 +1641,11 @@
     },
     "price_preference": "unspecified",
     "desired_attributes": [],
-    "use_cases": [
-     "gift for brother"
-    ],
+    "use_cases": [],
     "negations": [],
     "retrieval_text": "Something nice for my brother",
     "ambiguities": [
-     "Item category is completely unspecified"
+     "No specific product category, brand, or attributes provided."
     ],
     "confidence": 0.2
    },
@@ -1665,7 +1653,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "c0b25bd1e0ef4a08bd70505485605e4d",
+   "request_id": "ad48e436457d4b58bd6dce13239df818",
    "user_id": "p00",
    "items": [
     {
@@ -1675,7 +1663,7 @@
      "store": "amFilm",
      "price": 8.91,
      "position": 0,
-     "score": 1.025358708575368
+     "score": 1.0167966894805431
     },
     {
      "item_id": "B08LT6PT1X",
@@ -1684,7 +1672,7 @@
      "store": "Microsoft",
      "price": 144.99,
      "position": 1,
-     "score": 0.9862816853889862
+     "score": 0.9756982213327328
     },
     {
      "item_id": "B08JHZHWZ3",
@@ -1693,7 +1681,7 @@
      "store": "Nintendo",
      "price": null,
      "position": 2,
-     "score": 0.9657079175020005
+     "score": 0.9569816633964325
     },
     {
      "item_id": "B077GG9D5D",
@@ -1702,7 +1690,7 @@
      "store": "PlayStation",
      "price": 57.0,
      "position": 3,
-     "score": 0.9727116856836334
+     "score": 0.9620161797963634
     },
     {
      "item_id": "B07V8YSBFG",
@@ -1711,7 +1699,7 @@
      "store": "Roblox",
      "price": 15.0,
      "position": 4,
-     "score": 0.957950423352981
+     "score": 0.9456394527783636
     },
     {
      "item_id": "B0BN942894",
@@ -1720,7 +1708,7 @@
      "store": "BENGOO",
      "price": 33.99,
      "position": 5,
-     "score": 0.9602959555318598
+     "score": 0.9528102230956796
     },
     {
      "item_id": "B087NN2K41",
@@ -1729,7 +1717,7 @@
      "store": "Nintendo",
      "price": 24.88,
      "position": 6,
-     "score": 0.935615065666936
+     "score": 0.9262507158993702
     },
     {
      "item_id": "B000N5Z2L4",
@@ -1738,7 +1726,7 @@
      "store": "Xbox",
      "price": 9.99,
      "position": 7,
-     "score": 0.9292350628259191
+     "score": 0.9303453520717629
     },
     {
      "item_id": "B07D36WX84",
@@ -1747,16 +1735,7 @@
      "store": "FASTSNAIL",
      "price": 19.99,
      "position": 8,
-     "score": 0.9107133174341188
-    },
-    {
-     "item_id": "B07KRWJCQW",
-     "title": "$40 Xbox Gift Card [Digital Code]",
-     "category": "Online Game Services",
-     "store": "Xbox",
-     "price": 40.0,
-     "position": 9,
-     "score": 0.9111906350986784
+     "score": 0.9059680724542604
     },
     {
      "item_id": "B094WQR3H3",
@@ -1764,8 +1743,17 @@
      "category": "Xbox One",
      "store": "Ubisoft",
      "price": 9.91,
+     "position": 9,
+     "score": 0.8884072294320816
+    },
+    {
+     "item_id": "B07KRWJCQW",
+     "title": "$40 Xbox Gift Card [Digital Code]",
+     "category": "Online Game Services",
+     "store": "Xbox",
+     "price": 40.0,
      "position": 10,
-     "score": 0.8906891764935011
+     "score": 0.8982980237738912
     },
     {
      "item_id": "B0BYVN9ZK2",
@@ -1774,24 +1762,22 @@
      "store": "Razer",
      "price": 44.95,
      "position": 11,
-     "score": 0.9011479223810008
+     "score": 0.8964233341358474
     }
    ],
    "preferences_status": "ok",
    "preferences": {
     "excluded_by": {},
-    "intent_categories": [
-     "Gift Ideas"
-    ],
+    "intent_categories": [],
     "text_retrieval": true,
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 21.4,
-    "retrieve": 9.39,
-    "features": 1.13,
-    "rank": 6.53,
-    "rerank": 6.65
+    "preferences": 11.14,
+    "retrieve": 8.09,
+    "features": 1.25,
+    "rank": 5.93,
+    "rerank": 4.33
    }
   }
  },
@@ -1824,13 +1810,13 @@
     "negations": [],
     "retrieval_text": "A webcam for streaming that is easy to use",
     "ambiguities": [],
-    "confidence": 0.9
+    "confidence": 0.95
    },
    "detail": "",
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "6dcd6d247d644e4fad814e2fee736796",
+   "request_id": "03de16a077944fd2993a52b01299f9ed",
    "user_id": "p00",
    "items": [
     {
@@ -1950,11 +1936,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 22.0,
-    "retrieve": 8.39,
-    "features": 1.16,
-    "rank": 6.35,
-    "rerank": 4.46
+    "preferences": 20.96,
+    "retrieve": 7.66,
+    "features": 1.03,
+    "rank": 6.12,
+    "rerank": 2.77
    }
   }
  }

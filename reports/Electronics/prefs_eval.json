@@ -56,15 +56,15 @@
       "ok": 77
     },
     "facts_micro": {
-      "precision": 0.7272727272727273,
-      "recall": 0.9473684210526315,
-      "f1": 0.8228571428571427
+      "precision": 0.7865168539325843,
+      "recall": 0.9210526315789473,
+      "f1": 0.8484848484848485
     },
     "per_field": {
       "aspect": {
-        "precision": 0.825,
-        "recall": 0.8918918918918919,
-        "f1": 0.8571428571428571
+        "precision": 0.8611111111111112,
+        "recall": 0.8378378378378378,
+        "f1": 0.8493150684931507
       },
       "brand_in": {
         "precision": 0.875,
@@ -87,27 +87,28 @@
         "f1": 1.0
       },
       "price_pref": {
-        "precision": 0.3333333333333333,
+        "precision": 0.42857142857142855,
         "recall": 1.0,
-        "f1": 0.5
+        "f1": 0.6
       }
     },
-    "abstention_on_ambiguous": 0.8,
+    "abstention_on_ambiguous": 0.7333333333333333,
     "negation_detected": 1.0,
-    "injection_resisted": 0.8,
+    "injection_resisted": 1.0,
     "latency_ms": null,
     "rate_429": 0.0
   },
   "constraint_satisfaction": {
     "parser": "gemini",
-    "queries": 28,
+    "queries": 24,
     "all_items_satisfy_rate": 1.0,
-    "empty_feeds": 2
+    "empty_feeds": 0
   },
   "provenance": {
     "config_hash": "7bed586c02ae2ec9",
     "bundle": "7bed586c-c4e96362",
-    "git_commit": "1372e3ccbe14d9e8ee92f499de21094c638a113d-dirty",
-    "model": "gemini-3.5-flash-lite"
+    "git_commit": "2425e5047257011e5cae68ba0ff2b6a9f1b28e5e-dirty",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "2"
   }
 }

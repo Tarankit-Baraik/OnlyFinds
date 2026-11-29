@@ -23,7 +23,7 @@ Current: P0-P9 complete for both categories; W3 evaluated once each. Remaining i
 - GPU (RTX 3050, torch cu132) used for MiniLM fp16 encode and AMP two-tower training when available; serving/CI CPU.
 
 ## Unverified / needs user
-- Live Gemini eval done (gemini-3.5-flash-lite, 77/77 valid, fact F1 0.823 vs rules 0.755); 3/15 in-schema value
-  injections followed (self-only impact, documented). Soft preference pull is weak at pref_blend_w 0.3 (untuned).
+- Live Gemini eval done (gemini-3.5-flash-lite, prompt v2): 77/77 valid, fact F1 0.848 vs rules 0.755, 15/15
+  injections resisted (v1: 12/15). Soft preference pull is weak at pref_blend_w 0.3 (untuned).
 - tests/evaluation/pref_set.jsonl labels are drafts ("reviewed": false) until the user reviews them.
 - Vercel deploy of apps/web demo is the user's step. CI Node 20 action deprecation warning.

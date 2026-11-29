@@ -1,5 +1,5 @@
 {
- "request_id": "afc09a392049433aa65f09807c75bb20",
+ "request_id": "385d5092154e4eceb22878380f776c8b",
  "user_id": "p01",
  "items": [
   {
@@ -186,10 +186,10 @@
  "preferences_status": "none",
  "preferences": null,
  "stage_ms": {
-  "retrieve": 8.73,
-  "features": 1.16,
-  "rank": 5.27,
-  "rerank": 2.21
+  "retrieve": 9.74,
+  "features": 1.1,
+  "rank": 5.58,
+  "rerank": 2.25
  },
  "trace": {
   "candidates": 405,
@@ -197,10 +197,10 @@
   "hidden": 0,
   "history_len": 7,
   "stage_ms": {
-   "retrieve": 8.73,
-   "features": 1.16,
-   "rank": 5.27,
-   "rerank": 2.21
+   "retrieve": 9.74,
+   "features": 1.1,
+   "rank": 5.58,
+   "rerank": 2.25
   },
   "policy": {
    "lam": 1.0,

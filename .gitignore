@@ -10,4 +10,4 @@ __pycache__/
 node_modules/
 .next/
 reports/prefs_cache.db
-reports/*/prefs_checkpoint.jsonl
+reports/*/prefs_checkpoint*.jsonl

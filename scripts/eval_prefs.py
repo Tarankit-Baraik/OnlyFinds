@@ -22,7 +22,7 @@ from onlyfinds.config import Config, config_hash, load_config, load_env_file
 from onlyfinds.data.provenance import git_commit
 from onlyfinds.evaluation.protocol import reports_dir
 from onlyfinds.preferences.apply import brand_hits
-from onlyfinds.preferences.gemini_client import GeminiParser
+from onlyfinds.preferences.gemini_client import PROMPT_VERSION, GeminiParser
 from onlyfinds.preferences.rules import parse as rule_parse
 from onlyfinds.preferences.schema import PreferenceSpec
 
@@ -189,7 +189,8 @@ if __name__ == "__main__":
         r["id"]: {"status": "ok", "spec": rule_parse(r["text"], brands).model_dump(mode="json"), "detail": ""}
         for r in rows
     }
-    gemini = run_gemini(cfg, rows, out / "prefs_checkpoint.jsonl")
+    model = os.environ.get("GEMINI_MODEL") or "none"
+    gemini = run_gemini(cfg, rows, out / f"prefs_checkpoint_{model}_p{PROMPT_VERSION}.jsonl")  # resume per model+prompt
     best = gemini if gemini is not None else rules
     report = {
         "labels_reviewed": all(r["reviewed"] for r in rows),
@@ -204,6 +205,7 @@ if __name__ == "__main__":
             "bundle": eng.manifest["version"],
             "git_commit": git_commit(),
             "model": os.environ.get("GEMINI_MODEL") or None,
+            "prompt_version": PROMPT_VERSION,
         },
     }
     (out / "prefs_eval.json").write_text(json.dumps(report, indent=2))
