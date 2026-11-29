@@ -114,7 +114,8 @@ def score(rows: list[dict], results: dict[str, dict]) -> dict:
 
 
 def run_gemini(cfg: Config, rows: list[dict], checkpoint: Path) -> dict[str, dict] | None:
-    parser = GeminiParser(cfg, create_engine(f"sqlite:///{checkpoint.parent / 'prefs_cache.db'}"))
+    # parsing does not depend on the category: one cache (and daily call counter) serves every category run
+    parser = GeminiParser(cfg, create_engine(f"sqlite:///{Path('reports') / 'prefs_cache.db'}"))
     if parser.client is None:
         return None
     done = {}
