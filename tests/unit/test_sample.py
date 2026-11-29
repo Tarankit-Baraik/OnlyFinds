@@ -1,6 +1,4 @@
 import gzip
-import hashlib
-import io
 
 import duckdb
 import pytest
@@ -26,10 +24,8 @@ def test_five_core_asins(tmp_path):
         dl.five_core_asins(path)
 
 
-def test_stream_filter_keeps_matching_lines_and_hashes_source(tmp_path, monkeypatch):
+def test_filter_lines_keeps_matching(tmp_path):
     lines = [b'{"user_id": "A", "parent_asin": "X"}\n', b'{"user_id": "B", "parent_asin": "Y"}\n']
-    body = gzip.compress(b"".join(lines))
-    monkeypatch.setattr(dl, "urlopen", lambda url, timeout: io.BytesIO(body))
-    src = dl.stream_filter("http://x", tmp_path / "out.jsonl.gz", lambda line: b'"A"' in line)
-    assert gzip.decompress((tmp_path / "out.jsonl.gz").read_bytes()) == lines[0]
-    assert src == hashlib.sha256(body).hexdigest()
+    (tmp_path / "in.gz").write_bytes(gzip.compress(b"".join(lines)))
+    dl.filter_lines(tmp_path / "in.gz", tmp_path / "out.gz", lambda line: dl.ASIN_RE.search(line).group(1) == b"X")
+    assert gzip.decompress((tmp_path / "out.gz").read_bytes()) == lines[0]

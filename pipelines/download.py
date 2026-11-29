@@ -2,12 +2,12 @@
 
 Full raw (resumable): python pipelines/download.py --category Video_Games
 5-core: python pipelines/download.py --category Electronics --five-core
-  fetches the benchmark ratings CSV, then streams meta keeping only rows for its items (full meta never stored).
+  fetches the benchmark ratings CSV and the full meta (both resumable), keeps only meta rows for 5-core items,
+  then deletes the full meta.
 """
 
 import argparse
 import gzip
-import hashlib
 import json
 import re
 import shutil
@@ -54,33 +54,14 @@ def fetch(url: str, dest: Path) -> None:
     part.replace(dest)
 
 
-class _Hashing:
-    """Read-through wrapper that hashes every byte read."""
-
-    def __init__(self, f):
-        self.f, self.h = f, hashlib.sha256()
-
-    def read(self, n=-1):
-        b = self.f.read(n)
-        self.h.update(b)
-        return b
-
-
-def stream_filter(url: str, dest: Path, keep) -> str:
-    """Stream gzipped jsonl from url, write lines where keep(line) to gzipped dest; return source sha256.
-
-    shortcut: not resumable (a failure restarts from zero); fine for one-off sampled pulls.
-    """
+def filter_lines(src: Path, dest: Path, keep) -> None:
+    """Write lines of gzipped jsonl src where keep(line) to gzipped dest (atomic via .part)."""
     part = dest.with_name(dest.name + ".part")
-    with urlopen(url, timeout=60) as resp, gzip.open(part, "wb") as out:
-        src = _Hashing(resp)
-        for line in gzip.GzipFile(fileobj=src):  # truncated stream raises EOFError
+    with gzip.open(src, "rb") as f, gzip.open(part, "wb") as out:
+        for line in f:
             if keep(line):
                 out.write(line)
-        while src.read(1 << 20):  # drain trailing bytes so the hash covers the whole file
-            pass
     part.replace(dest)
-    return src.h.hexdigest()
 
 
 def five_core_asins(path: Path) -> set[bytes]:
@@ -106,9 +87,14 @@ def download(category: str, out: Path, five_core: bool = False) -> dict:
         sums[r_name] = {}
     if not (out / m_name).exists():
         if five_core:
+            full = out / f"meta_{category}.full.jsonl.gz"
+            print(f"downloading {m_url} (resumable, temporary)")
+            fetch(m_url, full)
             asins = five_core_asins(out / r_name)
-            print(f"streaming {m_url} (keeping meta for {len(asins)} 5-core items)")
-            src = stream_filter(m_url, out / m_name, lambda line: ASIN_RE.search(line).group(1) in asins)
+            print(f"filtering meta to {len(asins)} 5-core items")
+            src = sha256_file(full)
+            filter_lines(full, out / m_name, lambda line: ASIN_RE.search(line).group(1) in asins)
+            full.unlink()  # only needed for filtering; frees ~1.3 GB
             sums[m_name] = {"source_sha256": src, "filtered_to": r_name}
         else:
             print(f"downloading {m_url}")

@@ -7,7 +7,7 @@ Categories (one processed dir each, `data/processed/{category}/`):
 - **Video_Games** (dev, `configs/default.yaml`): full raw reviews + meta, start 2019-01-01.
 - **Electronics** (final, `configs/electronics.yaml`, `source: 5core`): UCSD 5-core benchmark ratings CSV
   (`benchmark/5core/rating_only/Electronics.csv.gz`: user_id, parent_asin, rating, timestamp) from 2021-01-01;
-  meta streamed and filtered to 5-core items (full 1.3 GB meta never stored). `verified_purchase` is NULL.
+  full meta downloaded (resumable), filtered locally to 5-core items, then deleted. `verified_purchase` is NULL.
   **Leakage caveat:** the 5-core filter (users and items with >= 5 ratings) was computed by UCSD over the full
   timeline, so population selection uses future (W2/W3) activity. Train-window core flags below still apply.
   Reported Electronics metrics carry this limitation.
