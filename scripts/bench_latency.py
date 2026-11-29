@@ -39,7 +39,8 @@ def hardware() -> dict:
     elif hasattr(os, "sysconf"):
         mem = round(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30, 1)
     return {"cpu": platform.processor(), "logical_cpus": os.cpu_count(), "ram_gb": mem,
-            "os": platform.platform(), "python": platform.python_version()}
+            "os": platform.platform(), "python": platform.python_version(),
+            "threads": {k: os.environ.get(k) for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")}}
 
 
 def bench(eng: Engine, cfg: Config, concurrency: int) -> dict:

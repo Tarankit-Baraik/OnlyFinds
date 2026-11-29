@@ -10,8 +10,6 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 SCHEMA_VERSION = "1"
-STATUSES = ("ok", "invalid_input", "schema_invalid", "blocked", "quota_exhausted", "upstream_error", "timeout",
-            "disabled")
 
 
 class Aspect(StrEnum):

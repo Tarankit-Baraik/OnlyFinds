@@ -102,3 +102,15 @@ def test_bad_persona_is_not_bound_and_chunked_post_rejected(client):
     assert client.post("/api/v1/feed", json={"session_id": "s9", "user_id": "p00"}).status_code == 200
     r = client.post("/api/v1/feed", content=iter([b'{"user_id": "p00"}']), headers={"content-type": "application/json"})
     assert r.status_code == 411 and r.json()["error"]["code"] == "length_required"
+
+
+def test_session_cache_evicts_and_rebuilds_from_db(engine, toy_cfg, db, monkeypatch):
+    import onlyfinds.api.app as app_module
+
+    monkeypatch.setattr(app_module, "SESSION_CACHE", 1)
+    c = TestClient(create_app(toy_cfg, db, rec=engine))
+    item = ids(c.get("/api/v1/feed", params={"user_id": "p03"}).json())[0]
+    c.post("/api/v1/feed", json={"session_id": "a1", "user_id": "p03"})
+    c.post("/api/v1/events", json={"session_id": "a1", "type": "hide", "item_id": item})
+    c.post("/api/v1/feed", json={"session_id": "b1", "user_id": "p04"})  # evicts a1 from the cache
+    assert item not in ids(c.post("/api/v1/feed", json={"session_id": "a1"}).json())

@@ -37,6 +37,7 @@ log = logging.getLogger(__name__)
 SESSION_RE = r"^[A-Za-z0-9_-]{1,64}$"
 MAX_BODY = 16_384
 TRACE_CACHE = 1_000
+SESSION_CACHE = 10_000  # evicted sessions rebuild from the DB on next use
 PARSE_LIMIT, PARSE_WINDOW_S = 10, 60  # per client IP
 CODES = {400: "bad_request", 404: "not_found", 405: "method_not_allowed", 413: "payload_too_large",
          422: "invalid_request", 429: "rate_limited", 503: "unavailable"}
@@ -101,7 +102,7 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
         rec = Engine(path, config) if path else None  # a tampered bundle raises here: startup fails
     parser = parser or GeminiParser(config, engine)
     parse_calls: dict[str, deque] = defaultdict(deque)
-    sessions: dict[str, SessionState] = {}
+    sessions: OrderedDict[str, SessionState] = OrderedDict()
     tables = []  # created lazily so a down DB fails health checks, not startup
     traces: OrderedDict[str, dict] = OrderedDict()
     router = APIRouter(prefix="/api/v1")
@@ -131,6 +132,9 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
                 for ev in s.scalars(select(EventRow).where(EventRow.session_id == session_id).order_by(EventRow.id)):
                     apply_event(st, ev.type, rec.index.get(ev.item_id) if rec else None)
             sessions[session_id] = st
+            while len(sessions) > SESSION_CACHE:
+                sessions.popitem(last=False)
+        sessions.move_to_end(session_id)
         return sessions[session_id]
 
     def apply_event(st: SessionState, kind: str, idx: int | None) -> None:
@@ -149,7 +153,8 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
         hist, hts = eng.history(code) if code >= 0 else (np.empty(0, np.int32), np.empty(0, np.int64))
         hidden = set()
         if st:
-            extra = np.array([i for i in st.history if i not in set(hist.tolist())], dtype=np.int32)
+            seen = set(hist.tolist())
+            extra = np.array([i for i in st.history if i not in seen], dtype=np.int32)
             hist = np.concatenate([hist, extra])
             hts = np.concatenate([hts, np.full(len(extra), eng.t - 1)])  # session events count as "just before t"
             hidden = st.hidden
@@ -204,6 +209,10 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
         calls, now = parse_calls[request.client.host if request.client else "?"], time.monotonic()
         while calls and now - calls[0] > PARSE_WINDOW_S:
             calls.popleft()
+        if len(parse_calls) > 10_000:  # forget idle IPs so the map cannot grow without bound
+            for ip in [ip for ip, d in parse_calls.items() if not d or now - d[-1] > PARSE_WINDOW_S]:
+                del parse_calls[ip]
+            calls = parse_calls[request.client.host if request.client else "?"]
         if len(calls) >= PARSE_LIMIT:
             raise HTTPException(429, f"at most {PARSE_LIMIT} parse requests per {PARSE_WINDOW_S}s")
         calls.append(now)

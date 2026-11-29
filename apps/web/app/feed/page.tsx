@@ -13,7 +13,9 @@ export default function FeedPage() {
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [error, setError] = useState("");
   const session = useRef("");
-  const sid = () => (session.current ||= `web-${crypto.randomUUID()}`); // created on first use, never at render
+  // created on first use, never at render; randomUUID exists only in secure contexts (https, localhost)
+  const sid = () =>
+    (session.current ||= `web-${crypto.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now().toString(36)}`);
 
   useEffect(() => {
     getPersonas()
