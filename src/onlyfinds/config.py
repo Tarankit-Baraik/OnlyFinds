@@ -1,6 +1,7 @@
 """Load and validate configs/default.yaml. Unknown keys or bad values raise at load time."""
 
 import hashlib
+import os
 from datetime import date
 from pathlib import Path
 from typing import Annotated, Literal
@@ -92,3 +93,20 @@ def load_config(path: str | Path = DEFAULT_PATH) -> Config:
 
 def config_hash(cfg: Config) -> str:
     return hashlib.sha256(cfg.model_dump_json(by_alias=True).encode()).hexdigest()[:16]
+
+
+def load_env_file(path: str | Path = ".env") -> None:
+    """Copy KEY=VALUE lines from a local .env into os.environ; variables already set win. Values are never logged.
+
+    Called only by entry points (scripts, the local server factory), never by library code, so tests cannot pick
+    up a real key from the developer's .env.
+    """
+    path = Path(path)
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))

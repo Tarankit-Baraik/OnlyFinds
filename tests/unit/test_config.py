@@ -61,3 +61,18 @@ def test_non_mapping_rejected(tmp_path):
 def test_electronics_config_loads():
     cfg = load_config("configs/electronics.yaml")
     assert cfg.category == "Electronics" and cfg.user_sample_pct == 100
+
+
+def test_load_env_file_sets_missing_vars_only(tmp_path, monkeypatch):
+    from onlyfinds.config import load_env_file
+
+    env = tmp_path / ".env"
+    env.write_text("# comment\nOF_A=one\nOF_B=\"two\"\nOF_C=\n\nnot a pair\n", encoding="utf-8")
+    monkeypatch.setenv("OF_A", "already")
+    monkeypatch.delenv("OF_B", raising=False)
+    monkeypatch.delenv("OF_C", raising=False)
+    load_env_file(env)
+    import os
+
+    assert os.environ["OF_A"] == "already" and os.environ["OF_B"] == "two" and os.environ["OF_C"] == ""
+    load_env_file(tmp_path / "missing.env")  # no file: no error

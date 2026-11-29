@@ -18,7 +18,7 @@ from sqlalchemy import create_engine
 
 from onlyfinds.api.app import bundle_path
 from onlyfinds.api.engine import Engine
-from onlyfinds.config import Config, config_hash, load_config
+from onlyfinds.config import Config, config_hash, load_config, load_env_file
 from onlyfinds.data.provenance import git_commit
 from onlyfinds.evaluation.protocol import reports_dir
 from onlyfinds.preferences.apply import brand_hits
@@ -175,6 +175,7 @@ def constraint_satisfaction(eng: Engine, rows: list[dict], results: dict[str, di
 
 
 if __name__ == "__main__":
+    load_env_file()  # GEMINI_API_KEY / GEMINI_MODEL may live in .env
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     cfg = load_config(ap.parse_args().config)

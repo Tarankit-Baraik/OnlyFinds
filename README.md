@@ -20,9 +20,12 @@ UCSD 5-core ratings from 2021, `configs/electronics.yaml`).
 ## Quickstart (API + Postgres)
 
 ```
-cp .env.example .env                       # optional: set GEMINI_API_KEY / GEMINI_MODEL there
+cp .env.example .env                       # then set GEMINI_API_KEY / GEMINI_MODEL there (optional)
 docker compose up --build                  # API on http://localhost:8000/api/v1/health
 ```
+
+Without Docker: `uvicorn onlyfinds.api.app:serve --factory` (reads `.env`). Scripts that call Gemini
+(`eval_prefs.py`, `export_demo.py`) also read `.env`.
 
 The API serves the newest bundle in `artifacts/{category}/bundles/` (mounted read-only). Without a bundle it still
 starts and feeds return 503. A bundle whose files do not match its manifest aborts startup.

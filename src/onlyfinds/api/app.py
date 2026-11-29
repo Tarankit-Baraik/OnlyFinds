@@ -28,7 +28,7 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from onlyfinds.api.engine import Engine
-from onlyfinds.config import Config, load_config
+from onlyfinds.config import Config, load_config, load_env_file
 from onlyfinds.db import Base, EventRow, SessionRow, get_engine
 from onlyfinds.preferences.gemini_client import GeminiParser
 from onlyfinds.preferences.schema import PreferenceSpec
@@ -282,3 +282,12 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
 
     app.include_router(router)
     return app
+
+
+def serve() -> FastAPI:
+    """Local server factory that reads .env first: `uvicorn onlyfinds.api.app:serve --factory`.
+
+    Docker Compose passes the environment directly and uses create_app.
+    """
+    load_env_file()
+    return create_app()

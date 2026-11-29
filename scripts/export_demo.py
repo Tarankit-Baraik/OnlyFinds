@@ -15,7 +15,7 @@ from sqlalchemy import create_engine
 
 from onlyfinds.api.app import bundle_path, create_app, evaluation_summary
 from onlyfinds.api.engine import Engine
-from onlyfinds.config import load_config
+from onlyfinds.config import load_config, load_env_file
 from onlyfinds.evaluation.protocol import reports_dir
 from onlyfinds.preferences.rules import parse as rule_parse
 
@@ -42,6 +42,7 @@ def write(name: str, data) -> None:
 
 
 if __name__ == "__main__":
+    load_env_file()  # GEMINI_API_KEY / GEMINI_MODEL may live in .env
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     cfg = load_config(ap.parse_args().config)
