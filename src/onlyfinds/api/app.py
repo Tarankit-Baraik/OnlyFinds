@@ -188,6 +188,8 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
         if body.session_id:
             st = session(body.session_id)
             if body.user_id and st.persona is None:  # bind the session to a persona once
+                if body.user_id not in need_engine().personas:  # never persist a bad id: it would lock the session
+                    raise HTTPException(404, f"unknown persona {body.user_id}")
                 with db() as s:
                     row = s.get(SessionRow, body.session_id) or SessionRow(session_id=body.session_id,
                                                                           created_at=datetime.now(UTC))
@@ -254,6 +256,8 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
 
     @app.middleware("http")
     async def limit_body(request: Request, call_next):
+        if request.method == "POST" and "content-length" not in request.headers:  # chunked bodies skip the cap
+            return error(411, "length_required", "POST requests need a Content-Length header")
         if int(request.headers.get("content-length") or 0) > MAX_BODY:
             return error(413, "payload_too_large", f"request body over {MAX_BODY} bytes")
         return await call_next(request)

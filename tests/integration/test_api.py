@@ -95,3 +95,10 @@ def test_simulator_on_toy(engine, toy_cfg):
     r = simulate(engine, toy_cfg, n_users=20, max_steps=3)
     assert r["users"] == 20 and len(r["hit_rate_per_step"]) == 3 and 0 <= r["hit_rate_overall"] <= 1
     assert r["label"].startswith("simulated")
+
+
+def test_bad_persona_is_not_bound_and_chunked_post_rejected(client):
+    assert client.post("/api/v1/feed", json={"session_id": "s9", "user_id": "typo"}).status_code == 404
+    assert client.post("/api/v1/feed", json={"session_id": "s9", "user_id": "p00"}).status_code == 200
+    r = client.post("/api/v1/feed", content=iter([b'{"user_id": "p00"}']), headers={"content-type": "application/json"})
+    assert r.status_code == 411 and r.json()["error"]["code"] == "length_required"

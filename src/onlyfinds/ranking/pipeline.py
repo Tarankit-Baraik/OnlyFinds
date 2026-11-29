@@ -32,7 +32,7 @@ def featurize(q: Queries, sources: dict, cfg: Config, ctx, m: int):
     xs, ys, rqs, ris, cands = [], [], [], [], []
     for lo in range(0, len(q.users), CHUNK):
         sel = slice(lo, lo + CHUNK)
-        qc = Queries(q.window, q.t_ms, q.users[sel], q.histories[sel], q.hist_ts[sel], q.positives[sel])
+        qc = q.take(sel)
         c = candidates(sources, qc, cfg)
         x, rq, ri = build_matrix(qc, c, ctx)
         xs.append(x), ys.append(labels(qc, rq, ri, m)), rqs.append(rq + lo), ris.append(ri), cands.append(c.idx)

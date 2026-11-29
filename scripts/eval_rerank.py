@@ -44,9 +44,7 @@ def run(cfg: Config, ds: Dataset, art: Path, out_dir: Path | None = None, policy
     q2 = build_queries(ds, 2)
     ranked = ranked_candidates(cfg, ds, q2, art)
     sweep_idx = np.isin(q2.users, subsample(q2, SWEEP_QUERIES).users)
-    qs = Queries(2, q2.t_ms, q2.users[sweep_idx], [h for h, m in zip(q2.histories, sweep_idx, strict=True) if m],
-                 [t for t, m in zip(q2.hist_ts, sweep_idx, strict=True) if m],
-                 [p for p, m in zip(q2.positives, sweep_idx, strict=True) if m])
+    qs = q2.take(sweep_idx)
     ranked_s = [rc for rc, m in zip(ranked, sweep_idx, strict=True) if m]
     no_rerank = Policy(1.0, 10**9, 10**9, 0.0, 1.01)
     base = summarize(apply_policy(ranked_s, ds, emb, nov, no_rerank, cfg.K_feed, cfg.K_feed), qs, emb, ds)

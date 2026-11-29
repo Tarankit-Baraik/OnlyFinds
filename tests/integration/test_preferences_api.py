@@ -5,6 +5,7 @@ from sqlalchemy import create_engine
 
 from onlyfinds.api.app import PARSE_LIMIT, create_app
 from onlyfinds.api.engine import Engine
+from onlyfinds.preferences.apply import brand_hits
 from onlyfinds.preferences.schema import PreferenceSpec
 from tests.conftest import fake_embed
 
@@ -39,12 +40,13 @@ def test_hard_constraints_always_satisfied(engine, raw):
         h, ts = engine.history(code)
         items, trace = engine.recommend(h, ts, set(), 20, code, spec=spec)
         hard = spec.hard
+        names = engine.store_names[items]
+        assert not hard.brands_include or brand_hits(names, hard.brands_include).all()
+        assert not brand_hits(names, hard.brands_exclude).any()
         for i in items:
-            price, store = engine.ds.item_price[i], engine.store_names[i]
+            price = engine.ds.item_price[i]
             assert hard.max_price_usd is None or (np.isfinite(price) and price <= hard.max_price_usd)
             assert hard.min_avg_rating is None or rating[i] >= hard.min_avg_rating
-            assert not hard.brands_include or store in hard.brands_include
-            assert store not in hard.brands_exclude
         assert trace["preferences"]["excluded_by"] is not None
 
 
@@ -69,3 +71,9 @@ def test_feed_with_spec_parse_disabled_and_errors(client):
 def test_parse_rate_limited(client):
     codes = [client.post("/api/v1/preferences/parse", json={"text": "x"}).status_code for _ in range(PARSE_LIMIT + 2)]
     assert codes[:PARSE_LIMIT] == [200] * PARSE_LIMIT and codes[-1] == 429
+
+
+def test_brand_hits_matches_substrings_case_insensitive():
+    names = np.array(["Sony Computer Entertainment", "PlayStation", "SONY", "Nintendo"], dtype=object)
+    assert brand_hits(names, ["sony"]).tolist() == [True, False, True, False]
+    assert brand_hits(names, []).tolist() == [False] * 4

@@ -25,6 +25,18 @@ class Applied:
     intent_cats: list[str] = field(default_factory=list)
 
 
+def brand_hits(store_names: np.ndarray, brands: list[str]) -> np.ndarray:
+    """True where the store name contains any brand, case-insensitive ("sony" hits "Sony Computer Entertainment").
+
+    shortcut: no alias table, so "Sony" misses stores named "PlayStation"; add aliases if users rely on parent brands.
+    """
+    lower = np.char.lower(np.asarray(store_names, dtype=str))
+    hit = np.zeros(len(lower), bool)
+    for b in brands:
+        hit |= np.char.find(lower, b.lower()) >= 0
+    return hit
+
+
 def spec_text(spec: PreferenceSpec) -> str:
     attrs = ", ".join(a.aspect.value.replace("_", " ") for a in spec.desired_attributes
                       if a.importance != "low")
@@ -49,11 +61,10 @@ def apply_spec(spec: PreferenceSpec, ds: Dataset, avg_rating: np.ndarray, store_
         restrict("max_price_usd", known & (np.nan_to_num(ds.item_price, nan=np.inf) <= h.max_price_usd))
     if h.min_avg_rating is not None:
         restrict("min_avg_rating", np.nan_to_num(avg_rating, nan=0.0) >= h.min_avg_rating)
-    lower = np.char.lower(store_names.astype(str))
     if h.brands_include:
-        restrict("brands_include", np.isin(lower, [b.lower() for b in h.brands_include]))
+        restrict("brands_include", brand_hits(store_names, h.brands_include))
     if h.brands_exclude:
-        restrict("brands_exclude", ~np.isin(lower, [b.lower() for b in h.brands_exclude]))
+        restrict("brands_exclude", ~brand_hits(store_names, h.brands_exclude))
 
     boost = np.zeros(n)
     if spec.price_preference != "unspecified":

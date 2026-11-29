@@ -33,6 +33,12 @@ class Queries:
     hist_ts: list[np.ndarray]  # Unix ms, aligned with histories
     positives: list[np.ndarray]  # vocab indices
 
+    def take(self, idx) -> "Queries":
+        """Sub-batch by slice, boolean mask or index array (order kept)."""
+        idx = np.arange(len(self.users))[idx]
+        return Queries(self.window, self.t_ms, self.users[idx], [self.histories[i] for i in idx],
+                       [self.hist_ts[i] for i in idx], [self.positives[i] for i in idx])
+
 
 def build_queries(ds: Dataset, window: int, min_hist: int = WARM_MIN_HIST) -> Queries:
     n_users = len(ds.user_ids)
@@ -53,9 +59,7 @@ def subsample(q: Queries, n: int) -> Queries:
     """At most n queries, chosen with the fixed seed (order preserved)."""
     if len(q.users) <= n:
         return q
-    sel = np.sort(np.random.default_rng(SEED).choice(len(q.users), n, replace=False))
-    return Queries(q.window, q.t_ms, q.users[sel], [q.histories[i] for i in sel], [q.hist_ts[i] for i in sel],
-                   [q.positives[i] for i in sel])
+    return q.take(np.sort(np.random.default_rng(SEED).choice(len(q.users), n, replace=False)))
 
 
 def retrieve_dense(q: Queries, k: int, n_items: int, score_fn, batch: int = 512) -> tuple[np.ndarray, np.ndarray]:

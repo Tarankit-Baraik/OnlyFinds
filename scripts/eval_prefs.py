@@ -21,6 +21,7 @@ from onlyfinds.api.engine import Engine
 from onlyfinds.config import Config, config_hash, load_config
 from onlyfinds.data.provenance import git_commit
 from onlyfinds.evaluation.protocol import reports_dir
+from onlyfinds.preferences.apply import brand_hits
 from onlyfinds.preferences.gemini_client import GeminiParser
 from onlyfinds.preferences.rules import parse as rule_parse
 from onlyfinds.preferences.schema import PreferenceSpec
@@ -158,12 +159,15 @@ def constraint_satisfaction(eng: Engine, rows: list[dict], results: dict[str, di
         code = personas[j % len(personas)]
         items, _ = eng.recommend(*eng.history(code), set(), 20, code, spec=spec)
         h = spec.hard
+        names = eng.store_names[items]
+        inc = brand_hits(names, h.brands_include) if h.brands_include else np.ones(len(items), bool)
+        exc = brand_hits(names, h.brands_exclude) if h.brands_exclude else np.zeros(len(items), bool)
         ok = all(
             (h.max_price_usd is None or (np.isfinite(eng.ds.item_price[i]) and eng.ds.item_price[i] <= h.max_price_usd))
             and (h.min_avg_rating is None or rating[i] >= h.min_avg_rating)
-            and (not h.brands_include or eng.store_names[i].lower() in [b.lower() for b in h.brands_include])
-            and eng.store_names[i].lower() not in [b.lower() for b in h.brands_exclude]
-            for i in items
+            and inc[j]
+            and not exc[j]
+            for j, i in enumerate(items)
         )
         satisfied += ok
         empty += not items

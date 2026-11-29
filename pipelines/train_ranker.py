@@ -26,6 +26,7 @@ from onlyfinds.retrieval.semantic import load_or_embed
 from onlyfinds.retrieval.sources import artifacts_dir, load_sources
 
 VAL_QUERIES = 10_000  # W2 groups used for early stopping and ablations
+EVAL_CHUNK = 5_000  # W2 queries featurized per pass (bounds memory on large categories)
 
 
 def mean_ndcg20(recs: np.ndarray, q: Queries, cfg: Config) -> dict:
@@ -55,28 +56,28 @@ def run(cfg: Config, ds: Dataset, art: Path, out_dir: Path | None = None) -> dic
                    rank_dir / "train.parquet")
 
     q2 = build_queries(ds, 2)
-    x2, y2, rq2, ri2, c2 = featurize(q2, sources, cfg, ctx(q2.t_ms), m)
     val_q = np.sort(np.random.default_rng(SEED).choice(len(q2.users), min(VAL_QUERIES, len(q2.users)), replace=False))
-    in_val = np.isin(rq2, val_q)
-    xv, yv, rqv, _ = keep_positive_groups(x2[in_val], y2[in_val], rq2[in_val], ri2[in_val])
+    qv = q2.take(val_q)
+    xva, yva, rqva, riva, cva = featurize(qv, sources, cfg, ctx(q2.t_ms), m)
+    xv, yv, rqv, _ = keep_positive_groups(xva, yva, rqva, riva)
 
     models = {k: Ranker.fit(k, x1, y1, rq1, xv, yv, rqv) for k in KINDS}
-    recs = {"union_order": c2[:, :kmax]}
-    for k, model in models.items():
-        recs[f"ranker_{k}"] = order_candidates(c2, rq2, ri2, model.predict(x2), kmax)
+    parts = {"union_order": [], **{f"ranker_{k}": [] for k in KINDS}}
+    for lo in range(0, len(q2.users), EVAL_CHUNK):  # one chunk of features in memory at a time
+        x, _, rq, ri, c = featurize(q2.take(slice(lo, lo + EVAL_CHUNK)), sources, cfg, ctx(q2.t_ms), m)
+        parts["union_order"].append(c[:, :kmax])
+        for k, model in models.items():
+            parts[f"ranker_{k}"].append(order_candidates(c, rq, ri, model.predict(x), kmax))
+    recs = {name: np.vstack(p) for name, p in parts.items()}
     main = {name: evaluate(name, lambda q, k, r=r: r[:, :k], ds, 2, cfg, out_dir=out_dir)["metrics"]["ndcg@20"]
             for name, r in recs.items()}
 
     # Feature-group ablations (lambdarank without one group), scored on the validation queries.
-    qv = Queries(2, q2.t_ms, q2.users[val_q], [q2.histories[i] for i in val_q], [q2.hist_ts[i] for i in val_q],
-                 [q2.positives[i] for i in val_q])
-    vmask = np.isin(rq2, val_q)
-    remap = np.searchsorted(val_q, rq2[vmask])
     ablations = {"all": mean_ndcg20(recs["ranker_lambdarank"][val_q], qv, cfg)}
     for group, cols in GROUPS.items():
         keep = [j for j, n in enumerate(NAMES) if n not in cols]
         model = Ranker.fit("lambdarank", x1[:, keep], y1, rq1, xv[:, keep], yv, rqv)
-        r = order_candidates(c2[val_q], remap, ri2[vmask], model.predict(x2[vmask][:, keep]), kmax)
+        r = order_candidates(cva, rqva, riva, model.predict(xva[:, keep]), kmax)
         ablations[f"-{group}"] = mean_ndcg20(r, qv, cfg)
 
     best = max(KINDS, key=lambda k: main[f"ranker_{k}"]["mean"])
