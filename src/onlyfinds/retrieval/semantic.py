@@ -17,12 +17,19 @@ MAX_ITEMS = 600_000  # guard: CPU embedding beyond this takes hours
 
 
 def embed(texts: list[str], batch: int = 256) -> np.ndarray:
+    import torch
     from sentence_transformers import SentenceTransformer  # heavy import, only when embedding
 
-    model = SentenceTransformer(MODEL, device="cpu")
+    cuda = torch.cuda.is_available()
+    model = SentenceTransformer(MODEL, device="cuda" if cuda else "cpu")
+    if cuda:
+        model.half()  # fp16 on GPU: ~2x faster, half the VRAM; vectors are re-normalized in float32 below
     out = model.encode(texts, batch_size=batch, normalize_embeddings=True, convert_to_numpy=True,
-                       show_progress_bar=False)
-    return out.astype(np.float32)
+                       show_progress_bar=False).astype(np.float32)
+    if cuda:
+        del model
+        torch.cuda.empty_cache()
+    return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-12)
 
 
 def load_or_embed(ds: Dataset, cache_dir: Path, embed_fn=embed, max_items: int = MAX_ITEMS) -> np.ndarray:

@@ -1,5 +1,6 @@
 """Learned rankers over merged candidates: logistic regression, LightGBM binary, LightGBM lambdarank."""
 
+import os
 import pickle
 from pathlib import Path
 
@@ -15,7 +16,8 @@ from onlyfinds.config import SEED
 KINDS = ["logistic", "lgbm_binary", "lambdarank"]
 MAX_TREES = 500
 LGBM = {"num_leaves": 63, "learning_rate": 0.05, "min_data_in_leaf": 50, "feature_fraction": 0.8,
-        "metric": "ndcg", "eval_at": [20], "seed": SEED, "deterministic": True, "verbosity": -1}
+        "metric": "ndcg", "eval_at": [20], "seed": SEED, "deterministic": True, "verbosity": -1,
+        "num_threads": max(1, (os.cpu_count() or 2) - 2), "force_col_wise": True}  # leave 2 cores for OS/API
 
 
 def group_sizes(row_query: np.ndarray) -> np.ndarray:

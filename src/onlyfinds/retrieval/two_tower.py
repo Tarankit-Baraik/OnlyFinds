@@ -5,6 +5,8 @@ User tower: mean-pool of the last hist_len history items' tower inputs -> MLP ->
 Cold items (not in vocab) share one OOV id, so their text, category and price still count.
 """
 
+import copy
+
 import numpy as np
 import torch
 import torch.nn.functional as F
@@ -89,28 +91,40 @@ class TwoTower:
         rng = np.random.default_rng(SEED)
         feats = item_features(ds, emb)
         hist, target = training_examples(ds, hist_len)
-        logq = torch.from_numpy(np.log(np.bincount(target, minlength=ds.n_vocab) / len(target) + 1e-12)).float()
-        model = Towers(ds.n_vocab, len(ds.cat_names), emb.shape[1])
+        dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        cuda = dev.type == "cuda"  # GPU: fp16 autocast + loss scaling; CPU: plain fp32 (results not bit-identical)
+        logq = torch.from_numpy(np.log(np.bincount(target, minlength=ds.n_vocab) / len(target) + 1e-12)).float().to(dev)
+        feats_dev = {k: v.to(dev) for k, v in feats.items()}
+        model = Towers(ds.n_vocab, len(ds.cat_names), emb.shape[1]).to(dev)
         opt = torch.optim.Adam(model.parameters(), lr=lr)
+        scaler = torch.amp.GradScaler(dev.type, enabled=cuda)
         log, best = [], None
         for epoch in range(1, epochs + 1):
             model.train()
             perm = rng.permutation(len(target))
             for lo in range(0, len(perm), batch):
                 sel = perm[lo : lo + batch]
-                h, t = torch.from_numpy(hist[sel].astype(np.int64)), torch.from_numpy(target[sel])
-                logits = model.user_vec(feats, h) @ model.item_vec(feats, t).T / temp - logq[t][None, :]
-                same = (t[:, None] == t[None, :]) & ~torch.eye(len(t), dtype=torch.bool)
-                loss = F.cross_entropy(logits.masked_fill(same, float("-inf")), torch.arange(len(t)))
+                h = torch.from_numpy(hist[sel].astype(np.int64)).to(dev)
+                t = torch.from_numpy(target[sel]).to(dev)
+                with torch.autocast(dev.type, dtype=torch.float16, enabled=cuda):
+                    logits = model.user_vec(feats_dev, h) @ model.item_vec(feats_dev, t).T / temp - logq[t][None, :]
+                same = (t[:, None] == t[None, :]) & ~torch.eye(len(t), dtype=torch.bool, device=dev)
+                labels = torch.arange(len(t), device=dev)
+                loss = F.cross_entropy(logits.float().masked_fill(same, float("-inf")), labels)
                 opt.zero_grad()
-                loss.backward()
-                opt.step()
+                scaler.scale(loss).backward()
+                scaler.step(opt)
+                scaler.update()
             if eval_fn:
-                candidate = cls(model, feats, hist_len, ds.n_vocab)
+                candidate = cls(copy.deepcopy(model).cpu(), feats, hist_len, ds.n_vocab)
                 score = eval_fn(candidate)
                 log.append({"epoch": epoch, "score": score})
                 if best is None or score > best[0]:
-                    best = (score, {k: v.clone() for k, v in model.state_dict().items()})
+                    best = (score, {k: v.detach().cpu().clone() for k, v in model.state_dict().items()})
+        model.cpu()
+        if cuda:
+            del feats_dev
+            torch.cuda.empty_cache()
         if best is not None:
             model.load_state_dict(best[1])
         return cls(model, feats, hist_len, ds.n_vocab), log
