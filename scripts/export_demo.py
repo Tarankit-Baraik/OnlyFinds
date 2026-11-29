@@ -17,6 +17,7 @@ from onlyfinds.api.app import bundle_path, create_app, evaluation_summary
 from onlyfinds.api.engine import Engine
 from onlyfinds.config import load_config, load_env_file
 from onlyfinds.evaluation.protocol import reports_dir
+from onlyfinds.preferences.gemini_client import GeminiParser
 from onlyfinds.preferences.rules import parse as rule_parse
 
 OUT = Path("apps/web/public/demo")
@@ -47,7 +48,9 @@ if __name__ == "__main__":
     ap.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     cfg = load_config(ap.parse_args().config)
     eng = Engine(bundle_path(cfg), cfg)
-    client = TestClient(create_app(cfg, create_engine("sqlite://"), rec=eng))
+    # parser shares the eval cache and daily call counter (an in-memory DB is per-thread under TestClient)
+    parser = GeminiParser(cfg, create_engine(f"sqlite:///{Path('reports') / 'prefs_cache.db'}"))
+    client = TestClient(create_app(cfg, create_engine("sqlite://"), rec=eng, parser=parser))
     OUT.mkdir(parents=True, exist_ok=True)
     personas = client.get("/api/v1/personas").json()[:N_PERSONAS]
     write("personas.json", personas)
@@ -60,7 +63,9 @@ if __name__ == "__main__":
     prefs = []
     for text in EXAMPLES:
         if live:
-            parse = client.post("/api/v1/preferences/parse", json={"text": text}).json() | {"parser": "gemini"}
+            r = parser.parse(text)  # direct call: an offline export must not hit the per-IP rate limit
+            parse = {"status": r.status, "spec": r.spec.model_dump(mode="json") if r.spec else None,
+                     "detail": r.detail, "parser": f"gemini ({os.environ['GEMINI_MODEL']})"}
         else:
             parse = {"status": "ok", "spec": rule_parse(text, brands).model_dump(mode="json"), "detail": "",
                      "parser": "rule baseline (Gemini not configured)"}

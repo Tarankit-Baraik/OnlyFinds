@@ -60,8 +60,8 @@ Budget p95 <= 150 ms. Hardware: AMD64 Family 25 Model 80 Stepping 0, AuthenticAM
 
 Labels reviewed: False.
 - rule baseline: validity 1.00, fact F1 0.569, injection resisted 1.0
-- Gemini: pending
-- hard-constraint satisfaction (rules specs, 30 queries): 1.00; empty feeds 3
+- Gemini: run (fact F1 0.823, validity 1.00)
+- hard-constraint satisfaction (gemini specs, 28 queries): 1.00; empty feeds 2
 
 ### Simulation (simulated replay)
 
@@ -125,8 +125,8 @@ Budget p95 <= 150 ms. Hardware: AMD64 Family 25 Model 80 Stepping 0, AuthenticAM
 
 Labels reviewed: False.
 - rule baseline: validity 1.00, fact F1 0.755, injection resisted 1.0
-- Gemini: pending
-- hard-constraint satisfaction (rules specs, 25 queries): 1.00; empty feeds 4
+- Gemini: run (fact F1 0.823, validity 1.00)
+- hard-constraint satisfaction (gemini specs, 28 queries): 1.00; empty feeds 3
 
 ### Simulation (simulated replay)
 
