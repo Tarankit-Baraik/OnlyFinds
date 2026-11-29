@@ -37,8 +37,28 @@ async function api<T>(path: string, body?: unknown): Promise<T> {
   return data as T;
 }
 
+// Demo data exists per category (public/demo/{category}/); live mode serves whatever bundle the API loaded.
+export const CATEGORIES = ["Video_Games", "Electronics"];
+const CATEGORY_KEY = "onlyfinds.category";
+
+export function demoCategory(): string {
+  try {
+    const c = localStorage.getItem(CATEGORY_KEY);
+    return c && CATEGORIES.includes(c) ? c : CATEGORIES[0];
+  } catch {
+    return CATEGORIES[0];
+  }
+}
+
+export function setDemoCategory(c: string) {
+  try {
+    localStorage.setItem(CATEGORY_KEY, c);
+  } catch {}
+  location.reload(); // every page loads its demo data on mount
+}
+
 async function demo<T>(file: string): Promise<T> {
-  const r = await fetch(`/demo/${file}`);
+  const r = await fetch(`/demo/${demoCategory()}/${file}`);
   if (!r.ok) throw new Error(`demo file ${file} missing`);
   return (await r.json()) as T;
 }

@@ -1,0 +1,556 @@
+{
+ "request_id": "4b12c9a4fafa49e89dca0053c6045738",
+ "user_id": "p01",
+ "items": [
+  {
+   "item_id": "B0C3NMZ2C7",
+   "title": "Fire TV Stick 4K, brilliant 4K streaming quality, TV and smart home controls, free and live TV",
+   "category": null,
+   "store": "Amazon",
+   "price": 49.99,
+   "position": 0,
+   "score": 0.006387217955852668
+  },
+  {
+   "item_id": "B09Q7Q2WZ1",
+   "title": "SAMSUNG EVO Select Micro SD-Memory-Card + Adapter, 512GB microSDXC 130MB/s Full HD & 4K UHD, UHS-I, U3, A2, V30, Expanded Storage for Android Smartphones, Tablets, Nintendo-Switch (MB-ME512KA/AM)",
+   "category": "Computers & Accessories",
+   "store": "SAMSUNG",
+   "price": 39.99,
+   "position": 1,
+   "score": 0.005258870103051091
+  },
+  {
+   "item_id": "B09B36FJVT",
+   "title": "Fire TV Gaming Bundle with Fire TV Stick 4K Max and Luna Controller",
+   "category": null,
+   "store": "Amazon",
+   "price": 84.98,
+   "position": 2,
+   "score": 0.005090968156145903
+  },
+  {
+   "item_id": "B09JQMJHXY",
+   "title": "Apple AirPods Pro (1st Generation) with MagSafe Charging Case",
+   "category": null,
+   "store": "Apple",
+   "price": 249.99,
+   "position": 3,
+   "score": 0.005076228335741156
+  },
+  {
+   "item_id": "B0BZLBL1L9",
+   "title": "TP-Link 24 Port Gigabit Ethernet Switch | Desktop/ Rackmount | Limited Lifetime Protection | Plug & Play | Shielded Ports | Sturdy Metal | Fanless Quiet | Traffic Optimization | Unmanaged (TL-SG1024S)",
+   "category": "Computers & Accessories",
+   "store": "TP-Link",
+   "price": 88.28,
+   "position": 4,
+   "score": 0.004538900744601702
+  },
+  {
+   "item_id": "B0B6D4W3R7",
+   "title": "Seagate Expansion 16TB External Hard Drive HDD - USB 3.0, with Rescue Data Recovery Services (STKP16000402)",
+   "category": "Computers & Accessories",
+   "store": "Seagate",
+   "price": 249.99,
+   "position": 5,
+   "score": 0.004025731328017666
+  },
+  {
+   "item_id": "B0BM2YG2K7",
+   "title": "Blink Video Doorbell | Two-way audio, HD video, motion and chime app alerts, and Alexa enabled — wired or wire-free (White)",
+   "category": null,
+   "store": "Blink",
+   "price": 59.99,
+   "position": 6,
+   "score": 0.0038103214891644813
+  },
+  {
+   "item_id": "B08XMDNVX6",
+   "title": "Fire TV Cube, Hands-free streaming device with Alexa, 4K Ultra HD, includes latest Alexa Voice Remote",
+   "category": null,
+   "store": "Amazon",
+   "price": null,
+   "position": 7,
+   "score": 0.0035019915207112847
+  },
+  {
+   "item_id": "B0BGS23YKX",
+   "title": "JSAUX USB-C to USB A Cable 3.1A Fast Charging [2-Pack 6.6ft], USB Type C Charger Cord Compatible with Samsung Galaxy S10 S9 S8 S20 Plus A51 A12 A11, Note 10 9 8, PS5 Controller USB C Charger-Green",
+   "category": "Computers & Accessories",
+   "store": "JSAUX",
+   "price": 11.99,
+   "position": 8,
+   "score": 0.003441369567836785
+  },
+  {
+   "item_id": "B08YFJYD5Z",
+   "title": "All-new Fire HD 10 tablet, 10.1\", 1080p Full HD, 32 GB, latest model (2021 release), Black, without lockscreen ads",
+   "category": null,
+   "store": "Amazon",
+   "price": 164.99,
+   "position": 9,
+   "score": 0.0032871038991558557
+  },
+  {
+   "item_id": "B0BRZG5TK4",
+   "title": "SanDisk 256GB Ultra microSDXC UHS-I Memory Card with Adapter - 120MB/s, C10, U1, Full HD, A1, Micro SD Card - SDSQUA4-256G-GN6MA",
+   "category": "Computers & Accessories",
+   "store": "SanDisk",
+   "price": 25.49,
+   "position": 10,
+   "score": 0.003065301418030799
+  },
+  {
+   "item_id": "B08WJSHSLC",
+   "title": "Fire TV Stick (3rd Gen) with Alexa Voice Remote (includes TV controls) + Star Wars The Mandalorian remote cover (Grogu Green)",
+   "category": null,
+   "store": "Amazon",
+   "price": 44.98,
+   "position": 11,
+   "score": 0.002989804997250284
+  },
+  {
+   "item_id": "B09V1FT19S",
+   "title": "SanDisk 256GB Extreme microSDXC UHS-I Memory Card with Adapter - Up to 160MB/s, C10, U3, V30, 4K, A2, Micro SD - SDSQXA1-256G-GN6MA",
+   "category": "Computers & Accessories",
+   "store": "SanDisk",
+   "price": 28.99,
+   "position": 12,
+   "score": 0.0029422914366889837
+  },
+  {
+   "item_id": "B091ZHX225",
+   "title": "Motorola MB8600 DOCSIS 3.1 Cable Modem - Approved for Comcast Xfinity, Cox, and Charter Spectrum, Supports Cable Plans up to 1000 Mbps | 1 Gbps Ethernet Port",
+   "category": "Computers & Accessories",
+   "store": "Motorola",
+   "price": 139.98,
+   "position": 13,
+   "score": 0.0028976726673731784
+  },
+  {
+   "item_id": "B0BMQJYLQV",
+   "title": "Cat 6 Ethernet Cable 1 Ft (6Pack), Outdoor&Indoor, 10Gbps Support Cat7 Network, Heavy Duty Flat Internet LAN Patch Cord, Solid High Speed Weatherproof Cable for Router, Modem, Xbox, PS4, Switch, Black",
+   "category": "Computers & Accessories",
+   "store": "Jadaol",
+   "price": 11.19,
+   "position": 14,
+   "score": 0.0027227477853544913
+  },
+  {
+   "item_id": "B07GZFM1ZM",
+   "title": "Fire TV Stick 4K streaming device with Alexa Voice Remote (includes TV controls) | Dolby Vision",
+   "category": null,
+   "store": "Amazon",
+   "price": null,
+   "position": 15,
+   "score": 0.0026016367335312523
+  },
+  {
+   "item_id": "B0B4DCFYF9",
+   "title": "etguuds [2-Pack,2ft] USB C Cable 3A Fast Charge, USB A to Type C Charger Cord Braided Compatible with Samsung Galaxy S22 S21 S20 Ultra S10 S10E S9 5G, Note 20 10 9, A10e A20 A50 A51 A71 Moto G7 G8 G9",
+   "category": "Computers & Accessories",
+   "store": "etguuds",
+   "price": 7.99,
+   "position": 16,
+   "score": 0.0025531840892682517
+  },
+  {
+   "item_id": "B00O1RTQJE",
+   "title": "Amazon Basics 5-Pack RJ45 Cat 6 Ethernet Patch Cable, 1Gpbs Transfer Speed, Gold-Plated Connectors, 5 Foot, Black",
+   "category": "Computers & Accessories",
+   "store": "Amazon Basics",
+   "price": 16.19,
+   "position": 17,
+   "score": 0.0025182985673448586
+  },
+  {
+   "item_id": "B0BN74ZJDK",
+   "title": "SABRENT 10 Port 60W USB 3.0 Hub with Individual Power Switches and LEDs Includes 60W 12V/5A Power Adapter (HB-BU10)",
+   "category": "Computers & Accessories",
+   "store": "SABRENT",
+   "price": 49.95,
+   "position": 18,
+   "score": 0.0025087805328437842
+  },
+  {
+   "item_id": "B08TFRX9LM",
+   "title": "SAMSUNG Electronics 870 EVO 2TB 2.5 Inch SATA III Internal SSD (MZ-77E2T0B/AM)",
+   "category": "Computers & Accessories",
+   "store": "SAMSUNG",
+   "price": 109.99,
+   "position": 19,
+   "score": 0.002489904181087746
+  }
+ ],
+ "preferences_status": "none",
+ "preferences": null,
+ "stage_ms": {
+  "retrieve": 15.81,
+  "features": 1.09,
+  "rank": 0.22,
+  "rerank": 5.72
+ },
+ "trace": {
+  "candidates": 500,
+  "filtered_out": 0,
+  "hidden": 0,
+  "history_len": 5,
+  "stage_ms": {
+   "retrieve": 15.81,
+   "features": 1.09,
+   "rank": 0.22,
+   "rerank": 5.72
+  },
+  "policy": {
+   "lam": 1.0,
+   "cat_cap": 1000000000,
+   "brand_cap": 1000000000,
+   "novelty_w": 0.0,
+   "dup_cos": 1.01
+  },
+  "items": [
+   {
+    "item": "B0C3NMZ2C7",
+    "position": 0,
+    "ranker_score": 0.006387217955852668,
+    "rel_norm": 1.0,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 1.0,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 72,
+     "tt": 5,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09Q7Q2WZ1",
+    "position": 1,
+    "ranker_score": 0.005258870103051091,
+    "rel_norm": 0.8216558568938148,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.8216558568938148,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 135,
+     "pop": 0,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09B36FJVT",
+    "position": 2,
+    "ranker_score": 0.005090968156145903,
+    "rel_norm": 0.7951176499283679,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.7951176499283679,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 10,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09JQMJHXY",
+    "position": 3,
+    "ranker_score": 0.005076228335741156,
+    "rel_norm": 0.7927879068149328,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.7927879068149328,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 34,
+     "tt": 34,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0BZLBL1L9",
+    "position": 4,
+    "ranker_score": 0.004538900744601702,
+    "rel_norm": 0.7078591070913883,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.7078591070913883,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 13,
+     "tt": 0,
+     "pop": 8,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0B6D4W3R7",
+    "position": 5,
+    "ranker_score": 0.004025731328017666,
+    "rel_norm": 0.6267486945162735,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.6267486945162735,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 49,
+     "tt": 7,
+     "pop": 3,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0BM2YG2K7",
+    "position": 6,
+    "ranker_score": 0.0038103214891644813,
+    "rel_norm": 0.592701496188624,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.592701496188624,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 50,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08XMDNVX6",
+    "position": 7,
+    "ranker_score": 0.0035019915207112847,
+    "rel_norm": 0.5439675495770268,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.5439675495770268,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 78,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0BGS23YKX",
+    "position": 8,
+    "ranker_score": 0.003441369567836785,
+    "rel_norm": 0.5343857790157746,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.5343857790157746,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 61,
+     "tt": 14,
+     "pop": 7,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08YFJYD5Z",
+    "position": 9,
+    "ranker_score": 0.0032871038991558557,
+    "rel_norm": 0.5100028917498552,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.5100028917498552,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 6,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0BRZG5TK4",
+    "position": 10,
+    "ranker_score": 0.003065301418030799,
+    "rel_norm": 0.47494528665329083,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.47494528665329083,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 42,
+     "pop": 2,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08WJSHSLC",
+    "position": 11,
+    "ranker_score": 0.002989804997250284,
+    "rel_norm": 0.46301249089509067,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.46301249089509067,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 9,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09V1FT19S",
+    "position": 12,
+    "ranker_score": 0.0029422914366889837,
+    "rel_norm": 0.455502603564522,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.455502603564522,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 258,
+     "tt": 27,
+     "pop": 10,
+     "sem": null
+    }
+   },
+   {
+    "item": "B091ZHX225",
+    "position": 13,
+    "ranker_score": 0.0028976726673731784,
+    "rel_norm": 0.4484502604769518,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.4484502604769518,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 8,
+     "pop": 28,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0BMQJYLQV",
+    "position": 14,
+    "ranker_score": 0.0027227477853544913,
+    "rel_norm": 0.42080202406287553,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.42080202406287553,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 19,
+     "pop": 33,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07GZFM1ZM",
+    "position": 15,
+    "ranker_score": 0.0026016367335312523,
+    "rel_norm": 0.40165948153534287,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.40165948153534287,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 10,
+     "tt": 1,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0B4DCFYF9",
+    "position": 16,
+    "ranker_score": 0.0025531840892682517,
+    "rel_norm": 0.3940011647309476,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3940011647309476,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 363,
+     "tt": 80,
+     "pop": 1,
+     "sem": null
+    }
+   },
+   {
+    "item": "B00O1RTQJE",
+    "position": 17,
+    "ranker_score": 0.0025182985673448586,
+    "rel_norm": 0.38848723700131005,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.38848723700131005,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 13,
+     "pop": 132,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0BN74ZJDK",
+    "position": 18,
+    "ranker_score": 0.0025087805328437842,
+    "rel_norm": 0.3869828377126204,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3869828377126204,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 17,
+     "pop": 38,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08TFRX9LM",
+    "position": 19,
+    "ranker_score": 0.002489904181087746,
+    "rel_norm": 0.3839992836866674,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3839992836866674,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 70,
+     "pop": 12,
+     "sem": null
+    }
+   }
+  ],
+  "preferences": null
+ }
+}

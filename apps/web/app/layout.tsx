@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { DEMO } from "@/lib/api";
+import { CategorySwitch } from "./components";
 
 export const metadata: Metadata = {
   title: "OnlyFinds",
@@ -31,8 +32,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </Link>
             ))}
             {DEMO && (
-              <span className="ml-auto rounded bg-amber-200 px-2 py-0.5 text-sm text-amber-900">
-                Demo: static data
+              <span className="ml-auto flex items-center gap-3">
+                <CategorySwitch />
+                <span className="rounded bg-amber-200 px-2 py-0.5 text-sm text-amber-900">Demo: static data</span>
               </span>
             )}
           </nav>

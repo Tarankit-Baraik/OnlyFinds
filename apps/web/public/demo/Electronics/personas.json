@@ -1,0 +1,22 @@
+[
+ {
+  "user_id": "p00",
+  "history_len": 6
+ },
+ {
+  "user_id": "p01",
+  "history_len": 5
+ },
+ {
+  "user_id": "p02",
+  "history_len": 8
+ },
+ {
+  "user_id": "p03",
+  "history_len": 6
+ },
+ {
+  "user_id": "p04",
+  "history_len": 6
+ }
+]

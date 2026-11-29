@@ -1,0 +1,556 @@
+{
+ "request_id": "c7357a47d4dd4885ae4f85f875085de0",
+ "user_id": "p02",
+ "items": [
+  {
+   "item_id": "B09Q7Q2WZ1",
+   "title": "SAMSUNG EVO Select Micro SD-Memory-Card + Adapter, 512GB microSDXC 130MB/s Full HD & 4K UHD, UHS-I, U3, A2, V30, Expanded Storage for Android Smartphones, Tablets, Nintendo-Switch (MB-ME512KA/AM)",
+   "category": "Computers & Accessories",
+   "store": "SAMSUNG",
+   "price": 39.99,
+   "position": 0,
+   "score": 0.011349563303100631
+  },
+  {
+   "item_id": "B09PQ95GY4",
+   "title": "Motorola MA1 Wireless Android Auto Car Adapter - Instant Connection from Smartphone to Car Screen with Easy Setup - Direct Plug-in USB Adapter - Secure Gel Pad Included",
+   "category": "Car & Vehicle Electronics",
+   "store": "Motorola Sound",
+   "price": 89.99,
+   "position": 1,
+   "score": 0.006205038347118164
+  },
+  {
+   "item_id": "B098WVKF19",
+   "title": "REDTIGER Dash Cam Front Rear, 4K/2.5K Full HD Dash Camera for Cars, Free 32GB SD Card, Built-in Wi-Fi GPS, 3.18” IPS Screen, Night Vision, 170°Wide Angle, WDR, 24H Parking Mode",
+   "category": "Car & Vehicle Electronics",
+   "store": "REDTIGER",
+   "price": 149.99,
+   "position": 2,
+   "score": 0.005787735639874395
+  },
+  {
+   "item_id": "B09B36FJVT",
+   "title": "Fire TV Gaming Bundle with Fire TV Stick 4K Max and Luna Controller",
+   "category": null,
+   "store": "Amazon",
+   "price": 84.98,
+   "position": 3,
+   "score": 0.0051318728591453104
+  },
+  {
+   "item_id": "B0C3NMZ2C7",
+   "title": "Fire TV Stick 4K, brilliant 4K streaming quality, TV and smart home controls, free and live TV",
+   "category": null,
+   "store": "Amazon",
+   "price": 49.99,
+   "position": 4,
+   "score": 0.004729387145587687
+  },
+  {
+   "item_id": "B09V1FT19S",
+   "title": "SanDisk 256GB Extreme microSDXC UHS-I Memory Card with Adapter - Up to 160MB/s, C10, U3, V30, 4K, A2, Micro SD - SDSQXA1-256G-GN6MA",
+   "category": "Computers & Accessories",
+   "store": "SanDisk",
+   "price": 28.99,
+   "position": 5,
+   "score": 0.004661660845714184
+  },
+  {
+   "item_id": "B0BRZG5TK4",
+   "title": "SanDisk 256GB Ultra microSDXC UHS-I Memory Card with Adapter - 120MB/s, C10, U1, Full HD, A1, Micro SD Card - SDSQUA4-256G-GN6MA",
+   "category": "Computers & Accessories",
+   "store": "SanDisk",
+   "price": 25.49,
+   "position": 6,
+   "score": 0.0039313346013152796
+  },
+  {
+   "item_id": "B074JT3698",
+   "title": "Rove R2-4K Dash Cam Built in WiFi GPS Car Dashboard Camera Recorder with UHD 2160P, 2.4\" LCD, 150° Wide Angle, WDR, Night Vision",
+   "category": "Car & Vehicle Electronics",
+   "store": "ROVE",
+   "price": 119.99,
+   "position": 7,
+   "score": 0.003734242412667357
+  },
+  {
+   "item_id": "B08Y6QCLJP",
+   "title": "SAMSUNG 980 SSD 1TB PCle 3.0x4, NVMe M.2 2280, Internal Solid State Drive, Storage for PC, Laptops, Gaming and More, HMB Technology, Intelligent Turbowrite, Speeds of up-to 3,500MB/s, MZ-V8V1T0B/AM",
+   "category": "Computers & Accessories",
+   "store": "SAMSUNG",
+   "price": 62.9,
+   "position": 8,
+   "score": 0.0036795262877047786
+  },
+  {
+   "item_id": "B08TFRX9LM",
+   "title": "SAMSUNG Electronics 870 EVO 2TB 2.5 Inch SATA III Internal SSD (MZ-77E2T0B/AM)",
+   "category": "Computers & Accessories",
+   "store": "SAMSUNG",
+   "price": 109.99,
+   "position": 9,
+   "score": 0.003565627267916049
+  },
+  {
+   "item_id": "B0C381Y5CW",
+   "title": "Garmin Dash Cam Live, 24/7 Live View, Always-Connected Dash Cam",
+   "category": "Car & Vehicle Electronics",
+   "store": "Garmin",
+   "price": 399.99,
+   "position": 10,
+   "score": 0.0033124695563130167
+  },
+  {
+   "item_id": "B0C3BKMPDJ",
+   "title": "SAMSUNG PRO Plus + Reader 512GB microSDXC Up to 160MB/s UHS-I, U3, A2, V30, Full HD & 4K UHD Memory Card for Android Smartphones, Tablets, Go Pro and DJI Drone (MB-MD512KB/AM)",
+   "category": "Computers & Accessories",
+   "store": "SAMSUNG",
+   "price": 45.99,
+   "position": 11,
+   "score": 0.0033024148307385613
+  },
+  {
+   "item_id": "B0CCCFW4XZ",
+   "title": "Ottocast Wireless Android Auto Adapter - Mini Android Auto Wireless Car Adapter 2023 Version for Android & OEM Wired AA Cars- Easy Setup via Plug-in Car USB，5Ghz WIFI 15S Auto Connection Online Update",
+   "category": "Car & Vehicle Electronics",
+   "store": "OTTOCAST",
+   "price": 69.0,
+   "position": 12,
+   "score": 0.0032080622239662165
+  },
+  {
+   "item_id": "B0B6D4W3R7",
+   "title": "Seagate Expansion 16TB External Hard Drive HDD - USB 3.0, with Rescue Data Recovery Services (STKP16000402)",
+   "category": "Computers & Accessories",
+   "store": "Seagate",
+   "price": 249.99,
+   "position": 13,
+   "score": 0.003102312271149648
+  },
+  {
+   "item_id": "B07PWCN4LC",
+   "title": "Syntech USB C to USB Adapter Pack of 2 USB C Male to USB3 Female Adapter Compatible with MacBook Pro 2021 iMac iPad Mini 6/Pro MacBook Air 2022 and Other Type C or Thunderbolt 4/3 Devices Midnight",
+   "category": "Computers & Accessories",
+   "store": "Syntech",
+   "price": 13.99,
+   "position": 14,
+   "score": 0.002952242811990415
+  },
+  {
+   "item_id": "B09ZMQWGCG",
+   "title": "Samsung PRO Endurance 32GB 100MB/s (U1) MicroSDXC Memory Card with Adapter (MB-MJ32GA/AM) , Black/White",
+   "category": "Computers & Accessories",
+   "store": "SAMSUNG",
+   "price": 17.99,
+   "position": 15,
+   "score": 0.0029018096329993933
+  },
+  {
+   "item_id": "B07R5WVZT8",
+   "title": "SanDisk 64GB High Endurance Video MicroSDXC Card with Adapter for Dash Cam and Home Monitoring Systems - C10, U3, V30, 4K UHD, Micro SD Card - SDSQQNR-064G-GN6IA",
+   "category": "Computers & Accessories",
+   "store": "SanDisk",
+   "price": 10.15,
+   "position": 16,
+   "score": 0.002875453114981134
+  },
+  {
+   "item_id": "B0BRQ9ZZ3D",
+   "title": "SAMSUNG 980 PRO SSD 2TB PCIe NVMe Gen 4 Gaming M.2 Internal Solid State Drive Memory Card + 2mo Adobe CC Photography, Maximum Speed, Thermal Control (MZ-V8P2T0B)",
+   "category": "Computers & Accessories",
+   "store": "SAMSUNG",
+   "price": 129.99,
+   "position": 17,
+   "score": 0.0028682680370060525
+  },
+  {
+   "item_id": "B08D7638C8",
+   "title": "Samsung 970 EVO Plus SSD 2TB NVMe M.2 Internal Solid State Hard Drive, V-NAND Technology, Storage and Memory Expansion for Gaming, Graphics w/ Heat Control, Max Speed, MZ-V7S2T0B/AM",
+   "category": "Computers & Accessories",
+   "store": "SAMSUNG",
+   "price": 114.99,
+   "position": 18,
+   "score": 0.002852972167366965
+  },
+  {
+   "item_id": "B0BQ5JTZ89",
+   "title": "Crucial MX500 1TB 3D NAND SATA 2.5 Inch Internal SSD, up to 560MB/s - CT1000MX500SSD1",
+   "category": "Computers & Accessories",
+   "store": "Crucial",
+   "price": 51.99,
+   "position": 19,
+   "score": 0.002839316414334332
+  }
+ ],
+ "preferences_status": "none",
+ "preferences": null,
+ "stage_ms": {
+  "retrieve": 15.67,
+  "features": 1.28,
+  "rank": 0.27,
+  "rerank": 3.47
+ },
+ "trace": {
+  "candidates": 500,
+  "filtered_out": 0,
+  "hidden": 0,
+  "history_len": 8,
+  "stage_ms": {
+   "retrieve": 15.67,
+   "features": 1.28,
+   "rank": 0.27,
+   "rerank": 3.47
+  },
+  "policy": {
+   "lam": 1.0,
+   "cat_cap": 1000000000,
+   "brand_cap": 1000000000,
+   "novelty_w": 0.0,
+   "dup_cos": 1.01
+  },
+  "items": [
+   {
+    "item": "B09Q7Q2WZ1",
+    "position": 0,
+    "ranker_score": 0.011349563303100631,
+    "rel_norm": 1.0,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 1.0,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 1,
+     "pop": 0,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09PQ95GY4",
+    "position": 1,
+    "ranker_score": 0.006205038347118164,
+    "rel_norm": 0.5439053849787293,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.5439053849787293,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 77,
+     "pop": 133,
+     "sem": null
+    }
+   },
+   {
+    "item": "B098WVKF19",
+    "position": 2,
+    "ranker_score": 0.005787735639874395,
+    "rel_norm": 0.5069088655262675,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.5069088655262675,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": 146,
+     "mf": null,
+     "tt": 132,
+     "pop": null,
+     "sem": 64
+    }
+   },
+   {
+    "item": "B09B36FJVT",
+    "position": 3,
+    "ranker_score": 0.0051318728591453104,
+    "rel_norm": 0.4487624895162623,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.4487624895162623,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 17,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0C3NMZ2C7",
+    "position": 4,
+    "ranker_score": 0.004729387145587687,
+    "rel_norm": 0.41307959009458606,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.41307959009458606,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 30,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09V1FT19S",
+    "position": 5,
+    "ranker_score": 0.004661660845714184,
+    "rel_norm": 0.40707522605088575,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.40707522605088575,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 0,
+     "pop": 10,
+     "sem": 317
+    }
+   },
+   {
+    "item": "B0BRZG5TK4",
+    "position": 6,
+    "ranker_score": 0.0039313346013152796,
+    "rel_norm": 0.3423271938945453,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3423271938945453,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 4,
+     "pop": 2,
+     "sem": null
+    }
+   },
+   {
+    "item": "B074JT3698",
+    "position": 7,
+    "ranker_score": 0.003734242412667357,
+    "rel_norm": 0.3248537271169103,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3248537271169103,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 7,
+     "pop": 64,
+     "sem": 173
+    }
+   },
+   {
+    "item": "B08Y6QCLJP",
+    "position": 8,
+    "ranker_score": 0.0036795262877047786,
+    "rel_norm": 0.3200027972130243,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3200027972130243,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 14,
+     "pop": 81,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08TFRX9LM",
+    "position": 9,
+    "ranker_score": 0.003565627267916049,
+    "rel_norm": 0.30990493005787906,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.30990493005787906,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 13,
+     "pop": 12,
+     "sem": 410
+    }
+   },
+   {
+    "item": "B0C381Y5CW",
+    "position": 10,
+    "ranker_score": 0.0033124695563130167,
+    "rel_norm": 0.28746090072549524,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.28746090072549524,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 52,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0C3BKMPDJ",
+    "position": 11,
+    "ranker_score": 0.0033024148307385613,
+    "rel_norm": 0.28656948582727554,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.28656948582727554,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 219,
+     "pop": 47,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0CCCFW4XZ",
+    "position": 12,
+    "ranker_score": 0.0032080622239662165,
+    "rel_norm": 0.27820453158363,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.27820453158363,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 229,
+     "pop": 431,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0B6D4W3R7",
+    "position": 13,
+    "ranker_score": 0.003102312271149648,
+    "rel_norm": 0.2688291306610818,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.2688291306610818,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 20,
+     "pop": 3,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07PWCN4LC",
+    "position": 14,
+    "ranker_score": 0.002952242811990415,
+    "rel_norm": 0.2555245257097371,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.2555245257097371,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 8,
+     "pop": 4,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09ZMQWGCG",
+    "position": 15,
+    "ranker_score": 0.0029018096329993933,
+    "rel_norm": 0.2510533060047068,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.2510533060047068,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 5,
+     "pop": 149,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07R5WVZT8",
+    "position": 16,
+    "ranker_score": 0.002875453114981134,
+    "rel_norm": 0.2487166342922176,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.2487166342922176,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 2,
+     "pop": 198,
+     "sem": 232
+    }
+   },
+   {
+    "item": "B0BRQ9ZZ3D",
+    "position": 17,
+    "ranker_score": 0.0028682680370060525,
+    "rel_norm": 0.248079631769928,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.248079631769928,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 32,
+     "pop": 6,
+     "sem": 472
+    }
+   },
+   {
+    "item": "B08D7638C8",
+    "position": 18,
+    "ranker_score": 0.002852972167366965,
+    "rel_norm": 0.24672355636274343,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.24672355636274343,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": 425,
+     "mf": 29,
+     "tt": 21,
+     "pop": 15,
+     "sem": 497
+    }
+   },
+   {
+    "item": "B0BQ5JTZ89",
+    "position": 19,
+    "ranker_score": 0.002839316414334332,
+    "rel_norm": 0.2455128876468688,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.2455128876468688,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 11,
+     "pop": 19,
+     "sem": null
+    }
+   }
+  ],
+  "preferences": null
+ }
+}

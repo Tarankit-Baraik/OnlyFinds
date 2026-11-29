@@ -1,0 +1,556 @@
+{
+ "request_id": "6bcbb06523c244ea8377682a8f425590",
+ "user_id": "p04",
+ "items": [
+  {
+   "item_id": "B09F7TGV1H",
+   "title": "Kindle Paperwhite (16 GB) – Now with a 6.8\" display and adjustable warm light – Black",
+   "category": null,
+   "store": "Amazon",
+   "price": 149.99,
+   "position": 0,
+   "score": 0.007985854110983697
+  },
+  {
+   "item_id": "B09Q7Q2WZ1",
+   "title": "SAMSUNG EVO Select Micro SD-Memory-Card + Adapter, 512GB microSDXC 130MB/s Full HD & 4K UHD, UHS-I, U3, A2, V30, Expanded Storage for Android Smartphones, Tablets, Nintendo-Switch (MB-ME512KA/AM)",
+   "category": "Computers & Accessories",
+   "store": "SAMSUNG",
+   "price": 39.99,
+   "position": 1,
+   "score": 0.00511430846380024
+  },
+  {
+   "item_id": "B09F81Q875",
+   "title": "Kindle Paperwhite Signature Edition (32 GB) – With a 6.8\" display, wireless charging, and auto-adjusting front light – Without Lockscreen Ads +3 Months Free Kindle Unlimited (with auto-renewal) – Denim",
+   "category": null,
+   "store": "Amazon",
+   "price": 189.99,
+   "position": 2,
+   "score": 0.004310842479254174
+  },
+  {
+   "item_id": "B09B36FJVT",
+   "title": "Fire TV Gaming Bundle with Fire TV Stick 4K Max and Luna Controller",
+   "category": null,
+   "store": "Amazon",
+   "price": 84.98,
+   "position": 3,
+   "score": 0.004245534964748792
+  },
+  {
+   "item_id": "B09JQMJHXY",
+   "title": "Apple AirPods Pro (1st Generation) with MagSafe Charging Case",
+   "category": null,
+   "store": "Apple",
+   "price": 249.99,
+   "position": 4,
+   "score": 0.004031395037942759
+  },
+  {
+   "item_id": "B0C3NMZ2C7",
+   "title": "Fire TV Stick 4K, brilliant 4K streaming quality, TV and smart home controls, free and live TV",
+   "category": null,
+   "store": "Amazon",
+   "price": 49.99,
+   "position": 5,
+   "score": 0.003889841218206207
+  },
+  {
+   "item_id": "B0C33824RM",
+   "title": "Beats Fit Pro with $25 Amazon Gift Card - Beats White",
+   "category": null,
+   "store": "Beats",
+   "price": 199.95,
+   "position": 6,
+   "score": 0.0037530360794202793
+  },
+  {
+   "item_id": "B08YFJYD5Z",
+   "title": "All-new Fire HD 10 tablet, 10.1\", 1080p Full HD, 32 GB, latest model (2021 release), Black, without lockscreen ads",
+   "category": null,
+   "store": "Amazon",
+   "price": 164.99,
+   "position": 7,
+   "score": 0.0032132739099365714
+  },
+  {
+   "item_id": "B0BDMZ1DJ8",
+   "title": "Apple AirPods (3rd Generation) Wireless Earbuds with MagSafe Charging Case. Spatial Audio, Sweat and Water Resistant, Up to 30 Hours of Battery Life. Bluetooth Headphones for iPhone",
+   "category": null,
+   "store": "Apple",
+   "price": null,
+   "position": 8,
+   "score": 0.003205087836517154
+  },
+  {
+   "item_id": "B09DFL95SV",
+   "title": "Echo Show 15 | Full HD 15.6\" smart display with Alexa and Fire TV built in | Remote included",
+   "category": null,
+   "store": "Amazon",
+   "price": 221.98,
+   "position": 9,
+   "score": 0.003141902858409566
+  },
+  {
+   "item_id": "B0BM2YG2K7",
+   "title": "Blink Video Doorbell | Two-way audio, HD video, motion and chime app alerts, and Alexa enabled — wired or wire-free (White)",
+   "category": null,
+   "store": "Blink",
+   "price": 59.99,
+   "position": 10,
+   "score": 0.003137422960289176
+  },
+  {
+   "item_id": "B0C338S8M7",
+   "title": "Beats Studio Buds – True Wireless Noise Cancelling Earbuds – Compatible with Apple & Android, Built-in Microphone, IPX4 Rating, Sweat Resistant Earphones, Class 1 Bluetooth Headphones - Moon Gray",
+   "category": null,
+   "store": "Beats",
+   "price": 149.95,
+   "position": 11,
+   "score": 0.0031231025280455166
+  },
+  {
+   "item_id": "B07PWCN4LC",
+   "title": "Syntech USB C to USB Adapter Pack of 2 USB C Male to USB3 Female Adapter Compatible with MacBook Pro 2021 iMac iPad Mini 6/Pro MacBook Air 2022 and Other Type C or Thunderbolt 4/3 Devices Midnight",
+   "category": "Computers & Accessories",
+   "store": "Syntech",
+   "price": 13.99,
+   "position": 12,
+   "score": 0.003062495031795193
+  },
+  {
+   "item_id": "B0B6D4W3R7",
+   "title": "Seagate Expansion 16TB External Hard Drive HDD - USB 3.0, with Rescue Data Recovery Services (STKP16000402)",
+   "category": "Computers & Accessories",
+   "store": "Seagate",
+   "price": 249.99,
+   "position": 13,
+   "score": 0.002969546264687181
+  },
+  {
+   "item_id": "B08WJSHSLC",
+   "title": "Fire TV Stick (3rd Gen) with Alexa Voice Remote (includes TV controls) + Star Wars The Mandalorian remote cover (Grogu Green)",
+   "category": null,
+   "store": "Amazon",
+   "price": 44.98,
+   "position": 14,
+   "score": 0.0029516520188108725
+  },
+  {
+   "item_id": "B09FYWWVB8",
+   "title": "CloudValley Webcam Cover Slide[2-Pack], 0.023 Inch Ultra-Thin Metal Web Camera Cover for MacBook Pro, iMac, Laptop, PC, iPad Pro, iPhone 8/7/6 Plus, Protect Your Visual Prvacy [Black]",
+   "category": "Computers & Accessories",
+   "store": "CloudValley",
+   "price": 6.99,
+   "position": 15,
+   "score": 0.0028936670456277745
+  },
+  {
+   "item_id": "B09PQ95GY4",
+   "title": "Motorola MA1 Wireless Android Auto Car Adapter - Instant Connection from Smartphone to Car Screen with Easy Setup - Direct Plug-in USB Adapter - Secure Gel Pad Included",
+   "category": "Car & Vehicle Electronics",
+   "store": "Motorola Sound",
+   "price": 89.99,
+   "position": 16,
+   "score": 0.002554734576031494
+  },
+  {
+   "item_id": "B08XVF418R",
+   "title": "Echo Show 5 (2nd Gen, 2021 release) | Smart display with Alexa and 2 MP camera | Charcoal",
+   "category": null,
+   "store": "Amazon",
+   "price": null,
+   "position": 17,
+   "score": 0.002544035457680176
+  },
+  {
+   "item_id": "B07T6XMZQZ",
+   "title": "Fintie Stand Case for 6\" Kindle Paperwhite (Fits 10th Generation 2018 and All Paperwhite Generations Prior to 2018) - Premium PU Leather Sleeve Cover with Card Slot and Hand Strap, Rose Gold",
+   "category": "eBook Readers & Accessories",
+   "store": "Fintie",
+   "price": 21.99,
+   "position": 18,
+   "score": 0.0025401180129777327
+  },
+  {
+   "item_id": "B0C7HW72LR",
+   "title": "Tile Mate 3-Pack, Black. Bluetooth Tracker, Keys Finder and Item Locator for Keys, Bags and More; Up to 250 ft. Range. Water-Resistant. Phone Finder. iOS and Android Compatible",
+   "category": "GPS, Finders & Accessories",
+   "store": "Tile",
+   "price": 69.99,
+   "position": 19,
+   "score": 0.002501670015879645
+  }
+ ],
+ "preferences_status": "none",
+ "preferences": null,
+ "stage_ms": {
+  "retrieve": 17.18,
+  "features": 1.52,
+  "rank": 0.3,
+  "rerank": 3.43
+ },
+ "trace": {
+  "candidates": 500,
+  "filtered_out": 0,
+  "hidden": 0,
+  "history_len": 6,
+  "stage_ms": {
+   "retrieve": 17.18,
+   "features": 1.52,
+   "rank": 0.3,
+   "rerank": 3.43
+  },
+  "policy": {
+   "lam": 1.0,
+   "cat_cap": 1000000000,
+   "brand_cap": 1000000000,
+   "novelty_w": 0.0,
+   "dup_cos": 1.01
+  },
+  "items": [
+   {
+    "item": "B09F7TGV1H",
+    "position": 0,
+    "ranker_score": 0.007985854110983697,
+    "rel_norm": 1.0,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 1.0,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": 191,
+     "mf": null,
+     "tt": 4,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09Q7Q2WZ1",
+    "position": 1,
+    "ranker_score": 0.00511430846380024,
+    "rel_norm": 0.6384619455370437,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.6384619455370437,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 48,
+     "pop": 0,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09F81Q875",
+    "position": 2,
+    "ranker_score": 0.004310842479254174,
+    "rel_norm": 0.5373026520517153,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.5373026520517153,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 78,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09B36FJVT",
+    "position": 3,
+    "ranker_score": 0.004245534964748792,
+    "rel_norm": 0.5290801981411372,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.5290801981411372,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 24,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09JQMJHXY",
+    "position": 4,
+    "ranker_score": 0.004031395037942759,
+    "rel_norm": 0.5021192015098527,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.5021192015098527,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 27,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0C3NMZ2C7",
+    "position": 5,
+    "ranker_score": 0.003889841218206207,
+    "rel_norm": 0.48429706009985973,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.48429706009985973,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 43,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0C33824RM",
+    "position": 6,
+    "ranker_score": 0.0037530360794202793,
+    "rel_norm": 0.46707279491511094,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.46707279491511094,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 284,
+     "tt": 62,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08YFJYD5Z",
+    "position": 7,
+    "ranker_score": 0.0032132739099365714,
+    "rel_norm": 0.39911477209236706,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.39911477209236706,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 44,
+     "tt": 44,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0BDMZ1DJ8",
+    "position": 8,
+    "ranker_score": 0.003205087836517154,
+    "rel_norm": 0.3980841156371406,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3980841156371406,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 29,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09DFL95SV",
+    "position": 9,
+    "ranker_score": 0.003141902858409566,
+    "rel_norm": 0.39012889678881474,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.39012889678881474,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 147,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0BM2YG2K7",
+    "position": 10,
+    "ranker_score": 0.003137422960289176,
+    "rel_norm": 0.38956486130074,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.38956486130074,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 100,
+     "tt": 82,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0C338S8M7",
+    "position": 11,
+    "ranker_score": 0.0031231025280455166,
+    "rel_norm": 0.38776186672967355,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.38776186672967355,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 5,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07PWCN4LC",
+    "position": 12,
+    "ranker_score": 0.003062495031795193,
+    "rel_norm": 0.3801311622337499,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3801311622337499,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 226,
+     "tt": 0,
+     "pop": 4,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0B6D4W3R7",
+    "position": 13,
+    "ranker_score": 0.002969546264687181,
+    "rel_norm": 0.3684285739576687,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3684285739576687,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": 74,
+     "tt": 14,
+     "pop": 3,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08WJSHSLC",
+    "position": 14,
+    "ranker_score": 0.0029516520188108725,
+    "rel_norm": 0.36617562323527714,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.36617562323527714,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 6,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B09FYWWVB8",
+    "position": 15,
+    "ranker_score": 0.0028936670456277745,
+    "rel_norm": 0.358875103944119,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.358875103944119,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 11,
+     "pop": 307,
+     "sem": 8
+    }
+   },
+   {
+    "item": "B09PQ95GY4",
+    "position": 16,
+    "ranker_score": 0.002554734576031494,
+    "rel_norm": 0.3162022717109437,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3162022717109437,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 208,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B08XVF418R",
+    "position": 17,
+    "ranker_score": 0.002544035457680176,
+    "rel_norm": 0.3148552137468823,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3148552137468823,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 38,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B07T6XMZQZ",
+    "position": 18,
+    "ranker_score": 0.0025401180129777327,
+    "rel_norm": 0.3143619931924479,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3143619931924479,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": 17,
+     "mf": 21,
+     "tt": 68,
+     "pop": null,
+     "sem": null
+    }
+   },
+   {
+    "item": "B0C7HW72LR",
+    "position": 19,
+    "ranker_score": 0.002501670015879645,
+    "rel_norm": 0.3095212503393875,
+    "novelty_boost": 0.0,
+    "diversity_penalty": 0.0,
+    "mmr": 0.3095212503393875,
+    "cap_relaxed": false,
+    "source_ranks": {
+     "knn": null,
+     "mf": null,
+     "tt": 118,
+     "pop": null,
+     "sem": null
+    }
+   }
+  ],
+  "preferences": null
+ }
+}

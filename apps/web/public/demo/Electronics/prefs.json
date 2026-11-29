@@ -1,0 +1,1986 @@
+[
+ {
+  "text": "Wireless earbuds under $50 with long battery life",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [
+     "earbuds",
+     "audio"
+    ],
+    "hard": {
+     "max_price_usd": 50.0,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "low",
+    "desired_attributes": [
+     {
+      "aspect": "wireless",
+      "importance": "high"
+     },
+     {
+      "aspect": "battery_life",
+      "importance": "high"
+     }
+    ],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Wireless earbuds under $50 with long battery life",
+    "ambiguities": [],
+    "confidence": 0.95
+   },
+   "detail": "",
+   "parser": "gemini (gemini-3.5-flash-lite)"
+  },
+  "feed": {
+   "request_id": "65b50629e9ad4a30ac3098426f0995db",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B09Q7Q2WZ1",
+     "title": "SAMSUNG EVO Select Micro SD-Memory-Card + Adapter, 512GB microSDXC 130MB/s Full HD & 4K UHD, UHS-I, U3, A2, V30, Expanded Storage for Android Smartphones, Tablets, Nintendo-Switch (MB-ME512KA/AM)",
+     "category": "Computers & Accessories",
+     "store": "SAMSUNG",
+     "price": 39.99,
+     "position": 0,
+     "score": 1.050582431256771
+    },
+    {
+     "item_id": "B0C3NMZ2C7",
+     "title": "Fire TV Stick 4K, brilliant 4K streaming quality, TV and smart home controls, free and live TV",
+     "category": null,
+     "store": "Amazon",
+     "price": 49.99,
+     "position": 1,
+     "score": 0.8546670318268359
+    },
+    {
+     "item_id": "B09W4XDQ9Q",
+     "title": "Roku Streaming Stick 4K | Portable Roku Streaming Device 4K/HDR/Dolby Vision, Roku Voice Remote, Free & Live TV",
+     "category": "Television & Video",
+     "store": "Roku",
+     "price": 46.95,
+     "position": 2,
+     "score": 0.747844471569138
+    },
+    {
+     "item_id": "B08WJSHSLC",
+     "title": "Fire TV Stick (3rd Gen) with Alexa Voice Remote (includes TV controls) + Star Wars The Mandalorian remote cover (Grogu Green)",
+     "category": null,
+     "store": "Amazon",
+     "price": 44.98,
+     "position": 3,
+     "score": 0.7027035535306773
+    },
+    {
+     "item_id": "B09ND7KKPD",
+     "title": "Soundcore by Anker Life P2i True Wireless Earbuds, AI-Enhanced Calls, 10mm Drivers, 2 EQ Modes, 28H Playtime with Fast Charging, Bluetooth 5.2, Easy-Pairing, Lightweight and Secure Fit, Button Control",
+     "category": "Headphones, Earbuds & Accessories",
+     "store": "Soundcore",
+     "price": 29.7,
+     "position": 4,
+     "score": 0.6709817868839826
+    },
+    {
+     "item_id": "B08XNCHTCY",
+     "title": "TOZO T6 True Wireless Earbuds Bluetooth 5.3 Headphones Touch Control with Wireless Charging Case IPX8 Waterproof Stereo Earphones in-Ear Built-in Mic Headset Premium Deep Bass White (2022 Upgraded)",
+     "category": "Headphones, Earbuds & Accessories",
+     "store": "TOZO",
+     "price": 26.99,
+     "position": 5,
+     "score": 0.6486603865577615
+    },
+    {
+     "item_id": "B0BW4PFM58",
+     "title": "OontZ Angle 3 Bluetooth Speaker, Portable Wireless Bluetooth 5.0 Speaker, 10 Watts, Crystal Clear Stereo Sound, Rich Bass, IPX5 Water Resistant, Loud Portable Bluetooth Speaker (Black)",
+     "category": "Portable Audio & Video",
+     "store": "Cambridge Soundworks",
+     "price": 24.99,
+     "position": 6,
+     "score": 0.6459173874256889
+    },
+    {
+     "item_id": "B07PWCN4LC",
+     "title": "Syntech USB C to USB Adapter Pack of 2 USB C Male to USB3 Female Adapter Compatible with MacBook Pro 2021 iMac iPad Mini 6/Pro MacBook Air 2022 and Other Type C or Thunderbolt 4/3 Devices Midnight",
+     "category": "Computers & Accessories",
+     "store": "Syntech",
+     "price": 13.99,
+     "position": 7,
+     "score": 0.6272116848850072
+    },
+    {
+     "item_id": "B0BRZG5TK4",
+     "title": "SanDisk 256GB Ultra microSDXC UHS-I Memory Card with Adapter - 120MB/s, C10, U1, Full HD, A1, Micro SD Card - SDSQUA4-256G-GN6MA",
+     "category": "Computers & Accessories",
+     "store": "SanDisk",
+     "price": 25.49,
+     "position": 8,
+     "score": 0.5828892613176521
+    },
+    {
+     "item_id": "B0B6QSZBT6",
+     "title": "AINOPE 100W USB C to USB C Cable 10ft, USB C Charger Cable, USBC to USBC Cable Fast Type C Charging Cable Compatible with MacBook Air/Pro, iPad Pro 12.9/11/Air/Mini, Samsung Galaxy S22/21/20/Note20",
+     "category": "Computers & Accessories",
+     "store": "AINOPE",
+     "price": 11.99,
+     "position": 9,
+     "score": 0.5806227931716875
+    },
+    {
+     "item_id": "B0CCRP8LRQ",
+     "title": "Wireless Earbuds, V5.3 Bluetooth Headphones 50Hrs Battery Life with Wireless Charging Case & LED Power Display Deep Bass Ear buds Waterproof Earphones Microphone Stereo Headset for TV Phone Laptop",
+     "category": "Headphones, Earbuds & Accessories",
+     "store": "CAPOXO",
+     "price": 16.99,
+     "position": 10,
+     "score": 0.5769809950679861
+    },
+    {
+     "item_id": "B09Q5GYSD6",
+     "title": "Gemercy Wireless Earbuds Bluetooth Headphones Neckband: 100H Ultra-Long Playtime Headset with Microphone | Bluetooth 5.1 Earphones with Superior Stereo Sound | Magnetic Ear Buds | IPX5 Waterproof",
+     "category": "Headphones, Earbuds & Accessories",
+     "store": "Gemercy",
+     "price": 29.94,
+     "position": 11,
+     "score": 0.5670032104823763
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {
+     "unknown_price": 64616,
+     "max_price_usd": 101036
+    },
+    "intent_categories": [
+     "Headphones, Earbuds & Accessories",
+     "Home Audio"
+    ],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 7237.77,
+    "retrieve": 18.93,
+    "features": 1.26,
+    "rank": 0.24,
+    "rerank": 2.63
+   }
+  }
+ },
+ {
+  "text": "Noise cancelling headphones, max $200, at least 4 stars",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [
+     "headphones",
+     "audio"
+    ],
+    "hard": {
+     "max_price_usd": 200.0,
+     "min_avg_rating": 4.0,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [
+     {
+      "aspect": "noise_cancellation",
+      "importance": "high"
+     }
+    ],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Noise cancelling headphones under 200 dollars with 4 stars or higher rating",
+    "ambiguities": [],
+    "confidence": 1.0
+   },
+   "detail": "",
+   "parser": "gemini (gemini-3.5-flash-lite)"
+  },
+  "feed": {
+   "request_id": "86e58ff340184ed7873f5c8a1b7f72cd",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B09PQ95GY4",
+     "title": "Motorola MA1 Wireless Android Auto Car Adapter - Instant Connection from Smartphone to Car Screen with Easy Setup - Direct Plug-in USB Adapter - Secure Gel Pad Included",
+     "category": "Car & Vehicle Electronics",
+     "store": "Motorola Sound",
+     "price": 89.99,
+     "position": 0,
+     "score": 1.0629069730639458
+    },
+    {
+     "item_id": "B09JC9LDYD",
+     "title": "Bose SoundLink Flex Bluetooth Portable Speaker, Wireless Waterproof Speaker for Outdoor Travel - White",
+     "category": "Portable Audio & Video",
+     "store": "Bose",
+     "price": 149.0,
+     "position": 1,
+     "score": 1.053060701675769
+    },
+    {
+     "item_id": "B09Q7Q2WZ1",
+     "title": "SAMSUNG EVO Select Micro SD-Memory-Card + Adapter, 512GB microSDXC 130MB/s Full HD & 4K UHD, UHS-I, U3, A2, V30, Expanded Storage for Android Smartphones, Tablets, Nintendo-Switch (MB-ME512KA/AM)",
+     "category": "Computers & Accessories",
+     "store": "SAMSUNG",
+     "price": 39.99,
+     "position": 2,
+     "score": 1.0374299325071297
+    },
+    {
+     "item_id": "B09B36FJVT",
+     "title": "Fire TV Gaming Bundle with Fire TV Stick 4K Max and Luna Controller",
+     "category": null,
+     "store": "Amazon",
+     "price": 84.98,
+     "position": 3,
+     "score": 0.8751045112392727
+    },
+    {
+     "item_id": "B0C3NMZ2C7",
+     "title": "Fire TV Stick 4K, brilliant 4K streaming quality, TV and smart home controls, free and live TV",
+     "category": null,
+     "store": "Amazon",
+     "price": 49.99,
+     "position": 4,
+     "score": 0.8417733946772546
+    },
+    {
+     "item_id": "B09W4XDQ9Q",
+     "title": "Roku Streaming Stick 4K | Portable Roku Streaming Device 4K/HDR/Dolby Vision, Roku Voice Remote, Free & Live TV",
+     "category": "Television & Video",
+     "store": "Roku",
+     "price": 46.95,
+     "position": 5,
+     "score": 0.7315347447245394
+    },
+    {
+     "item_id": "B08WJSHSLC",
+     "title": "Fire TV Stick (3rd Gen) with Alexa Voice Remote (includes TV controls) + Star Wars The Mandalorian remote cover (Grogu Green)",
+     "category": null,
+     "store": "Amazon",
+     "price": 44.98,
+     "position": 6,
+     "score": 0.6835873524483166
+    },
+    {
+     "item_id": "B09PYV5BTR",
+     "title": "PurelySound E7 Active Noise Cancelling, Wireless Over Ear Bluetooth Headphones, 20H Playtime, Rich Deep Bass, Comfortable Memory Foam Ear Cups for Travel, Home Office -Matte Black",
+     "category": "Headphones, Earbuds & Accessories",
+     "store": "PurelySound",
+     "price": 39.48,
+     "position": 7,
+     "score": 0.6246750074803736
+    },
+    {
+     "item_id": "B08XNCHTCY",
+     "title": "TOZO T6 True Wireless Earbuds Bluetooth 5.3 Headphones Touch Control with Wireless Charging Case IPX8 Waterproof Stereo Earphones in-Ear Built-in Mic Headset Premium Deep Bass White (2022 Upgraded)",
+     "category": "Headphones, Earbuds & Accessories",
+     "store": "TOZO",
+     "price": 26.99,
+     "position": 8,
+     "score": 0.613827283238947
+    },
+    {
+     "item_id": "B08BG7J2MN",
+     "title": "Aftershokz Aeropex Mini (Rebranded as Shokz OpenRun Mini) Bone Conduction Wireless Bluetooth Headphones",
+     "category": "Headphones, Earbuds & Accessories",
+     "store": "Aftershokz",
+     "price": 169.95,
+     "position": 9,
+     "score": 0.5508092508780567
+    },
+    {
+     "item_id": "B0BRZG5TK4",
+     "title": "SanDisk 256GB Ultra microSDXC UHS-I Memory Card with Adapter - 120MB/s, C10, U1, Full HD, A1, Micro SD Card - SDSQUA4-256G-GN6MA",
+     "category": "Computers & Accessories",
+     "store": "SanDisk",
+     "price": 25.49,
+     "position": 10,
+     "score": 0.5448412498392193
+    },
+    {
+     "item_id": "B0BW4PFM58",
+     "title": "OontZ Angle 3 Bluetooth Speaker, Portable Wireless Bluetooth 5.0 Speaker, 10 Watts, Crystal Clear Stereo Sound, Rich Bass, IPX5 Water Resistant, Loud Portable Bluetooth Speaker (Black)",
+     "category": "Portable Audio & Video",
+     "store": "Cambridge Soundworks",
+     "price": 24.99,
+     "position": 11,
+     "score": 0.5217968297123438
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {
+     "unknown_price": 64616,
+     "max_price_usd": 75225,
+     "min_avg_rating": 37457
+    },
+    "intent_categories": [
+     "Headphones, Earbuds & Accessories",
+     "Home Audio"
+    ],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 27.73,
+    "retrieve": 19.5,
+    "features": 1.0,
+    "rank": 0.2,
+    "rerank": 0.92
+   }
+  }
+ },
+ {
+  "text": "Bluetooth speaker with great sound, budget friendly",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [
+     "Bluetooth speaker",
+     "speakers"
+    ],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "low",
+    "desired_attributes": [
+     {
+      "aspect": "sound_quality",
+      "importance": "high"
+     },
+     {
+      "aspect": "wireless",
+      "importance": "high"
+     }
+    ],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Bluetooth speaker with great sound budget friendly",
+    "ambiguities": [],
+    "confidence": 0.95
+   },
+   "detail": "",
+   "parser": "gemini (gemini-3.5-flash-lite)"
+  },
+  "feed": {
+   "request_id": "cffb20bc876d4322b55a4ac7bb975c26",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B09JC9LDYD",
+     "title": "Bose SoundLink Flex Bluetooth Portable Speaker, Wireless Waterproof Speaker for Outdoor Travel - White",
+     "category": "Portable Audio & Video",
+     "store": "Bose",
+     "price": 149.0,
+     "position": 0,
+     "score": 1.124719315717718
+    },
+    {
+     "item_id": "B09PQ95GY4",
+     "title": "Motorola MA1 Wireless Android Auto Car Adapter - Instant Connection from Smartphone to Car Screen with Easy Setup - Direct Plug-in USB Adapter - Secure Gel Pad Included",
+     "category": "Car & Vehicle Electronics",
+     "store": "Motorola Sound",
+     "price": 89.99,
+     "position": 1,
+     "score": 1.0973633751273155
+    },
+    {
+     "item_id": "B09Q7Q2WZ1",
+     "title": "SAMSUNG EVO Select Micro SD-Memory-Card + Adapter, 512GB microSDXC 130MB/s Full HD & 4K UHD, UHS-I, U3, A2, V30, Expanded Storage for Android Smartphones, Tablets, Nintendo-Switch (MB-ME512KA/AM)",
+     "category": "Computers & Accessories",
+     "store": "SAMSUNG",
+     "price": 39.99,
+     "position": 2,
+     "score": 1.0318555101876892
+    },
+    {
+     "item_id": "B09JQMJHXY",
+     "title": "Apple AirPods Pro (1st Generation) with MagSafe Charging Case",
+     "category": null,
+     "store": "Apple",
+     "price": 249.99,
+     "position": 3,
+     "score": 0.8933809069457118
+    },
+    {
+     "item_id": "B09B36FJVT",
+     "title": "Fire TV Gaming Bundle with Fire TV Stick 4K Max and Luna Controller",
+     "category": null,
+     "store": "Amazon",
+     "price": 84.98,
+     "position": 4,
+     "score": 0.8849438467665875
+    },
+    {
+     "item_id": "B0C3NMZ2C7",
+     "title": "Fire TV Stick 4K, brilliant 4K streaming quality, TV and smart home controls, free and live TV",
+     "category": null,
+     "store": "Amazon",
+     "price": 49.99,
+     "position": 5,
+     "score": 0.8451356585328956
+    },
+    {
+     "item_id": "B09W4XDQ9Q",
+     "title": "Roku Streaming Stick 4K | Portable Roku Streaming Device 4K/HDR/Dolby Vision, Roku Voice Remote, Free & Live TV",
+     "category": "Television & Video",
+     "store": "Roku",
+     "price": 46.95,
+     "position": 6,
+     "score": 0.7496727596740266
+    },
+    {
+     "item_id": "B0BW4PFM58",
+     "title": "OontZ Angle 3 Bluetooth Speaker, Portable Wireless Bluetooth 5.0 Speaker, 10 Watts, Crystal Clear Stereo Sound, Rich Bass, IPX5 Water Resistant, Loud Portable Bluetooth Speaker (Black)",
+     "category": "Portable Audio & Video",
+     "store": "Cambridge Soundworks",
+     "price": 24.99,
+     "position": 7,
+     "score": 0.7459142018004005
+    },
+    {
+     "item_id": "B08WJSHSLC",
+     "title": "Fire TV Stick (3rd Gen) with Alexa Voice Remote (includes TV controls) + Star Wars The Mandalorian remote cover (Grogu Green)",
+     "category": null,
+     "store": "Amazon",
+     "price": 44.98,
+     "position": 8,
+     "score": 0.7048505211472277
+    },
+    {
+     "item_id": "B0BM2YG2K7",
+     "title": "Blink Video Doorbell | Two-way audio, HD video, motion and chime app alerts, and Alexa enabled — wired or wire-free (White)",
+     "category": null,
+     "store": "Blink",
+     "price": 59.99,
+     "position": 9,
+     "score": 0.6976749892648447
+    },
+    {
+     "item_id": "B09DFL95SV",
+     "title": "Echo Show 15 | Full HD 15.6\" smart display with Alexa and Fire TV built in | Remote included",
+     "category": null,
+     "store": "Amazon",
+     "price": 221.98,
+     "position": 10,
+     "score": 0.6966342696638729
+    },
+    {
+     "item_id": "B0C7HW72LR",
+     "title": "Tile Mate 3-Pack, Black. Bluetooth Tracker, Keys Finder and Item Locator for Keys, Bags and More; Up to 250 ft. Range. Water-Resistant. Phone Finder. iOS and Android Compatible",
+     "category": "GPS, Finders & Accessories",
+     "store": "Tile",
+     "price": 69.99,
+     "position": 11,
+     "score": 0.6649966836151576
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {},
+    "intent_categories": [
+     "Bluetooth",
+     "Home Audio"
+    ],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 29.28,
+    "retrieve": 21.22,
+    "features": 1.34,
+    "rank": 0.3,
+    "rerank": 3.65
+   }
+  }
+ },
+ {
+  "text": "Portable SSD up to $120",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [
+     "Portable SSD"
+    ],
+    "hard": {
+     "max_price_usd": 120.0,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [
+     {
+      "aspect": "portability",
+      "importance": "high"
+     }
+    ],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Portable SSD up to $120",
+    "ambiguities": [],
+    "confidence": 0.95
+   },
+   "detail": "",
+   "parser": "gemini (gemini-3.5-flash-lite)"
+  },
+  "feed": {
+   "request_id": "87947dbbed764e6a95a0f109633e17e4",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B09Q7Q2WZ1",
+     "title": "SAMSUNG EVO Select Micro SD-Memory-Card + Adapter, 512GB microSDXC 130MB/s Full HD & 4K UHD, UHS-I, U3, A2, V30, Expanded Storage for Android Smartphones, Tablets, Nintendo-Switch (MB-ME512KA/AM)",
+     "category": "Computers & Accessories",
+     "store": "SAMSUNG",
+     "price": 39.99,
+     "position": 0,
+     "score": 1.11956449061698
+    },
+    {
+     "item_id": "B09PQ95GY4",
+     "title": "Motorola MA1 Wireless Android Auto Car Adapter - Instant Connection from Smartphone to Car Screen with Easy Setup - Direct Plug-in USB Adapter - Secure Gel Pad Included",
+     "category": "Car & Vehicle Electronics",
+     "store": "Motorola Sound",
+     "price": 89.99,
+     "position": 1,
+     "score": 1.042935848236084
+    },
+    {
+     "item_id": "B09B36FJVT",
+     "title": "Fire TV Gaming Bundle with Fire TV Stick 4K Max and Luna Controller",
+     "category": null,
+     "store": "Amazon",
+     "price": 84.98,
+     "position": 2,
+     "score": 0.8805481862709387
+    },
+    {
+     "item_id": "B0C3NMZ2C7",
+     "title": "Fire TV Stick 4K, brilliant 4K streaming quality, TV and smart home controls, free and live TV",
+     "category": null,
+     "store": "Amazon",
+     "price": 49.99,
+     "position": 3,
+     "score": 0.8171414198622247
+    },
+    {
+     "item_id": "B09W4XDQ9Q",
+     "title": "Roku Streaming Stick 4K | Portable Roku Streaming Device 4K/HDR/Dolby Vision, Roku Voice Remote, Free & Live TV",
+     "category": "Television & Video",
+     "store": "Roku",
+     "price": 46.95,
+     "position": 4,
+     "score": 0.7264366425116091
+    },
+    {
+     "item_id": "B0C7GWPKBR",
+     "title": "fanxiang S102 Pro 2TB 2.5\" SSD Internal Solid State Drive, SATA III 6Gb/s, Up to 560MB/s, Aluminum Alloy Shell, SLC Cache, 3D NAND TLC, Compatible with Laptop and PC Desktops",
+     "category": "Computers & Accessories",
+     "store": "fanxiang",
+     "price": 75.99,
+     "position": 5,
+     "score": 0.7123930358586028
+    },
+    {
+     "item_id": "B08WJSHSLC",
+     "title": "Fire TV Stick (3rd Gen) with Alexa Voice Remote (includes TV controls) + Star Wars The Mandalorian remote cover (Grogu Green)",
+     "category": null,
+     "store": "Amazon",
+     "price": 44.98,
+     "position": 6,
+     "score": 0.6679150377935165
+    },
+    {
+     "item_id": "B0BM2YG2K7",
+     "title": "Blink Video Doorbell | Two-way audio, HD video, motion and chime app alerts, and Alexa enabled — wired or wire-free (White)",
+     "category": null,
+     "store": "Blink",
+     "price": 59.99,
+     "position": 7,
+     "score": 0.6624416278018895
+    },
+    {
+     "item_id": "B0C7HW72LR",
+     "title": "Tile Mate 3-Pack, Black. Bluetooth Tracker, Keys Finder and Item Locator for Keys, Bags and More; Up to 250 ft. Range. Water-Resistant. Phone Finder. iOS and Android Compatible",
+     "category": "GPS, Finders & Accessories",
+     "store": "Tile",
+     "price": 69.99,
+     "position": 8,
+     "score": 0.6326146483263051
+    },
+    {
+     "item_id": "B0BRZG5TK4",
+     "title": "SanDisk 256GB Ultra microSDXC UHS-I Memory Card with Adapter - 120MB/s, C10, U1, Full HD, A1, Micro SD Card - SDSQUA4-256G-GN6MA",
+     "category": "Computers & Accessories",
+     "store": "SanDisk",
+     "price": 25.49,
+     "position": 9,
+     "score": 0.6275777751139416
+    },
+    {
+     "item_id": "B07PWCN4LC",
+     "title": "Syntech USB C to USB Adapter Pack of 2 USB C Male to USB3 Female Adapter Compatible with MacBook Pro 2021 iMac iPad Mini 6/Pro MacBook Air 2022 and Other Type C or Thunderbolt 4/3 Devices Midnight",
+     "category": "Computers & Accessories",
+     "store": "Syntech",
+     "price": 13.99,
+     "position": 10,
+     "score": 0.556064262293818
+    },
+    {
+     "item_id": "B0B79D1NQ6",
+     "title": "SAMSUNG T7 Portable SSD 500GB - Up to 1050MB/s - USB 3.2 External Solid State Drive, Blue (MU-PC500H/AM)",
+     "category": "Computers & Accessories",
+     "store": "SAMSUNG",
+     "price": 69.99,
+     "position": 11,
+     "score": 0.5374894903821366
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {
+     "unknown_price": 64616,
+     "max_price_usd": 83222
+    },
+    "intent_categories": [],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 28.3,
+    "retrieve": 21.21,
+    "features": 1.34,
+    "rank": 0.29,
+    "rerank": 1.19
+   }
+  }
+ },
+ {
+  "text": "USB-C charger under $30 rated at least 4.5 stars",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [
+     "chargers",
+     "electronics"
+    ],
+    "hard": {
+     "max_price_usd": 30.0,
+     "min_avg_rating": 4.5,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "low",
+    "desired_attributes": [],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "USB-C charger",
+    "ambiguities": [],
+    "confidence": 1.0
+   },
+   "detail": "",
+   "parser": "gemini (gemini-3.5-flash-lite)"
+  },
+  "feed": {
+   "request_id": "0febd3de1f3c45b0873c729544e611d1",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B0BRZG5TK4",
+     "title": "SanDisk 256GB Ultra microSDXC UHS-I Memory Card with Adapter - 120MB/s, C10, U1, Full HD, A1, Micro SD Card - SDSQUA4-256G-GN6MA",
+     "category": "Computers & Accessories",
+     "store": "SanDisk",
+     "price": 25.49,
+     "position": 0,
+     "score": 1.0204240586608648
+    },
+    {
+     "item_id": "B0BP6MY1LP",
+     "title": "USB C to USB Adapter,USB to USB C Adapter,USB-C to USB Adapter,USB A to USB C Adapter,Type C to USB Adapter,USB C Adapter for MacBook Pro,iMac,Computer and More USB-A USB-C Devices(8 Pack,Grey)",
+     "category": "Computers & Accessories",
+     "store": "BaseNew",
+     "price": 11.99,
+     "position": 1,
+     "score": 0.9055003287152347
+    },
+    {
+     "item_id": "B09V1FT19S",
+     "title": "SanDisk 256GB Extreme microSDXC UHS-I Memory Card with Adapter - Up to 160MB/s, C10, U3, V30, 4K, A2, Micro SD - SDSQXA1-256G-GN6MA",
+     "category": "Computers & Accessories",
+     "store": "SanDisk",
+     "price": 28.99,
+     "position": 2,
+     "score": 0.7810871593661467
+    },
+    {
+     "item_id": "B0B4DCFYF9",
+     "title": "etguuds [2-Pack,2ft] USB C Cable 3A Fast Charge, USB A to Type C Charger Cord Braided Compatible with Samsung Galaxy S22 S21 S20 Ultra S10 S10E S9 5G, Note 20 10 9, A10e A20 A50 A51 A71 Moto G7 G8 G9",
+     "category": "Computers & Accessories",
+     "store": "etguuds",
+     "price": 7.99,
+     "position": 3,
+     "score": 0.7661811683756298
+    },
+    {
+     "item_id": "B0C2PVFRWV",
+     "title": "USB Type C Cable, Anker [2-Pack 6Ft] Premium Nylon USB-C to USB-A Fast Charging Type C Cable, for Samsung Galaxy S10 / S9 / S8 / Note 8, LG V20 / G5 / G6 and More(Silver)",
+     "category": "Computers & Accessories",
+     "store": "Anker",
+     "price": 14.99,
+     "position": 4,
+     "score": 0.7639123632399049
+    },
+    {
+     "item_id": "B08L5M9BTJ",
+     "title": "Apple 20W USB-C Power Adapter - iPhone Charger with Fast Charging Capability, Type C Wall Charger",
+     "category": null,
+     "store": "Apple",
+     "price": 18.99,
+     "position": 5,
+     "score": 0.7283267240386114
+    },
+    {
+     "item_id": "B0BGS23YKX",
+     "title": "JSAUX USB-C to USB A Cable 3.1A Fast Charging [2-Pack 6.6ft], USB Type C Charger Cord Compatible with Samsung Galaxy S10 S9 S8 S20 Plus A51 A12 A11, Note 10 9 8, PS5 Controller USB C Charger-Green",
+     "category": "Computers & Accessories",
+     "store": "JSAUX",
+     "price": 11.99,
+     "position": 6,
+     "score": 0.6299679470909317
+    },
+    {
+     "item_id": "B0BTYRKJM4",
+     "title": "Surge Protector Power Strip with 2 USB C- 6 Feet Extension Cord, 8 Outlets 4 USB Ports, Flat Plug, Wall Mount, Desk Charging Station, Multiple Plug Outlet Extender for Home Office Dorm Room Essentials",
+     "category": "Accessories & Supplies",
+     "store": "HANYCONY",
+     "price": 19.99,
+     "position": 7,
+     "score": 0.6132735248890484
+    },
+    {
+     "item_id": "B09G97XMKR",
+     "title": "Bluetooth Aux Receiver for Car, Bluetooth 5.0 Wireless Audio Receiver for Car/Home Stereo/Wired Headphones/Speaker, 16H Battery Life 3.5mm AUX Receiver for Hands-Free Calling and Music Playing",
+     "category": "Car & Vehicle Electronics",
+     "store": "LAICOMEIN",
+     "price": 16.99,
+     "position": 8,
+     "score": 0.5758279775186445
+    },
+    {
+     "item_id": "B07QN33986",
+     "title": "Lamicall Tablet Stand Adjustable, Tablet Stand : Desktop Stand Holder Dock Compatible with Tablet Such as iPad 2018 Pro 9.7, 10.5, Air Mini 4 3 2, Kindle, Nexus, Tab, E-Reader (4-13'') - Rose Gold",
+     "category": "Computers & Accessories",
+     "store": "Lamicall",
+     "price": 19.99,
+     "position": 9,
+     "score": 0.5750587526329031
+    },
+    {
+     "item_id": "B089F9YDFC",
+     "title": "Ontel Battery Daddy - Battery Organizer Storage Case with Tester, Stores & Protects Up to 180 Batteries, Clear Locking Lid, As Seen On TV",
+     "category": "Household Batteries, Chargers & Accessories",
+     "store": "Ontel",
+     "price": 9.99,
+     "position": 10,
+     "score": 0.5575548510847985
+    },
+    {
+     "item_id": "B085254RRZ",
+     "title": "nonda USB C to USB Adapter(2 Pack),USB-C to USB 3.0 Adapter, Thunderbolt 3 to USB Female Adapter OTG for MacBook Pro 2019,MacBook Air 2020,iPad Pro 2020 ,More Type-C Devices(Silver)",
+     "category": "Computers & Accessories",
+     "store": "nonda",
+     "price": 10.99,
+     "position": 11,
+     "score": 0.5522681453656848
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {
+     "unknown_price": 64616,
+     "max_price_usd": 117910,
+     "min_avg_rating": 42746
+    },
+    "intent_categories": [
+     "Popular Electronics"
+    ],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 31.44,
+    "retrieve": 21.26,
+    "features": 1.41,
+    "rank": 0.22,
+    "rerank": 1.31
+   }
+  }
+ },
+ {
+  "text": "Best value 4K monitor",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [
+     "4K monitor",
+     "computer monitor"
+    ],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "low",
+    "desired_attributes": [
+     {
+      "aspect": "value",
+      "importance": "high"
+     }
+    ],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Best value 4K monitor",
+    "ambiguities": [],
+    "confidence": 0.95
+   },
+   "detail": "",
+   "parser": "gemini (gemini-3.5-flash-lite)"
+  },
+  "feed": {
+   "request_id": "95f246c9952341b6a597a1e39006d698",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B09Q7Q2WZ1",
+     "title": "SAMSUNG EVO Select Micro SD-Memory-Card + Adapter, 512GB microSDXC 130MB/s Full HD & 4K UHD, UHS-I, U3, A2, V30, Expanded Storage for Android Smartphones, Tablets, Nintendo-Switch (MB-ME512KA/AM)",
+     "category": "Computers & Accessories",
+     "store": "SAMSUNG",
+     "price": 39.99,
+     "position": 0,
+     "score": 1.169992140337363
+    },
+    {
+     "item_id": "B09PQ95GY4",
+     "title": "Motorola MA1 Wireless Android Auto Car Adapter - Instant Connection from Smartphone to Car Screen with Easy Setup - Direct Plug-in USB Adapter - Secure Gel Pad Included",
+     "category": "Car & Vehicle Electronics",
+     "store": "Motorola Sound",
+     "price": 89.99,
+     "position": 1,
+     "score": 1.0262042973190546
+    },
+    {
+     "item_id": "B09JC9LDYD",
+     "title": "Bose SoundLink Flex Bluetooth Portable Speaker, Wireless Waterproof Speaker for Outdoor Travel - White",
+     "category": "Portable Audio & Video",
+     "store": "Bose",
+     "price": 149.0,
+     "position": 2,
+     "score": 0.9932386006348676
+    },
+    {
+     "item_id": "B09B36FJVT",
+     "title": "Fire TV Gaming Bundle with Fire TV Stick 4K Max and Luna Controller",
+     "category": null,
+     "store": "Amazon",
+     "price": 84.98,
+     "position": 3,
+     "score": 0.9189433316241157
+    },
+    {
+     "item_id": "B0C3NMZ2C7",
+     "title": "Fire TV Stick 4K, brilliant 4K streaming quality, TV and smart home controls, free and live TV",
+     "category": null,
+     "store": "Amazon",
+     "price": 49.99,
+     "position": 4,
+     "score": 0.8522558065305985
+    },
+    {
+     "item_id": "B09JQMJHXY",
+     "title": "Apple AirPods Pro (1st Generation) with MagSafe Charging Case",
+     "category": null,
+     "store": "Apple",
+     "price": 249.99,
+     "position": 5,
+     "score": 0.8288328183470146
+    },
+    {
+     "item_id": "B09W4XDQ9Q",
+     "title": "Roku Streaming Stick 4K | Portable Roku Streaming Device 4K/HDR/Dolby Vision, Roku Voice Remote, Free & Live TV",
+     "category": "Television & Video",
+     "store": "Roku",
+     "price": 46.95,
+     "position": 6,
+     "score": 0.7828320910749051
+    },
+    {
+     "item_id": "B0BRZG5TK4",
+     "title": "SanDisk 256GB Ultra microSDXC UHS-I Memory Card with Adapter - 120MB/s, C10, U1, Full HD, A1, Micro SD Card - SDSQUA4-256G-GN6MA",
+     "category": "Computers & Accessories",
+     "store": "SanDisk",
+     "price": 25.49,
+     "position": 7,
+     "score": 0.7338506951543797
+    },
+    {
+     "item_id": "B09DFL95SV",
+     "title": "Echo Show 15 | Full HD 15.6\" smart display with Alexa and Fire TV built in | Remote included",
+     "category": null,
+     "store": "Amazon",
+     "price": 221.98,
+     "position": 8,
+     "score": 0.7078233711300926
+    },
+    {
+     "item_id": "B07PWCN4LC",
+     "title": "Syntech USB C to USB Adapter Pack of 2 USB C Male to USB3 Female Adapter Compatible with MacBook Pro 2021 iMac iPad Mini 6/Pro MacBook Air 2022 and Other Type C or Thunderbolt 4/3 Devices Midnight",
+     "category": "Computers & Accessories",
+     "store": "Syntech",
+     "price": 13.99,
+     "position": 9,
+     "score": 0.7003136054788028
+    },
+    {
+     "item_id": "B0BM2YG2K7",
+     "title": "Blink Video Doorbell | Two-way audio, HD video, motion and chime app alerts, and Alexa enabled — wired or wire-free (White)",
+     "category": null,
+     "store": "Blink",
+     "price": 59.99,
+     "position": 10,
+     "score": 0.680447954586581
+    },
+    {
+     "item_id": "B08WJSHSLC",
+     "title": "Fire TV Stick (3rd Gen) with Alexa Voice Remote (includes TV controls) + Star Wars The Mandalorian remote cover (Grogu Green)",
+     "category": null,
+     "store": "Amazon",
+     "price": 44.98,
+     "position": 11,
+     "score": 0.6683920084177374
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {},
+    "intent_categories": [
+     "Computers & Accessories"
+    ],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 32.04,
+    "retrieve": 21.47,
+    "features": 1.38,
+    "rank": 0.4,
+    "rerank": 3.51
+   }
+  }
+ },
+ {
+  "text": "Rugged smartwatch with long battery",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [
+     "smartwatch"
+    ],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [
+     {
+      "aspect": "battery_life",
+      "importance": "high"
+     },
+     {
+      "aspect": "durability",
+      "importance": "high"
+     }
+    ],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Rugged smartwatch with long battery",
+    "ambiguities": [],
+    "confidence": 0.95
+   },
+   "detail": "",
+   "parser": "gemini (gemini-3.5-flash-lite)"
+  },
+  "feed": {
+   "request_id": "2f5da32dca774da797c55160de8e0b86",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B09JC9LDYD",
+     "title": "Bose SoundLink Flex Bluetooth Portable Speaker, Wireless Waterproof Speaker for Outdoor Travel - White",
+     "category": "Portable Audio & Video",
+     "store": "Bose",
+     "price": 149.0,
+     "position": 0,
+     "score": 1.1256546675812515
+    },
+    {
+     "item_id": "B09PQ95GY4",
+     "title": "Motorola MA1 Wireless Android Auto Car Adapter - Instant Connection from Smartphone to Car Screen with Easy Setup - Direct Plug-in USB Adapter - Secure Gel Pad Included",
+     "category": "Car & Vehicle Electronics",
+     "store": "Motorola Sound",
+     "price": 89.99,
+     "position": 1,
+     "score": 1.1068878397345543
+    },
+    {
+     "item_id": "B09Q7Q2WZ1",
+     "title": "SAMSUNG EVO Select Micro SD-Memory-Card + Adapter, 512GB microSDXC 130MB/s Full HD & 4K UHD, UHS-I, U3, A2, V30, Expanded Storage for Android Smartphones, Tablets, Nintendo-Switch (MB-ME512KA/AM)",
+     "category": "Computers & Accessories",
+     "store": "SAMSUNG",
+     "price": 39.99,
+     "position": 2,
+     "score": 1.0630331189479583
+    },
+    {
+     "item_id": "B09RL7NM59",
+     "title": "Apple Watch Series 7 [GPS + Cellular 45mm] Smart Watch w/Graphite Stainless Steel Case with Midnight Sport Band. Fitness Tracker, Blood Oxygen & ECG Apps, Always-On Retina Display, Water Resistant",
+     "category": null,
+     "store": "Apple",
+     "price": null,
+     "position": 3,
+     "score": 1.0076848189502323
+    },
+    {
+     "item_id": "B09JQMJHXY",
+     "title": "Apple AirPods Pro (1st Generation) with MagSafe Charging Case",
+     "category": null,
+     "store": "Apple",
+     "price": 249.99,
+     "position": 4,
+     "score": 0.9305781039636367
+    },
+    {
+     "item_id": "B09B36FJVT",
+     "title": "Fire TV Gaming Bundle with Fire TV Stick 4K Max and Luna Controller",
+     "category": null,
+     "store": "Amazon",
+     "price": 84.98,
+     "position": 5,
+     "score": 0.8818429430459626
+    },
+    {
+     "item_id": "B0C3NMZ2C7",
+     "title": "Fire TV Stick 4K, brilliant 4K streaming quality, TV and smart home controls, free and live TV",
+     "category": null,
+     "store": "Amazon",
+     "price": 49.99,
+     "position": 6,
+     "score": 0.832244968612379
+    },
+    {
+     "item_id": "B0BM2YG2K7",
+     "title": "Blink Video Doorbell | Two-way audio, HD video, motion and chime app alerts, and Alexa enabled — wired or wire-free (White)",
+     "category": null,
+     "store": "Blink",
+     "price": 59.99,
+     "position": 7,
+     "score": 0.724560698681197
+    },
+    {
+     "item_id": "B09W4XDQ9Q",
+     "title": "Roku Streaming Stick 4K | Portable Roku Streaming Device 4K/HDR/Dolby Vision, Roku Voice Remote, Free & Live TV",
+     "category": "Television & Video",
+     "store": "Roku",
+     "price": 46.95,
+     "position": 8,
+     "score": 0.720830333457829
+    },
+    {
+     "item_id": "B09DFL95SV",
+     "title": "Echo Show 15 | Full HD 15.6\" smart display with Alexa and Fire TV built in | Remote included",
+     "category": null,
+     "store": "Amazon",
+     "price": 221.98,
+     "position": 9,
+     "score": 0.7136795566555184
+    },
+    {
+     "item_id": "B08WJSHSLC",
+     "title": "Fire TV Stick (3rd Gen) with Alexa Voice Remote (includes TV controls) + Star Wars The Mandalorian remote cover (Grogu Green)",
+     "category": null,
+     "store": "Amazon",
+     "price": 44.98,
+     "position": 10,
+     "score": 0.6875063036598329
+    },
+    {
+     "item_id": "B0C7HW72LR",
+     "title": "Tile Mate 3-Pack, Black. Bluetooth Tracker, Keys Finder and Item Locator for Keys, Bags and More; Up to 250 ft. Range. Water-Resistant. Phone Finder. iOS and Android Compatible",
+     "category": "GPS, Finders & Accessories",
+     "store": "Tile",
+     "price": 69.99,
+     "position": 11,
+     "score": 0.6799820782503491
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {},
+    "intent_categories": [
+     "Wearable Technology: Running Watches & Devices"
+    ],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 25.42,
+    "retrieve": 21.9,
+    "features": 1.36,
+    "rank": 0.44,
+    "rerank": 3.33
+   }
+  }
+ },
+ {
+  "text": "Compact power bank below $40",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [
+     "power banks",
+     "portable chargers"
+    ],
+    "hard": {
+     "max_price_usd": 40.0,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "low",
+    "desired_attributes": [
+     {
+      "aspect": "portability",
+      "importance": "high"
+     }
+    ],
+    "use_cases": [
+     "travel",
+     "on-the-go charging"
+    ],
+    "negations": [],
+    "retrieval_text": "Compact power bank below $40",
+    "ambiguities": [],
+    "confidence": 0.95
+   },
+   "detail": "",
+   "parser": "gemini (gemini-3.5-flash-lite)"
+  },
+  "feed": {
+   "request_id": "055c1aefc04d4530bfa2cc5f391cb5b5",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B09Q7Q2WZ1",
+     "title": "SAMSUNG EVO Select Micro SD-Memory-Card + Adapter, 512GB microSDXC 130MB/s Full HD & 4K UHD, UHS-I, U3, A2, V30, Expanded Storage for Android Smartphones, Tablets, Nintendo-Switch (MB-ME512KA/AM)",
+     "category": "Computers & Accessories",
+     "store": "SAMSUNG",
+     "price": 39.99,
+     "position": 0,
+     "score": 1.0755656361579895
+    },
+    {
+     "item_id": "B07PWCN4LC",
+     "title": "Syntech USB C to USB Adapter Pack of 2 USB C Male to USB3 Female Adapter Compatible with MacBook Pro 2021 iMac iPad Mini 6/Pro MacBook Air 2022 and Other Type C or Thunderbolt 4/3 Devices Midnight",
+     "category": "Computers & Accessories",
+     "store": "Syntech",
+     "price": 13.99,
+     "position": 1,
+     "score": 0.6603345877878236
+    },
+    {
+     "item_id": "B0B6QSZBT6",
+     "title": "AINOPE 100W USB C to USB C Cable 10ft, USB C Charger Cable, USBC to USBC Cable Fast Type C Charging Cable Compatible with MacBook Air/Pro, iPad Pro 12.9/11/Air/Mini, Samsung Galaxy S22/21/20/Note20",
+     "category": "Computers & Accessories",
+     "store": "AINOPE",
+     "price": 11.99,
+     "position": 2,
+     "score": 0.6218133812703727
+    },
+    {
+     "item_id": "B0BW4PFM58",
+     "title": "OontZ Angle 3 Bluetooth Speaker, Portable Wireless Bluetooth 5.0 Speaker, 10 Watts, Crystal Clear Stereo Sound, Rich Bass, IPX5 Water Resistant, Loud Portable Bluetooth Speaker (Black)",
+     "category": "Portable Audio & Video",
+     "store": "Cambridge Soundworks",
+     "price": 24.99,
+     "position": 3,
+     "score": 0.6045507457244161
+    },
+    {
+     "item_id": "B0BRZG5TK4",
+     "title": "SanDisk 256GB Ultra microSDXC UHS-I Memory Card with Adapter - 120MB/s, C10, U1, Full HD, A1, Micro SD Card - SDSQUA4-256G-GN6MA",
+     "category": "Computers & Accessories",
+     "store": "SanDisk",
+     "price": 25.49,
+     "position": 4,
+     "score": 0.5833419838303705
+    },
+    {
+     "item_id": "B089F9YDFC",
+     "title": "Ontel Battery Daddy - Battery Organizer Storage Case with Tester, Stores & Protects Up to 180 Batteries, Clear Locking Lid, As Seen On TV",
+     "category": "Household Batteries, Chargers & Accessories",
+     "store": "Ontel",
+     "price": 9.99,
+     "position": 5,
+     "score": 0.5232839736466994
+    },
+    {
+     "item_id": "B09RZDNN93",
+     "title": "AINOPE USB C Cable 10FT 3.1A Type C Charger Fast Charging, Right Angle USB Type C Cable, Nylon Braided USB C Charging Cable Compatible with Galaxy S10 S9 S8 Plus, A51 A11 A10 A20, LG V50 V40 G8 G7",
+     "category": "Computers & Accessories",
+     "store": "AINOPE",
+     "price": 9.99,
+     "position": 6,
+     "score": 0.5187400219577742
+    },
+    {
+     "item_id": "B0933BVK6T",
+     "title": "Apple AirTag",
+     "category": null,
+     "store": "Apple",
+     "price": 28.99,
+     "position": 7,
+     "score": 0.5150390692041569
+    },
+    {
+     "item_id": "B0C5PHZ4QS",
+     "title": "MATEIN Travel Backpack for Men Women, Anti Theft College Laptop Daypack for Men with USB Charging Port, Water Resistant Slim Travel Laptop Backpack Fits 15.6 In Computer Gifts for Him",
+     "category": "Computers & Accessories",
+     "store": "MATEIN",
+     "price": 38.99,
+     "position": 8,
+     "score": 0.4807562714231547
+    },
+    {
+     "item_id": "B09V1FT19S",
+     "title": "SanDisk 256GB Extreme microSDXC UHS-I Memory Card with Adapter - Up to 160MB/s, C10, U3, V30, 4K, A2, Micro SD - SDSQXA1-256G-GN6MA",
+     "category": "Computers & Accessories",
+     "store": "SanDisk",
+     "price": 28.99,
+     "position": 9,
+     "score": 0.4650948066772247
+    },
+    {
+     "item_id": "B0B4DCFYF9",
+     "title": "etguuds [2-Pack,2ft] USB C Cable 3A Fast Charge, USB A to Type C Charger Cord Braided Compatible with Samsung Galaxy S22 S21 S20 Ultra S10 S10E S9 5G, Note 20 10 9, A10e A20 A50 A51 A71 Moto G7 G8 G9",
+     "category": "Computers & Accessories",
+     "store": "etguuds",
+     "price": 7.99,
+     "position": 10,
+     "score": 0.4625629944174632
+    },
+    {
+     "item_id": "B08XNCHTCY",
+     "title": "TOZO T6 True Wireless Earbuds Bluetooth 5.3 Headphones Touch Control with Wireless Charging Case IPX8 Waterproof Stereo Earphones in-Ear Built-in Mic Headset Premium Deep Bass White (2022 Upgraded)",
+     "category": "Headphones, Earbuds & Accessories",
+     "store": "TOZO",
+     "price": 26.99,
+     "position": 11,
+     "score": 0.4618861123897493
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {
+     "unknown_price": 64616,
+     "max_price_usd": 107417
+    },
+    "intent_categories": [
+     "Household Batteries, Chargers & Accessories",
+     "Power Accessories"
+    ],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 32.74,
+    "retrieve": 21.32,
+    "features": 1.49,
+    "rank": 0.27,
+    "rerank": 1.06
+   }
+  }
+ },
+ {
+  "text": "Anything but Apple, a tablet for drawing",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [
+     "tablets"
+    ],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": [
+      "Apple"
+     ]
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [],
+    "use_cases": [
+     "drawing"
+    ],
+    "negations": [],
+    "retrieval_text": "tablet for drawing",
+    "ambiguities": [],
+    "confidence": 0.95
+   },
+   "detail": "",
+   "parser": "gemini (gemini-3.5-flash-lite)"
+  },
+  "feed": {
+   "request_id": "7f4c90816ce147adbc08c5e41e2b336b",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B09Q7Q2WZ1",
+     "title": "SAMSUNG EVO Select Micro SD-Memory-Card + Adapter, 512GB microSDXC 130MB/s Full HD & 4K UHD, UHS-I, U3, A2, V30, Expanded Storage for Android Smartphones, Tablets, Nintendo-Switch (MB-ME512KA/AM)",
+     "category": "Computers & Accessories",
+     "store": "SAMSUNG",
+     "price": 39.99,
+     "position": 0,
+     "score": 1.0623206705278778
+    },
+    {
+     "item_id": "B09PQ95GY4",
+     "title": "Motorola MA1 Wireless Android Auto Car Adapter - Instant Connection from Smartphone to Car Screen with Easy Setup - Direct Plug-in USB Adapter - Secure Gel Pad Included",
+     "category": "Car & Vehicle Electronics",
+     "store": "Motorola Sound",
+     "price": 89.99,
+     "position": 1,
+     "score": 1.0403900556266308
+    },
+    {
+     "item_id": "B09JC9LDYD",
+     "title": "Bose SoundLink Flex Bluetooth Portable Speaker, Wireless Waterproof Speaker for Outdoor Travel - White",
+     "category": "Portable Audio & Video",
+     "store": "Bose",
+     "price": 149.0,
+     "position": 2,
+     "score": 0.9738312940387445
+    },
+    {
+     "item_id": "B09B36FJVT",
+     "title": "Fire TV Gaming Bundle with Fire TV Stick 4K Max and Luna Controller",
+     "category": null,
+     "store": "Amazon",
+     "price": 84.98,
+     "position": 3,
+     "score": 0.8865539063211759
+    },
+    {
+     "item_id": "B0C3NMZ2C7",
+     "title": "Fire TV Stick 4K, brilliant 4K streaming quality, TV and smart home controls, free and live TV",
+     "category": null,
+     "store": "Amazon",
+     "price": 49.99,
+     "position": 4,
+     "score": 0.8067764676789272
+    },
+    {
+     "item_id": "B09W4XDQ9Q",
+     "title": "Roku Streaming Stick 4K | Portable Roku Streaming Device 4K/HDR/Dolby Vision, Roku Voice Remote, Free & Live TV",
+     "category": "Television & Video",
+     "store": "Roku",
+     "price": 46.95,
+     "position": 5,
+     "score": 0.7146662370871147
+    },
+    {
+     "item_id": "B09DFL95SV",
+     "title": "Echo Show 15 | Full HD 15.6\" smart display with Alexa and Fire TV built in | Remote included",
+     "category": null,
+     "store": "Amazon",
+     "price": 221.98,
+     "position": 6,
+     "score": 0.7070974216684829
+    },
+    {
+     "item_id": "B0BM2YG2K7",
+     "title": "Blink Video Doorbell | Two-way audio, HD video, motion and chime app alerts, and Alexa enabled — wired or wire-free (White)",
+     "category": null,
+     "store": "Blink",
+     "price": 59.99,
+     "position": 7,
+     "score": 0.673641681319703
+    },
+    {
+     "item_id": "B08WJSHSLC",
+     "title": "Fire TV Stick (3rd Gen) with Alexa Voice Remote (includes TV controls) + Star Wars The Mandalorian remote cover (Grogu Green)",
+     "category": null,
+     "store": "Amazon",
+     "price": 44.98,
+     "position": 8,
+     "score": 0.6645780876758728
+    },
+    {
+     "item_id": "B0C7HW72LR",
+     "title": "Tile Mate 3-Pack, Black. Bluetooth Tracker, Keys Finder and Item Locator for Keys, Bags and More; Up to 250 ft. Range. Water-Resistant. Phone Finder. iOS and Android Compatible",
+     "category": "GPS, Finders & Accessories",
+     "store": "Tile",
+     "price": 69.99,
+     "position": 9,
+     "score": 0.6500857775285598
+    },
+    {
+     "item_id": "B0BRZG5TK4",
+     "title": "SanDisk 256GB Ultra microSDXC UHS-I Memory Card with Adapter - 120MB/s, C10, U1, Full HD, A1, Micro SD Card - SDSQUA4-256G-GN6MA",
+     "category": "Computers & Accessories",
+     "store": "SanDisk",
+     "price": 25.49,
+     "position": 10,
+     "score": 0.5919548893429469
+    },
+    {
+     "item_id": "B0C65CSHY3",
+     "title": "TECJOE 2 Pack 10 Inch LCD Writing Tablet for Kids, Colorful Doodle Board, Electronic Drawing Tablet Drawing Pads for 3-6-Year-Old Kids Gifts (Pink and Purple)",
+     "category": "Computers & Accessories",
+     "store": "TECJOE",
+     "price": 10.99,
+     "position": 11,
+     "score": 0.5765703157674459
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {
+     "brands_exclude": 509
+    },
+    "intent_categories": [
+     "Tablet Keyboards, Stands, & Styluses"
+    ],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 258.4,
+    "retrieve": 18.31,
+    "features": 1.0,
+    "rank": 0.21,
+    "rerank": 6.68
+   }
+  }
+ },
+ {
+  "text": "Logitech or Razer keyboard",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [
+     "keyboards"
+    ],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [
+      "Logitech",
+      "Razer"
+     ],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [],
+    "use_cases": [],
+    "negations": [],
+    "retrieval_text": "Logitech or Razer keyboard",
+    "ambiguities": [],
+    "confidence": 0.95
+   },
+   "detail": "",
+   "parser": "gemini (gemini-3.5-flash-lite)"
+  },
+  "feed": {
+   "request_id": "5b12bbdb1e3242f4a0d5a679cf4b60f9",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B0BLHNNSGG",
+     "title": "Logitech MX Keys Mini Minimalist Wireless Illuminated Keyboard, Compact, Bluetooth, Backlit, USB-C, Compatible with Apple macOS, iOS, Windows, Linux, Android, Metal Build - Graphite",
+     "category": "Computers & Accessories",
+     "store": "Logitech",
+     "price": 99.99,
+     "position": 0,
+     "score": 1.1818042248487473
+    },
+    {
+     "item_id": "B0BPN2DXC1",
+     "title": "Logitech K380 + M350 Wireless Keyboard and Mouse Combo - Slim Portable Design, Quiet Clicks, Long Battery Life, Bluetooth, Easy-Switch, Windows, Mac, iPadOS, Chrome OS Compatible - Dark Grey",
+     "category": "Computers & Accessories",
+     "store": "Logitech",
+     "price": 54.98,
+     "position": 1,
+     "score": 0.9352478637353934
+    },
+    {
+     "item_id": "B0BG7KP5L4",
+     "title": "Logitech Signature M650 L Full Size Wireless Mouse - For Large Sized Hands, 2-Year Battery, Silent Clicks, Customizable Side Buttons, Bluetooth, for PC/Mac/Multi-Device/Chromebook - Classic Red",
+     "category": "Computers & Accessories",
+     "store": "Logitech",
+     "price": 34.99,
+     "position": 2,
+     "score": 0.833407999658911
+    },
+    {
+     "item_id": "B08DJSJMCD",
+     "title": "Logitech M705 Marathon Wireless Mouse, 2.4 GHz USB Unifying Receiver, 1000 DPI, 5-Programmable Buttons, 3-Year Battery, Compatible with PC, Mac, Laptop, Chromebook - Black",
+     "category": "Computers & Accessories",
+     "store": "Logitech",
+     "price": 34.9,
+     "position": 3,
+     "score": 0.7207677597997728
+    },
+    {
+     "item_id": "B0BFKK125R",
+     "title": "Logitech Pebble Wireless Mouse with Bluetooth or 2.4 GHz Receiver, Silent, Slim Computer Mouse with Quiet Clicks, for Laptop/Notebook/iPad/PC/Mac/Chromebook - Lavender Lemonade",
+     "category": "Computers & Accessories",
+     "store": "Logitech",
+     "price": 23.4,
+     "position": 4,
+     "score": 0.700434017113958
+    },
+    {
+     "item_id": "B0B62KK9J7",
+     "title": "Logitech SLIM FOLIO PRO Backlit Bluetooth Keyboard Case for iPad Pro 12.9-inch (3rd and 4th gen) - Graphite",
+     "category": "Computers & Accessories",
+     "store": "Logitech",
+     "price": 96.9,
+     "position": 5,
+     "score": 0.6243938122456989
+    },
+    {
+     "item_id": "B09L5G5L4C",
+     "title": "Razer Pro Type Ultra Wireless Mechanical Keyboard + Pro Click Mini Portable Wireless Mouse Bundle",
+     "category": "Computers & Accessories",
+     "store": "Razer",
+     "price": 237.71,
+     "position": 6,
+     "score": 0.5479922257075784
+    },
+    {
+     "item_id": "B0BVBDXFHM",
+     "title": "Logitech MK270 Wireless Keyboard And Mouse Combo For Windows, 2.4 GHz Wireless, Compact Mouse, 8 Multimedia And Shortcut Keys, For PC, Laptop - Black",
+     "category": "Computers & Accessories",
+     "store": "Logitech",
+     "price": 22.99,
+     "position": 7,
+     "score": 0.5310471148342077
+    },
+    {
+     "item_id": "B0BFKCDQRC",
+     "title": "Logitech MX Keys Advanced Wireless Illuminated Keyboard for Mac, Backlit LED Keys, Bluetooth,USB-C, MacBook Pro/Air,iMac, iPad Compatible, Metal Build - With Free Adobe Creative Cloud Subscription",
+     "category": "Computers & Accessories",
+     "store": "Logitech",
+     "price": 98.99,
+     "position": 8,
+     "score": 0.4962449267536162
+    },
+    {
+     "item_id": "B08LXZPC1M",
+     "title": "Logitech MK345 Wireless Combo Full-Sized Keyboard with Palm Rest and Comfortable Right-Handed Mouse, 2.4 GHz Wireless USB Receiver, Compatible with PC, Laptop",
+     "category": "Computers & Accessories",
+     "store": "Logitech",
+     "price": 39.99,
+     "position": 9,
+     "score": 0.4716143681182471
+    },
+    {
+     "item_id": "B0929SSHPR",
+     "title": "Logitech ERGO M575 Wireless Trackball Mouse - Easy thumb control, precision and smooth tracking, ergonomic comfort design, for Windows, PC and Mac with Bluetooth and USB capabilities - Graphite",
+     "category": "Computers & Accessories",
+     "store": "Logitech",
+     "price": 46.99,
+     "position": 10,
+     "score": 0.45789755276833977
+    },
+    {
+     "item_id": "B0B7N8S4T5",
+     "title": "Logitech Brio for Creators Litra Glow - Ultimate Solution for a Professional Look During Video-Calls, Webcam and Lighting for Video Conferencing, Zoom Meetings, PC and Mac",
+     "category": "Camera & Photo",
+     "store": "Logitech",
+     "price": null,
+     "position": 11,
+     "score": 0.43714027767320335
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {
+     "brands_include": 194276
+    },
+    "intent_categories": [
+     "Tablet Keyboards, Stands, & Styluses"
+    ],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 293.74,
+    "retrieve": 19.5,
+    "features": 1.13,
+    "rank": 0.15,
+    "rerank": 0.67
+   }
+  }
+ },
+ {
+  "text": "Easy to use webcam for my grandparents",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [
+     "webcam",
+     "electronics"
+    ],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [
+     {
+      "aspect": "ease_of_use",
+      "importance": "high"
+     }
+    ],
+    "use_cases": [
+     "for grandparents",
+     "video calls"
+    ],
+    "negations": [],
+    "retrieval_text": "Easy to use webcam for grandparents",
+    "ambiguities": [],
+    "confidence": 0.95
+   },
+   "detail": "",
+   "parser": "gemini (gemini-3.5-flash-lite)"
+  },
+  "feed": {
+   "request_id": "e444cb08a50449f181671339ba50abb6",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B09PQ95GY4",
+     "title": "Motorola MA1 Wireless Android Auto Car Adapter - Instant Connection from Smartphone to Car Screen with Easy Setup - Direct Plug-in USB Adapter - Secure Gel Pad Included",
+     "category": "Car & Vehicle Electronics",
+     "store": "Motorola Sound",
+     "price": 89.99,
+     "position": 0,
+     "score": 1.068758212029934
+    },
+    {
+     "item_id": "B09Q7Q2WZ1",
+     "title": "SAMSUNG EVO Select Micro SD-Memory-Card + Adapter, 512GB microSDXC 130MB/s Full HD & 4K UHD, UHS-I, U3, A2, V30, Expanded Storage for Android Smartphones, Tablets, Nintendo-Switch (MB-ME512KA/AM)",
+     "category": "Computers & Accessories",
+     "store": "SAMSUNG",
+     "price": 39.99,
+     "position": 1,
+     "score": 1.0424477172383626
+    },
+    {
+     "item_id": "B09JC9LDYD",
+     "title": "Bose SoundLink Flex Bluetooth Portable Speaker, Wireless Waterproof Speaker for Outdoor Travel - White",
+     "category": "Portable Audio & Video",
+     "store": "Bose",
+     "price": 149.0,
+     "position": 2,
+     "score": 1.0233366643970379
+    },
+    {
+     "item_id": "B09B36FJVT",
+     "title": "Fire TV Gaming Bundle with Fire TV Stick 4K Max and Luna Controller",
+     "category": null,
+     "store": "Amazon",
+     "price": 84.98,
+     "position": 3,
+     "score": 0.880584266384556
+    },
+    {
+     "item_id": "B0C3NMZ2C7",
+     "title": "Fire TV Stick 4K, brilliant 4K streaming quality, TV and smart home controls, free and live TV",
+     "category": null,
+     "store": "Amazon",
+     "price": 49.99,
+     "position": 4,
+     "score": 0.8791857706897931
+    },
+    {
+     "item_id": "B09JQMJHXY",
+     "title": "Apple AirPods Pro (1st Generation) with MagSafe Charging Case",
+     "category": null,
+     "store": "Apple",
+     "price": 249.99,
+     "position": 5,
+     "score": 0.8298507830878276
+    },
+    {
+     "item_id": "B09DFL95SV",
+     "title": "Echo Show 15 | Full HD 15.6\" smart display with Alexa and Fire TV built in | Remote included",
+     "category": null,
+     "store": "Amazon",
+     "price": 221.98,
+     "position": 6,
+     "score": 0.7536202074931342
+    },
+    {
+     "item_id": "B09W4XDQ9Q",
+     "title": "Roku Streaming Stick 4K | Portable Roku Streaming Device 4K/HDR/Dolby Vision, Roku Voice Remote, Free & Live TV",
+     "category": "Television & Video",
+     "store": "Roku",
+     "price": 46.95,
+     "position": 7,
+     "score": 0.7469684439555461
+    },
+    {
+     "item_id": "B0BM2YG2K7",
+     "title": "Blink Video Doorbell | Two-way audio, HD video, motion and chime app alerts, and Alexa enabled — wired or wire-free (White)",
+     "category": null,
+     "store": "Blink",
+     "price": 59.99,
+     "position": 8,
+     "score": 0.7325995945452094
+    },
+    {
+     "item_id": "B08WJSHSLC",
+     "title": "Fire TV Stick (3rd Gen) with Alexa Voice Remote (includes TV controls) + Star Wars The Mandalorian remote cover (Grogu Green)",
+     "category": null,
+     "store": "Amazon",
+     "price": 44.98,
+     "position": 9,
+     "score": 0.7264355148532591
+    },
+    {
+     "item_id": "B09RL7NM59",
+     "title": "Apple Watch Series 7 [GPS + Cellular 45mm] Smart Watch w/Graphite Stainless Steel Case with Midnight Sport Band. Fitness Tracker, Blood Oxygen & ECG Apps, Always-On Retina Display, Water Resistant",
+     "category": null,
+     "store": "Apple",
+     "price": null,
+     "position": 10,
+     "score": 0.6902082225510919
+    },
+    {
+     "item_id": "B0C7HW72LR",
+     "title": "Tile Mate 3-Pack, Black. Bluetooth Tracker, Keys Finder and Item Locator for Keys, Bags and More; Up to 250 ft. Range. Water-Resistant. Phone Finder. iOS and Android Compatible",
+     "category": "GPS, Finders & Accessories",
+     "store": "Tile",
+     "price": 69.99,
+     "position": 11,
+     "score": 0.6652438564776781
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {},
+    "intent_categories": [
+     "Camera & Photo",
+     "Popular Electronics"
+    ],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 24.18,
+    "retrieve": 19.54,
+    "features": 1.21,
+    "rank": 0.32,
+    "rerank": 3.31
+   }
+  }
+ },
+ {
+  "text": "a gift for my brother",
+  "parse": {
+   "status": "ok",
+   "spec": {
+    "schema_version": "1",
+    "intent_categories": [
+     "gifts"
+    ],
+    "hard": {
+     "max_price_usd": null,
+     "min_avg_rating": null,
+     "brands_include": [],
+     "brands_exclude": []
+    },
+    "price_preference": "unspecified",
+    "desired_attributes": [],
+    "use_cases": [
+     "gift"
+    ],
+    "negations": [],
+    "retrieval_text": "a gift for my brother",
+    "ambiguities": [
+     "Product category is completely unspecified."
+    ],
+    "confidence": 0.2
+   },
+   "detail": "",
+   "parser": "gemini (gemini-3.5-flash-lite)"
+  },
+  "feed": {
+   "request_id": "d332fdf1f4dd4c32baa36e790ba43db1",
+   "user_id": "p00",
+   "items": [
+    {
+     "item_id": "B09PQ95GY4",
+     "title": "Motorola MA1 Wireless Android Auto Car Adapter - Instant Connection from Smartphone to Car Screen with Easy Setup - Direct Plug-in USB Adapter - Secure Gel Pad Included",
+     "category": "Car & Vehicle Electronics",
+     "store": "Motorola Sound",
+     "price": 89.99,
+     "position": 0,
+     "score": 1.0395799651741982
+    },
+    {
+     "item_id": "B09Q7Q2WZ1",
+     "title": "SAMSUNG EVO Select Micro SD-Memory-Card + Adapter, 512GB microSDXC 130MB/s Full HD & 4K UHD, UHS-I, U3, A2, V30, Expanded Storage for Android Smartphones, Tablets, Nintendo-Switch (MB-ME512KA/AM)",
+     "category": "Computers & Accessories",
+     "store": "SAMSUNG",
+     "price": 39.99,
+     "position": 1,
+     "score": 1.0332856457796704
+    },
+    {
+     "item_id": "B09JC9LDYD",
+     "title": "Bose SoundLink Flex Bluetooth Portable Speaker, Wireless Waterproof Speaker for Outdoor Travel - White",
+     "category": "Portable Audio & Video",
+     "store": "Bose",
+     "price": 149.0,
+     "position": 2,
+     "score": 1.030410214811682
+    },
+    {
+     "item_id": "B09B36FJVT",
+     "title": "Fire TV Gaming Bundle with Fire TV Stick 4K Max and Luna Controller",
+     "category": null,
+     "store": "Amazon",
+     "price": 84.98,
+     "position": 3,
+     "score": 0.8562444629216661
+    },
+    {
+     "item_id": "B09JQMJHXY",
+     "title": "Apple AirPods Pro (1st Generation) with MagSafe Charging Case",
+     "category": null,
+     "store": "Apple",
+     "price": 249.99,
+     "position": 4,
+     "score": 0.8197719127743368
+    },
+    {
+     "item_id": "B0C3NMZ2C7",
+     "title": "Fire TV Stick 4K, brilliant 4K streaming quality, TV and smart home controls, free and live TV",
+     "category": null,
+     "store": "Amazon",
+     "price": 49.99,
+     "position": 5,
+     "score": 0.7937109505185663
+    },
+    {
+     "item_id": "B09W4XDQ9Q",
+     "title": "Roku Streaming Stick 4K | Portable Roku Streaming Device 4K/HDR/Dolby Vision, Roku Voice Remote, Free & Live TV",
+     "category": "Television & Video",
+     "store": "Roku",
+     "price": 46.95,
+     "position": 6,
+     "score": 0.7146937337533512
+    },
+    {
+     "item_id": "B0BM2YG2K7",
+     "title": "Blink Video Doorbell | Two-way audio, HD video, motion and chime app alerts, and Alexa enabled — wired or wire-free (White)",
+     "category": null,
+     "store": "Blink",
+     "price": 59.99,
+     "position": 7,
+     "score": 0.6861808550234177
+    },
+    {
+     "item_id": "B09DFL95SV",
+     "title": "Echo Show 15 | Full HD 15.6\" smart display with Alexa and Fire TV built in | Remote included",
+     "category": null,
+     "store": "Amazon",
+     "price": 221.98,
+     "position": 8,
+     "score": 0.6817857619190402
+    },
+    {
+     "item_id": "B08WJSHSLC",
+     "title": "Fire TV Stick (3rd Gen) with Alexa Voice Remote (includes TV controls) + Star Wars The Mandalorian remote cover (Grogu Green)",
+     "category": null,
+     "store": "Amazon",
+     "price": 44.98,
+     "position": 9,
+     "score": 0.6652004343455578
+    },
+    {
+     "item_id": "B0C7HW72LR",
+     "title": "Tile Mate 3-Pack, Black. Bluetooth Tracker, Keys Finder and Item Locator for Keys, Bags and More; Up to 250 ft. Range. Water-Resistant. Phone Finder. iOS and Android Compatible",
+     "category": "GPS, Finders & Accessories",
+     "store": "Tile",
+     "price": 69.99,
+     "position": 10,
+     "score": 0.6496977260017034
+    },
+    {
+     "item_id": "B09RL7NM59",
+     "title": "Apple Watch Series 7 [GPS + Cellular 45mm] Smart Watch w/Graphite Stainless Steel Case with Midnight Sport Band. Fitness Tracker, Blood Oxygen & ECG Apps, Always-On Retina Display, Water Resistant",
+     "category": null,
+     "store": "Apple",
+     "price": null,
+     "position": 11,
+     "score": 0.640008080469424
+    }
+   ],
+   "preferences_status": "ok",
+   "preferences": {
+    "excluded_by": {},
+    "intent_categories": [
+     "Gifts"
+    ],
+    "text_retrieval": true,
+    "blend_w": 0.3
+   },
+   "stage_ms": {
+    "preferences": 21.09,
+    "retrieve": 20.79,
+    "features": 1.25,
+    "rank": 0.33,
+    "rerank": 2.91
+   }
+  }
+ }
+]

@@ -1,6 +1,28 @@
 "use client";
 
-import type { Item, TraceItem } from "@/lib/api";
+import { useSyncExternalStore } from "react";
+import { CATEGORIES, demoCategory, type Item, setDemoCategory, type TraceItem } from "@/lib/api";
+
+export function CategorySwitch() {
+  // server render uses the default; the client reads the stored choice (no hydration mismatch)
+  const cat = useSyncExternalStore(() => () => {}, demoCategory, () => CATEGORIES[0]);
+  return (
+    <label className="flex items-center gap-1 text-sm">
+      Category
+      <select
+        className="rounded border border-neutral-300 bg-transparent px-1 py-0.5 dark:border-neutral-700"
+        value={cat}
+        onChange={(e) => setDemoCategory(e.target.value)}
+      >
+        {CATEGORIES.map((c) => (
+          <option key={c} value={c}>
+            {c.replace("_", " ")}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
 
 export function ItemCard({ item, onClick, onHide, onTrace }: {
   item: Item;
