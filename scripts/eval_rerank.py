@@ -19,11 +19,11 @@ from onlyfinds.data.provenance import git_commit
 from onlyfinds.evaluation.metrics import ild, ranking_metrics
 from onlyfinds.evaluation.protocol import Queries, build_queries, evaluate, reports_dir, subsample
 from onlyfinds.features.build import context
+from onlyfinds.ranking.pipeline import featurize
 from onlyfinds.ranking.ranker import Ranker
-from onlyfinds.reranking.mmr import Policy, rerank
+from onlyfinds.reranking.mmr import Policy, novelty, rerank
 from onlyfinds.retrieval.semantic import load_or_embed
 from onlyfinds.retrieval.sources import artifacts_dir, load_sources
-from pipelines.train_ranker import featurize
 
 LAMBDAS = [1.0, 0.9, 0.8, 0.7, 0.6, 0.5]
 CAT_CAPS = [2, 3, 5]
@@ -31,12 +31,6 @@ TOP = 100
 SWEEP_QUERIES = 10_000
 MAX_LOSS = 0.05
 POLICY_PATH = Path("configs/policy.yaml")
-
-
-def novelty(ds: Dataset) -> np.ndarray:
-    """-log2 W0 popularity share per catalog item (add-one smoothed so cold items stay finite)."""
-    n = np.bincount(ds.inter_item[ds.inter_win == 0], minlength=len(ds.item_ids))
-    return -np.log2((n + 1) / (n.sum() + len(n)))
 
 
 def ranked_candidates(cfg: Config, ds: Dataset, q: Queries, art: Path) -> list[tuple[np.ndarray, np.ndarray]]:

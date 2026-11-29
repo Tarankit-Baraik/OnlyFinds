@@ -8,6 +8,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from onlyfinds.data.load import Dataset
+
 
 @dataclass(frozen=True)
 class Policy:
@@ -16,6 +18,12 @@ class Policy:
     brand_cap: int
     novelty_w: float
     dup_cos: float
+
+
+def novelty(ds: Dataset) -> np.ndarray:
+    """-log2 W0 popularity share per catalog item (add-one smoothed so cold items stay finite)."""
+    n = np.bincount(ds.inter_item[ds.inter_win == 0], minlength=len(ds.item_ids))
+    return -np.log2((n + 1) / (n.sum() + len(n)))
 
 
 def unit(x: np.ndarray) -> np.ndarray:

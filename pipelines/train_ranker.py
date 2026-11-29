@@ -18,42 +18,14 @@ from onlyfinds.data.load import Dataset, load, processed_dir
 from onlyfinds.data.provenance import git_commit
 from onlyfinds.evaluation.metrics import ranking_metrics
 from onlyfinds.evaluation.protocol import Queries, bootstrap_ci, build_queries, evaluate, reports_dir, subsample
-from onlyfinds.features.build import build_matrix, context
+from onlyfinds.features.build import context
 from onlyfinds.features.registry import GROUPS, NAMES
+from onlyfinds.ranking.pipeline import featurize, keep_positive_groups
 from onlyfinds.ranking.ranker import KINDS, Ranker, order_candidates
-from onlyfinds.retrieval.merge import merge
 from onlyfinds.retrieval.semantic import load_or_embed
-from onlyfinds.retrieval.sources import ORDER, artifacts_dir, load_sources
+from onlyfinds.retrieval.sources import artifacts_dir, load_sources
 
 VAL_QUERIES = 10_000  # W2 groups used for early stopping and ablations
-CHUNK = 2_000
-
-
-def candidates(sources: dict, q: Queries, cfg: Config):
-    results = {s: sources[s].retrieve(q, cfg.N_candidates) for s in ORDER}
-    return merge(results, cfg.quotas.model_dump(), cfg.N_candidates)
-
-
-def labels(q: Queries, rq: np.ndarray, ri: np.ndarray, m: int) -> np.ndarray:
-    pos = np.concatenate([np.full(len(p), i) * m + p for i, p in enumerate(q.positives)])
-    return np.isin(rq * m + ri, pos).astype(np.float32)
-
-
-def featurize(q: Queries, sources: dict, cfg: Config, ctx, m: int):
-    """Chunked retrieve -> merge -> build_matrix -> labels. Returns (X, y, row_query, row_item, cand_idx)."""
-    xs, ys, rqs, ris, cands = [], [], [], [], []
-    for lo in range(0, len(q.users), CHUNK):
-        sel = slice(lo, lo + CHUNK)
-        qc = Queries(q.window, q.t_ms, q.users[sel], q.histories[sel], q.hist_ts[sel], q.positives[sel])
-        c = candidates(sources, qc, cfg)
-        x, rq, ri = build_matrix(qc, c, ctx)
-        xs.append(x), ys.append(labels(qc, rq, ri, m)), rqs.append(rq + lo), ris.append(ri), cands.append(c.idx)
-    return np.vstack(xs), np.concatenate(ys), np.concatenate(rqs), np.concatenate(ris), np.vstack(cands)
-
-
-def keep_positive_groups(x, y, rq, ri):
-    has = np.bincount(rq, weights=y)[rq] > 0
-    return x[has], y[has], rq[has], ri[has]
 
 
 def mean_ndcg20(recs: np.ndarray, q: Queries, cfg: Config) -> dict:
