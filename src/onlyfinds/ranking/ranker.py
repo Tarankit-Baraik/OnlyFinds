@@ -45,7 +45,12 @@ class Ranker:
 
     def predict(self, x: np.ndarray) -> np.ndarray:
         if self.kind == "logistic":
-            return self.model.predict_proba(x)[:, 1]
+            # Same math as pipeline.predict_proba in numpy: sklearn's per-call validation retries failed optional
+            # imports, which serialize concurrent requests on the import lock (p95 192 ms at 8 threads).
+            imputer, scaler, lr = (step for _, step in self.model.steps)
+            x = np.where(np.isnan(x), imputer.statistics_, x)
+            z = ((x - scaler.mean_) / scaler.scale_) @ lr.coef_[0] + lr.intercept_[0]
+            return 1 / (1 + np.exp(-z))
         return self.model.predict(x, num_iteration=self.model.best_iteration)
 
     def save(self, path: Path) -> None:

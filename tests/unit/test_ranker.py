@@ -30,3 +30,16 @@ def test_rerank_sweep_on_toy(trained, toy_cfg, tmp_path):
     r = rerank_run(toy_cfg, ds, art, out_dir=tmp_path, policy_path=policy)
     assert len(r["sweep"]) == 18 and "Toy" in policy.read_text()
     assert (tmp_path / "rerank_policy_W2.json").exists()
+
+
+def test_logistic_numpy_predict_matches_sklearn():
+    from onlyfinds.ranking.ranker import Ranker
+
+    rng = np.random.default_rng(0)
+    x = rng.normal(size=(400, 6))
+    x[rng.random(x.shape) < 0.2] = np.nan
+    x[:, 5] = np.nan  # an all-missing column (kept as zeros by the imputer)
+    y = (np.nan_to_num(x[:, 0]) + rng.normal(size=400) > 0).astype(float)
+    rq = np.repeat(np.arange(40), 10)
+    r = Ranker.fit("logistic", x, y, rq, x, y, rq)
+    assert np.allclose(r.predict(x), r.model.predict_proba(x)[:, 1])
