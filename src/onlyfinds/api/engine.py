@@ -106,6 +106,7 @@ class Engine:
                 self._cat_vecs = enc(self.ds.cat_names)
             pref = apply_spec(spec, self.ds, self.ctx.items["I_avg_rating"], self.store_names, enc, self._cat_vecs,
                               self.cfg)
+            lap("preferences")  # first call also loads the bundled encoder
         results = {s: self.sources[s].retrieve(q, self.cfg.N_candidates) for s in ORDER}
         if pref is not None and pref.text_vec is not None:  # semantic source follows the preference text
             results["sem"] = self.sources["sem"].retrieve_text(pref.text_vec, q, self.cfg.N_candidates)
