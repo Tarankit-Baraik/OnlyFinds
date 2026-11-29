@@ -1,0 +1,7 @@
+Video_Games:
+  brand_cap: 2
+  cat_cap: 2
+  dup_cos: 0.95
+  lambda: 1.0
+  novelty_w: 0.05
+  source: rerank_W2.json
