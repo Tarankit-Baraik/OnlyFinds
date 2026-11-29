@@ -53,18 +53,21 @@ python scripts/eval_rerank.py [--config ...] && python pipelines/export_artifact
 python scripts/bench_latency.py [--config ...]
 # P6 preferences (live Gemini part needs a key)
 python scripts/eval_prefs.py [--config ...]
+python scripts/eval_pref_blend.py [--config ...]   # pref_blend_w sweep on W2; set the chosen weight in the config
 # P7 test window (once per config hash), simulation, results
 python scripts/run_test_once.py [--config ...]
 python -m onlyfinds.evaluation.simulator [--config ...]
 python scripts/make_results_md.py
-# P8 demo data for the web app
+# P8 demo data for the web app (one folder per category)
 python scripts/export_demo.py
+python scripts/export_demo.py --config configs/electronics.yaml
 ```
 
 ## Web app
 
 `apps/web` (Next.js, TypeScript, Tailwind). Live: `cd apps/web && NEXT_PUBLIC_API_BASE_URL=http://localhost:8000 npm run dev`.
-Demo mode (`NEXT_PUBLIC_DEMO=1`) reads static JSON from `apps/web/public/demo/` and never calls Gemini or the API.
+Demo mode (`NEXT_PUBLIC_DEMO=1`) reads static JSON from `apps/web/public/demo/{category}/` (header switch:
+Video Games / Electronics) and never calls Gemini or the API.
 
 Deploy the demo to Vercel (you perform this): import the repo in Vercel, set Root Directory to `apps/web`, add the
 environment variable `NEXT_PUBLIC_DEMO=1`, deploy. Do not put any secret in a `NEXT_PUBLIC_*` variable.

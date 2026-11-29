@@ -63,10 +63,10 @@ Window column is `win` (DuckDB reserves `window`).
 | P5 re-rank + serving | done (both) | `reranking/mmr.py`, `scripts/eval_rerank.py`, bundles, `/api/v1`, `reports/*/latency.json` (both within budget) |
 | P6 Gemini | done (live) | `preferences/*`, `reports/*/prefs_eval.json`, opt-in live test |
 | P7 W3 + simulation | done (both, W3 claimed) | `reports/*/*_W3.json`, `simulation.json`, `test_runs.json`, `RESULTS.md` |
-| P8 web + demo | done (VG demo) | `apps/web`, `apps/web/public/demo/*.json` (real Gemini parses) |
+| P8 web + demo | done (both) | `apps/web`, `apps/web/public/demo/{category}/*.json` (real Gemini parses), header category switch |
 | P9 docs + review | done | README, `docs/*`, audit fixes, clean-clone test pass |
 
-Tests: `pytest -q` -> 106 passed, 1 skipped (live Gemini test, opt-in).
+Tests: `pytest -q` -> 108 passed, 1 skipped (live Gemini test, opt-in).
 
 ## 6. What is left
 
@@ -74,23 +74,22 @@ Tests: `pytest -q` -> 106 passed, 1 skipped (live Gemini test, opt-in).
 1. **Review the preference labels** in `tests/evaluation/pref_set.jsonl` (77 rows, all `"reviewed": false`; drafted by
    the agent). Steps: fix each `expected` block, set `"reviewed": true`, then re-run
    `.venv/Scripts/python scripts/eval_prefs.py` and `--config configs/electronics.yaml` (uses cache; few or no calls),
-   then `scripts/make_results_md.py`, commit, push.
+   then `scripts/make_results_md.py`, commit, push. Same for `tests/evaluation/pref_relevance.jsonl` (35 rows,
+   `title_any` keyword labels): fix, set `"reviewed": true`, re-run `scripts/eval_pref_blend.py` (both configs).
 2. **Deploy the demo to Vercel**: import repo, Root Directory `apps/web`, env `NEXT_PUBLIC_DEMO=1`, deploy.
    Never put secrets in `NEXT_PUBLIC_*`.
 
 ### 6.2 Optional improvements (agent can do; each needs the user's OK)
-1. **Preference relevance is weak.** At `pref_blend_w: 0.3` the ranker dominates ("Xbox controller under $60" returns
-   mostly other accessories). Steps:
-   a. Build a small relevance check: for ~30 preference sentences, label which returned items match intent (or use
-      retrieval_text cosine as proxy). Save as `tests/evaluation/pref_relevance.jsonl` (`reviewed: false`).
-   b. Add a script that sweeps `pref_blend_w` (e.g. 0.3, 0.6, 1.0, 2.0) and reports intent-match@20 vs NDCG@20 on W2.
-   c. Pick by a pre-set rule (e.g. max intent-match with <= 5% NDCG loss), update config, re-export bundles
-      (`pipelines/export_artifacts.py`, both configs), re-run `bench_latency.py`, `export_demo.py`, `make_results_md.py`.
-2. **Brand aliases** ("Sony" vs store "PlayStation"): marked `shortcut:` in `preferences/apply.py::brand_hits`.
-   Add a small alias map only if users rely on parent brands.
-3. **Electronics web demo**: `scripts/export_demo.py` exports the default config only; add a `--config` pass and a
-   category switch in `apps/web/lib/api.ts` if wanted.
-4. **eslint 9** is out of support (npm warning in CI): bump `eslint`/`eslint-config-next` when Next supports eslint 10.
+1. **Preference relevance** (done 2026-11-29): `scripts/eval_pref_blend.py` sweeps `pref_blend_w` on W2 (engine moved
+   to W2 start, 1000 queries, Gemini parses from cache). Pre-set rule (max intent-match@20 within 5% NDCG@20 loss vs
+   w=0) kept 0.3 for both categories; higher weights pull intent hard but cost 13-20% NDCG. Reports
+   `reports/*/pref_blend_W2.json`, table in RESULTS.md. Config unchanged, so bundles were not re-exported.
+2. **Brand aliases** ("Sony" vs store "PlayStation"): `shortcut:` in `preferences/apply.py::brand_hits`. Skipped: no
+   evidence users rely on parent brands.
+3. **Electronics web demo** (done): `export_demo.py --config` writes `public/demo/{category}/`; header switch
+   (localStorage, demo mode only). Live mode serves whichever bundle the API loaded.
+4. **eslint 9** is out of support (npm warning in CI). Checked 2026-11-29: eslint 10 runs, but
+   `eslint-config-next` 16.4.6 plugins (import, jsx-a11y, react) cap peers at eslint 9, so the bump waits.
 5. **Re-run with GPU** (only if retraining): `pipelines/train_retrieval.py` now uses CUDA automatically; retraining
    changes artifacts, so then re-run P3-P7 for that category (W3 needs `--force`, logged).
 

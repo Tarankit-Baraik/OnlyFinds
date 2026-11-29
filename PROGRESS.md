@@ -24,6 +24,7 @@ Current: P0-P9 complete for both categories; W3 evaluated once each. Remaining i
 
 ## Unverified / needs user
 - Live Gemini eval done (gemini-3.5-flash-lite, prompt v2): 77/77 valid, fact F1 0.848 vs rules 0.755, 15/15
-  injections resisted (v1: 12/15). Soft preference pull is weak at pref_blend_w 0.3 (untuned).
+  injections resisted (v1: 12/15). pref_blend_w 0.3 kept by W2 sweep (pref_blend_W2.json); labels in
+  pref_relevance.jsonl are drafts too.
 - tests/evaluation/pref_set.jsonl labels are drafts ("reviewed": false) until the user reviews them.
 - Vercel deploy of apps/web demo is the user's step. CI Node 20 action deprecation warning.
