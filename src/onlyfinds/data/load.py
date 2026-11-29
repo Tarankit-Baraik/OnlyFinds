@@ -28,6 +28,7 @@ class Dataset:
     inter_item: np.ndarray  # int32 catalog index
     inter_ts: np.ndarray  # int64 Unix ms
     inter_win: np.ndarray  # int8 window 0..3
+    inter_rating: np.ndarray  # float32 1..5
     cutoffs_ms: list[int]
     manifest_hash: str
     processed: Path
@@ -66,7 +67,7 @@ def load(processed: str | Path) -> Dataset:
         "SELECT parent_asin, vocab, cat_leaf, store, price, price_pct FROM cat ORDER BY idx").fetchnumpy()
     users = con.execute("SELECT DISTINCT user_id FROM s ORDER BY 1").fetchnumpy()["user_id"]
     inter = con.execute(
-        """SELECT u.code, cat.idx, epoch_ms(s.ts) AS ts, s.win FROM s
+        """SELECT u.code, cat.idx, epoch_ms(s.ts) AS ts, s.win, s.rating FROM s
         JOIN (SELECT user_id, (row_number() OVER (ORDER BY user_id) - 1)::INTEGER AS code
               FROM (SELECT DISTINCT user_id FROM s)) u USING (user_id)
         JOIN cat USING (parent_asin) ORDER BY u.code, ts, cat.idx"""
@@ -91,6 +92,7 @@ def load(processed: str | Path) -> Dataset:
         inter_item=inter["idx"].astype(np.int32),
         inter_ts=inter["ts"].astype(np.int64),
         inter_win=inter["win"].astype(np.int8),
+        inter_rating=inter["rating"].astype(np.float32),
         cutoffs_ms=cutoffs,
         manifest_hash=hashlib.sha256(manifest_path.read_bytes()).hexdigest()[:16],
         processed=processed,

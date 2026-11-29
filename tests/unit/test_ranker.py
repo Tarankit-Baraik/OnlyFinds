@@ -1,0 +1,20 @@
+import numpy as np
+
+from onlyfinds.ranking.ranker import order_candidates
+from pipelines.train_ranker import run
+
+
+def test_order_candidates_by_score_ties_keep_union_order():
+    cand = np.array([[5, 6, 7], [8, 9, -1]])
+    rq, ri = np.array([0, 0, 0, 1, 1]), np.array([5, 6, 7, 8, 9])
+    out = order_candidates(cand, rq, ri, np.array([0.1, 0.9, 0.1, 0.0, 0.5]), 3)
+    assert out.tolist() == [[6, 5, 7], [9, 8, -1]]
+
+
+def test_ranker_pipeline_on_toy(trained, toy_cfg, tmp_path):
+    ds, _, _, art = trained
+    r = run(toy_cfg, ds, art, out_dir=tmp_path)
+    assert set(r["ndcg@20"]) == {"union_order", "ranker_logistic", "ranker_lgbm_binary", "ranker_lambdarank"}
+    assert {"all", "-U", "-I", "-UI_src", "-UI_sim", "-UI_match"} == set(r["ablations_ndcg@20_val"])
+    assert (art.parent / "ranker" / "ranker.pkl").exists() and (tmp_path / "ranker_W2.json").exists()
+    assert r["train"]["positive_rate"] > 0

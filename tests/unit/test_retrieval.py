@@ -1,26 +1,9 @@
 import numpy as np
 import pytest
 
-from onlyfinds.data.load import load
 from onlyfinds.evaluation.protocol import build_queries
 from onlyfinds.retrieval.merge import merge
-from onlyfinds.retrieval.sources import load_sources
-from pipelines.train_retrieval import train_all
 from scripts.eval_retrieval import evaluate_retrieval
-
-
-def fake_embed(texts):
-    rng = np.random.default_rng(0)
-    e = rng.normal(size=(len(texts), 384)).astype(np.float32)
-    return e / np.linalg.norm(e, axis=1, keepdims=True)
-
-
-@pytest.fixture(scope="module")
-def trained(toy, toy_cfg, tmp_path_factory):
-    ds = load(toy[1])
-    art = tmp_path_factory.mktemp("art")
-    log = train_all(toy_cfg, ds, art, embed_fn=fake_embed, mf_epochs=2, tt_epochs=1)
-    return ds, load_sources(toy_cfg, ds, art), log, art
 
 
 def test_all_sources_return_valid_lists(trained):

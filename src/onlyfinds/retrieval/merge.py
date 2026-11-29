@@ -31,8 +31,8 @@ def merge(results: dict[str, tuple[np.ndarray, np.ndarray]], quotas: dict[str, i
 
     m = int(max(idx.max(), max(r[0].max() for r in results.values()))) + 1
     cand_keys = (np.arange(n)[:, None] * m + idx).ravel()
-    rank = np.full((n, n_cand, len(results)), np.nan)
-    score = np.full((n, n_cand, len(results)), np.nan)
+    rank = np.full((n, n_cand, len(results)), np.nan, dtype=np.float32)
+    score = np.full((n, n_cand, len(results)), np.nan, dtype=np.float32)
     for si, (s_idx, s_score) in enumerate(results.values()):
         valid = s_idx.ravel() >= 0
         if not valid.any():
