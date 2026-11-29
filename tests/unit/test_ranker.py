@@ -18,3 +18,15 @@ def test_ranker_pipeline_on_toy(trained, toy_cfg, tmp_path):
     assert {"all", "-U", "-I", "-UI_src", "-UI_sim", "-UI_match"} == set(r["ablations_ndcg@20_val"])
     assert (art.parent / "ranker" / "ranker.pkl").exists() and (tmp_path / "ranker_W2.json").exists()
     assert r["train"]["positive_rate"] > 0
+
+
+def test_rerank_sweep_on_toy(trained, toy_cfg, tmp_path):
+    from scripts.eval_rerank import run as rerank_run
+
+    ds, _, _, art = trained
+    if not (art.parent / "ranker" / "ranker.pkl").exists():
+        run(toy_cfg, ds, art, out_dir=tmp_path)
+    policy = tmp_path / "policy.yaml"
+    r = rerank_run(toy_cfg, ds, art, out_dir=tmp_path, policy_path=policy)
+    assert len(r["sweep"]) == 18 and "Toy" in policy.read_text()
+    assert (tmp_path / "rerank_policy_W2.json").exists()
