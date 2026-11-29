@@ -112,6 +112,10 @@ def test_retry_then_success_and_timeout(toy_cfg, tmp_path):
     assert parser(toy_cfg, [api_error(429), Resp(json.dumps(GOOD))], tmp_path).parse("x y").status == "ok"
     (tmp_path / "t").mkdir()
     assert parser(toy_cfg, [httpx.ReadTimeout("t")] * 3, tmp_path / "t").parse("x y").status == "timeout"
+    import httpx2
+
+    (tmp_path / "t2").mkdir()
+    assert parser(toy_cfg, [httpx2.ReadTimeout("t")] * 3, tmp_path / "t2").parse("x y").status == "timeout"
 
 
 def test_daily_quota(toy_cfg, tmp_path):

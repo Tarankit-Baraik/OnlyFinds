@@ -16,6 +16,15 @@ services:
     build: .
     environment:
       DATABASE_URL: postgresql+psycopg://onlyfinds:${POSTGRES_PASSWORD:-onlyfinds}@postgres:5432/onlyfinds
+      ONLYFINDS_CONFIG: ${ONLYFINDS_CONFIG:-configs/default.yaml}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      GEMINI_MAX_CALLS_PER_DAY: ${GEMINI_MAX_CALLS_PER_DAY:-200}
+      ONLYFINDS_CORS_ORIGINS: ${ONLYFINDS_CORS_ORIGINS:-http://localhost:3000}
+    volumes:
+      - ./artifacts:/app/artifacts:ro  # exported bundles (pipelines/export_artifacts.py); no bundle -> feeds 503
+      - ./reports:/app/reports:ro
+      - ./configs/policy.yaml:/app/configs/policy.yaml:ro
     ports:
       - "8000:8000"
     depends_on:

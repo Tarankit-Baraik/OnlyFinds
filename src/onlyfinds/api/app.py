@@ -94,7 +94,7 @@ def bundle_path(cfg: Config) -> Path | None:
 
 def create_app(config: Config | None = None, engine: DbEngine | None = None, rec: Engine | None | str = "auto",
                reports: Path = Path("reports"), parser: GeminiParser | None = None) -> FastAPI:
-    config = config or load_config()  # invalid config aborts startup
+    config = config or load_config(os.environ.get("ONLYFINDS_CONFIG", "configs/default.yaml"))  # invalid: abort
     engine = engine or get_engine()
     if rec == "auto":
         path = bundle_path(config)
