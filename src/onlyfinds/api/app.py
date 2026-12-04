@@ -22,7 +22,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlalchemy import Engine as DbEngine
-from sqlalchemy import select, text
+from sqlalchemy import select, text, update
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
@@ -196,16 +196,17 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
                 if body.user_id not in need_engine().personas:  # never persist a bad id: it would lock the session
                     raise HTTPException(404, f"unknown persona {body.user_id}")
                 with db() as s:
-                    row = s.get(SessionRow, body.session_id) or SessionRow(session_id=body.session_id,
-                                                                          created_at=datetime.now(UTC))
-                    row.persona_id = body.user_id
-                    s.merge(row)
-                    try:
-                        s.commit()
-                    except IntegrityError:  # a concurrent request created the row first: keep its persona
-                        s.rollback()
-                        body.user_id = s.get(SessionRow, body.session_id).persona_id
-                st.persona = body.user_id
+                    if s.get(SessionRow, body.session_id) is None:
+                        s.add(SessionRow(session_id=body.session_id, created_at=datetime.now(UTC)))
+                        try:
+                            s.commit()
+                        except IntegrityError:  # a concurrent request created the row first
+                            s.rollback()
+                    # first binding wins, atomically: concurrent requests with other personas get the winner's
+                    s.execute(update(SessionRow).where(SessionRow.session_id == body.session_id,
+                                                       SessionRow.persona_id.is_(None)).values(persona_id=body.user_id))
+                    s.commit()
+                    st.persona = s.get(SessionRow, body.session_id).persona_id
         return feed(st.persona if st else body.user_id, st, body.k, spec)
 
     @router.post("/preferences/parse")

@@ -136,3 +136,19 @@ def test_concurrent_session_binding_keeps_first_persona(engine, toy_cfg, db, mon
     monkeypatch.setattr(app_module, "Session", type("RacingSession", (Session,), {"commit": commit}))
     r = c.post("/api/v1/feed", json={"session_id": "r1", "user_id": "p00"})
     assert r.status_code == 200 and r.json()["user_id"] == "p01"
+
+
+def test_binding_never_overwrites_a_persona_already_in_the_db(engine, toy_cfg, db):
+    from sqlalchemy.orm import Session
+
+    from onlyfinds.db import SessionRow
+
+    c = TestClient(create_app(toy_cfg, db, rec=engine))
+    item = ids(c.get("/api/v1/feed", params={"user_id": "p00"}).json())[0]
+    c.post("/api/v1/events", json={"session_id": "w1", "type": "hide", "item_id": item})  # cached, no persona yet
+    with Session(db) as other:  # a concurrent request binds w1 to p01 in the DB
+        other.add(SessionRow(session_id="w1", persona_id="p01", created_at=datetime.now(UTC)))
+        other.commit()
+    assert c.post("/api/v1/feed", json={"session_id": "w1", "user_id": "p00"}).json()["user_id"] == "p01"
+    with Session(db) as s:
+        assert s.get(SessionRow, "w1").persona_id == "p01"
