@@ -130,6 +130,7 @@ def schema_hash(path: Path) -> str:
 
 def run(cfg: Config, raw: Path, out: Path) -> dict:
     """Full pipeline: build, splits, manifest.json. Returns the manifest."""
+    (out / "manifest.json").unlink(missing_ok=True)  # interrupted build: no stale manifest over new data
     build_stats = build(cfg, raw, out)
     splits = make_splits(cfg, out)
     files = [*raw_files(cfg, raw),
