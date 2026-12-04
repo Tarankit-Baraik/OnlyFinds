@@ -28,7 +28,7 @@ near-duplicate removal (cosine > 0.95). Lambda and category cap chosen on W2 by 
 
 ## Preference parser
 Gemini (model from `GEMINI_MODEL`) fills a JSON schema; replies are validated strictly; statuses cover every failure.
-A regex/lexicon rule parser is the baseline. Labels in `tests/evaluation/pref_set.jsonl` are drafts until reviewed.
+A regex/lexicon rule parser is the baseline. Labels in `tests/evaluation/pref_set.jsonl` are reviewed by the user (2026-12-05).
 
 ## Intended use and limits
 Research/portfolio demonstration of offline recommender evaluation. Not tested online; replay metrics only credit

@@ -71,27 +71,29 @@ Tests: `pytest -q` -> 108 passed, 1 skipped (live Gemini test, opt-in).
 ## 6. What is left
 
 ### 6.1 Needs the user
-1. **Review the preference labels** in `tests/evaluation/pref_set.jsonl` (77 rows, all `"reviewed": false`; drafted by
-   the agent). Steps: fix each `expected` block, set `"reviewed": true`, then re-run
-   `.venv/Scripts/python scripts/eval_prefs.py` and `--config configs/electronics.yaml` (uses cache; few or no calls),
-   then `scripts/make_results_md.py`, commit, push. Same for `tests/evaluation/pref_relevance.jsonl` (35 rows,
-   `title_any` keyword labels): fix, set `"reviewed": true`, re-run `scripts/eval_pref_blend.py` (both configs).
+1. **Preference labels**: reviewed by the user 2026-12-05 (`pref_set.jsonl` 77/77, `pref_relevance.jsonl` 35/35,
+   flags only, no label edits); eval_prefs and eval_pref_blend re-run for both categories.
 2. **Deploy the demo to Vercel**: import repo, Root Directory `apps/web`, env `NEXT_PUBLIC_DEMO=1`, deploy.
    Never put secrets in `NEXT_PUBLIC_*`.
 
 ### 6.2 Optional improvements (agent can do; each needs the user's OK)
 1. **Preference relevance** (done 2026-11-29): `scripts/eval_pref_blend.py` sweeps `pref_blend_w` on W2 (engine moved
    to W2 start, 1000 queries, Gemini parses from cache). Pre-set rule (max intent-match@20 within 5% NDCG@20 loss vs
-   w=0) kept 0.3 for both categories; higher weights pull intent hard but cost 13-20% NDCG. Reports
+   w=0) kept 0.3 for both categories (again with reviewed labels, 2026-12-05); higher weights pull intent hard but
+   cost 13-20% NDCG. Reports
    `reports/*/pref_blend_W2.json`, table in RESULTS.md. Config unchanged, so bundles were not re-exported.
-2. **Brand aliases** ("Sony" vs store "PlayStation"): `shortcut:` in `preferences/apply.py::brand_hits`. Skipped: no
-   evidence users rely on parent brands.
+2. **Brand matching** (done 2026-12-05): `brand_hits` matches whole words (no "bose" -> "Bosenay", "xbox" ->
+   "FOXBOX"), keeps symbol brands ("PWR+", "Mount-It!"), ignores blank brands, and maps same-company store names
+   (Sony <-> PlayStation, Microsoft <-> Xbox; VG splits them ~1037/756 and ~896/300 items).
 3. **Electronics web demo** (done): `export_demo.py --config` writes `public/demo/{category}/`; header switch
    (localStorage, demo mode only). Live mode serves whichever bundle the API loaded.
 4. **eslint 9** is out of support (npm warning in CI). Checked 2026-11-29: eslint 10 runs, but
    `eslint-config-next` 16.4.6 plugins (import, jsx-a11y, react) cap peers at eslint 9, so the bump waits.
-5. **Re-run with GPU** (only if retraining): `pipelines/train_retrieval.py` now uses CUDA automatically; retraining
-   changes artifacts, so then re-run P3-P7 for that category (W3 needs `--force`, logged).
+5. **Re-run with GPU**: declined 2026-12-05. Nothing needs retraining; a retrain changes every artifact and spends
+   W3 a second time (`--force`, logged). `train_retrieval.py` uses CUDA automatically if a retrain is ever needed.
+6. **Audit follow-ups (2026-12-05, not done)**: build_dataset overwrites parquet before the manifest, so an interrupted
+   build leaves new data under the old manifest hash; concurrent first requests for a new session (or the same parse
+   text) can hit a primary-key race (IntegrityError -> 500); `rules.py` brand regex still uses `` (misses "PWR+").
 
 ## 7. How to re-run a category end to end (reference)
 
