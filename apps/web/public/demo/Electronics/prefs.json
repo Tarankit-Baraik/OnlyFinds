@@ -36,7 +36,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "65b50629e9ad4a30ac3098426f0995db",
+   "request_id": "9fccb3c807414184b8183c10b81f006d",
    "user_id": "p00",
    "items": [
     {
@@ -162,11 +162,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 7237.77,
-    "retrieve": 18.93,
-    "features": 1.26,
-    "rank": 0.24,
-    "rerank": 2.63
+    "preferences": 5905.66,
+    "retrieve": 18.44,
+    "features": 0.97,
+    "rank": 0.23,
+    "rerank": 27.06
    }
   }
  },
@@ -203,7 +203,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "86e58ff340184ed7873f5c8a1b7f72cd",
+   "request_id": "a144adf3d9974651bd2df1a2bbdc4d03",
    "user_id": "p00",
    "items": [
     {
@@ -330,11 +330,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 27.73,
-    "retrieve": 19.5,
-    "features": 1.0,
-    "rank": 0.2,
-    "rerank": 0.92
+    "preferences": 26.4,
+    "retrieve": 20.22,
+    "features": 1.21,
+    "rank": 0.26,
+    "rerank": 0.93
    }
   }
  },
@@ -375,7 +375,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "cffb20bc876d4322b55a4ac7bb975c26",
+   "request_id": "746a9cd7bc9340f1b1143f5bb0c621dd",
    "user_id": "p00",
    "items": [
     {
@@ -498,11 +498,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 29.28,
-    "retrieve": 21.22,
-    "features": 1.34,
-    "rank": 0.3,
-    "rerank": 3.65
+    "preferences": 30.1,
+    "retrieve": 19.44,
+    "features": 1.4,
+    "rank": 0.52,
+    "rerank": 26.5
    }
   }
  },
@@ -538,7 +538,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "87947dbbed764e6a95a0f109633e17e4",
+   "request_id": "fca0e9801dd94f18b551943fccbe54b0",
    "user_id": "p00",
    "items": [
     {
@@ -661,11 +661,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 28.3,
-    "retrieve": 21.21,
+    "preferences": 26.08,
+    "retrieve": 19.78,
     "features": 1.34,
-    "rank": 0.29,
-    "rerank": 1.19
+    "rank": 0.31,
+    "rerank": 25.62
    }
   }
  },
@@ -697,7 +697,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "0febd3de1f3c45b0873c729544e611d1",
+   "request_id": "711cfb3800eb4d87b3127944685dcd68",
    "user_id": "p00",
    "items": [
     {
@@ -823,11 +823,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 31.44,
-    "retrieve": 21.26,
-    "features": 1.41,
-    "rank": 0.22,
-    "rerank": 1.31
+    "preferences": 30.23,
+    "retrieve": 22.05,
+    "features": 1.27,
+    "rank": 0.18,
+    "rerank": 0.84
    }
   }
  },
@@ -864,7 +864,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "95f246c9952341b6a597a1e39006d698",
+   "request_id": "3f909b1ffa6b45798fdcb38899be01dd",
    "user_id": "p00",
    "items": [
     {
@@ -986,11 +986,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 32.04,
-    "retrieve": 21.47,
-    "features": 1.38,
-    "rank": 0.4,
-    "rerank": 3.51
+    "preferences": 28.97,
+    "retrieve": 20.76,
+    "features": 1.24,
+    "rank": 0.31,
+    "rerank": 24.36
    }
   }
  },
@@ -1030,7 +1030,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "2f5da32dca774da797c55160de8e0b86",
+   "request_id": "b4633b8673ed40589ead81372afad57f",
    "user_id": "p00",
    "items": [
     {
@@ -1152,11 +1152,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 25.42,
-    "retrieve": 21.9,
-    "features": 1.36,
-    "rank": 0.44,
-    "rerank": 3.33
+    "preferences": 23.93,
+    "retrieve": 20.79,
+    "features": 1.61,
+    "rank": 0.41,
+    "rerank": 25.93
    }
   }
  },
@@ -1196,7 +1196,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "055c1aefc04d4530bfa2cc5f391cb5b5",
+   "request_id": "3e879394ba7c436f8e041e34f3880883",
    "user_id": "p00",
    "items": [
     {
@@ -1322,11 +1322,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 32.74,
-    "retrieve": 21.32,
-    "features": 1.49,
-    "rank": 0.27,
-    "rerank": 1.06
+    "preferences": 31.65,
+    "retrieve": 20.25,
+    "features": 1.45,
+    "rank": 0.34,
+    "rerank": 25.89
    }
   }
  },
@@ -1361,7 +1361,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "7f4c90816ce147adbc08c5e41e2b336b",
+   "request_id": "8dcde2822d6542d2962e8a9665796d17",
    "user_id": "p00",
    "items": [
     {
@@ -1476,7 +1476,7 @@
    "preferences_status": "ok",
    "preferences": {
     "excluded_by": {
-     "brands_exclude": 509
+     "brands_exclude": 508
     },
     "intent_categories": [
      "Tablet Keyboards, Stands, & Styluses"
@@ -1485,11 +1485,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 258.4,
-    "retrieve": 18.31,
-    "features": 1.0,
-    "rank": 0.21,
-    "rerank": 6.68
+    "preferences": 206.11,
+    "retrieve": 17.2,
+    "features": 1.05,
+    "rank": 0.28,
+    "rerank": 24.62
    }
   }
  },
@@ -1523,7 +1523,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "5b12bbdb1e3242f4a0d5a679cf4b60f9",
+   "request_id": "2733e90d3ec54cedafaeea50a9659bcb",
    "user_id": "p00",
    "items": [
     {
@@ -1647,11 +1647,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 293.74,
-    "retrieve": 19.5,
-    "features": 1.13,
-    "rank": 0.15,
-    "rerank": 0.67
+    "preferences": 196.13,
+    "retrieve": 18.14,
+    "features": 1.16,
+    "rank": 0.13,
+    "rerank": 0.49
    }
   }
  },
@@ -1691,7 +1691,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "e444cb08a50449f181671339ba50abb6",
+   "request_id": "46ab142c00d2474e9d08840816c2b381",
    "user_id": "p00",
    "items": [
     {
@@ -1814,11 +1814,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 24.18,
-    "retrieve": 19.54,
-    "features": 1.21,
-    "rank": 0.32,
-    "rerank": 3.31
+    "preferences": 23.73,
+    "retrieve": 20.67,
+    "features": 1.28,
+    "rank": 0.31,
+    "rerank": 22.65
    }
   }
  },
@@ -1853,7 +1853,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "d332fdf1f4dd4c32baa36e790ba43db1",
+   "request_id": "b405acedaaa94fbbb07440c3fb472fac",
    "user_id": "p00",
    "items": [
     {
@@ -1975,11 +1975,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 21.09,
-    "retrieve": 20.79,
-    "features": 1.25,
-    "rank": 0.33,
-    "rerank": 2.91
+    "preferences": 22.05,
+    "retrieve": 19.66,
+    "features": 1.32,
+    "rank": 0.32,
+    "rerank": 27.44
    }
   }
  }

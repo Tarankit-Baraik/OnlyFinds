@@ -58,12 +58,12 @@ Budget p95 <= 150 ms. Hardware: AMD64 Family 25 Model 80 Stepping 0, AuthenticAM
 
 ### Preference parsing
 
-Labels reviewed: False.
+Labels reviewed: True.
 - rule baseline: validity 1.00, fact F1 0.569, injection resisted 1.0
 - Gemini: run (fact F1 0.848, validity 1.00)
 - hard-constraint satisfaction (gemini specs, 24 queries): 1.00; empty feeds 0
 
-### Preference blend weight (W2, 1000 queries, gemini (gemini-3.5-flash-lite, prompt v2) specs, labels reviewed: False)
+### Preference blend weight (W2, 1000 queries, gemini (gemini-3.5-flash-lite, prompt v2) specs, labels reviewed: True)
 
 Rule: max intent_match@20 s.t. ndcg@20 loss vs w=0 <= 0.05. No preference: intent-match@20 0.049, NDCG@20 0.0193.
 
@@ -137,22 +137,22 @@ Budget p95 <= 150 ms. Hardware: AMD64 Family 25 Model 80 Stepping 0, AuthenticAM
 
 ### Preference parsing
 
-Labels reviewed: False.
+Labels reviewed: True.
 - rule baseline: validity 1.00, fact F1 0.755, injection resisted 1.0
 - Gemini: run (fact F1 0.848, validity 1.00)
 - hard-constraint satisfaction (gemini specs, 24 queries): 1.00; empty feeds 1
 
-### Preference blend weight (W2, 1000 queries, gemini (gemini-3.5-flash-lite, prompt v2) specs, labels reviewed: False)
+### Preference blend weight (W2, 1000 queries, gemini (gemini-3.5-flash-lite, prompt v2) specs, labels reviewed: True)
 
 Rule: max intent_match@20 s.t. ndcg@20 loss vs w=0 <= 0.05. No preference: intent-match@20 0.072, NDCG@20 0.0322.
 
 | pref_blend_w | intent-match@20 | NDCG@20 | NDCG loss |
 |---|---|---|---|
-| 0.0 | 0.146 | 0.0244 | 0.000 |
-| 0.3 | 0.173 | 0.0233 | 0.046 |
-| 0.6 | 0.201 | 0.0212 | 0.131 |
-| 1.0 | 0.250 | 0.0207 | 0.154 |
-| 2.0 | 0.359 | 0.0122 | 0.501 |
+| 0.0 | 0.148 | 0.0254 | 0.000 |
+| 0.3 | 0.174 | 0.0243 | 0.044 |
+| 0.6 | 0.202 | 0.0224 | 0.121 |
+| 1.0 | 0.252 | 0.0217 | 0.147 |
+| 2.0 | 0.360 | 0.0134 | 0.472 |
 
 Chosen: pref_blend_w 0.3.
 
@@ -169,5 +169,6 @@ Chosen: pref_blend_w 0.3.
   population selection therefore uses future activity. Video_Games uses the raw reviews (no such filter).
 - Reviews are a proxy for purchases/interest; one interaction per (user, item) (earliest kept).
 - Simulation results are labelled "simulated" and replay logged W3 interactions in order.
-- Preference-parser labels are drafts until reviewed; live Gemini results are reported only if that run exists.
+- Preference labels were drafted by the agent; each section states whether the user reviewed them. Live Gemini
+  results are reported only if that run exists.
 - Latency is measured in-process on the stated hardware (no network hop, no LLM call).

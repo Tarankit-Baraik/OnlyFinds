@@ -18,7 +18,8 @@ LIMITATIONS = """## Limitations
   population selection therefore uses future activity. Video_Games uses the raw reviews (no such filter).
 - Reviews are a proxy for purchases/interest; one interaction per (user, item) (earliest kept).
 - Simulation results are labelled "simulated" and replay logged W3 interactions in order.
-- Preference-parser labels are drafts until reviewed; live Gemini results are reported only if that run exists.
+- Preference labels were drafted by the agent; each section states whether the user reviewed them. Live Gemini
+  results are reported only if that run exists.
 - Latency is measured in-process on the stated hardware (no network hop, no LLM call).
 """
 

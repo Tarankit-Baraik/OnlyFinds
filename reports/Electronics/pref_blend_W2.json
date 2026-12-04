@@ -1,7 +1,7 @@
 {
   "window": "W2",
   "queries": 1000,
-  "labels_reviewed": false,
+  "labels_reviewed": true,
   "parser": "gemini (gemini-3.5-flash-lite, prompt v2)",
   "rule": "max intent_match@20 s.t. ndcg@20 loss vs w=0 <= 0.05",
   "sentences_used": [
@@ -88,7 +88,7 @@
     "config_hash": "7bed586c02ae2ec9",
     "bundle": "7bed586c-c4e96362",
     "data_manifest_hash": "c4e96362e9a31898",
-    "git_commit": "fc26b08cdb3036fb37f541460485fc49b7bec17e-dirty",
+    "git_commit": "fcd48df05a4d9f6c487ef2a5500d2a05bc21e63b-dirty",
     "seed": 42
   }
 }

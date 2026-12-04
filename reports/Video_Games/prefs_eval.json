@@ -1,5 +1,5 @@
 {
-  "labels_reviewed": false,
+  "labels_reviewed": true,
   "rule_baseline": {
     "n": 62,
     "validity_rate": 1.0,
@@ -110,7 +110,7 @@
   "provenance": {
     "config_hash": "cef13a671f3ea15e",
     "bundle": "cef13a67-6bb0eeff",
-    "git_commit": "2425e5047257011e5cae68ba0ff2b6a9f1b28e5e-dirty",
+    "git_commit": "fcd48df05a4d9f6c487ef2a5500d2a05bc21e63b-dirty",
     "model": "gemini-3.5-flash-lite",
     "prompt_version": "2"
   }

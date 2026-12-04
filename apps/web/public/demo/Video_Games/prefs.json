@@ -31,7 +31,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "b83ebcc3244c4bd1a473fce5df75dab0",
+   "request_id": "02ce0afd80f44583a7b988b9dc96f6f2",
    "user_id": "p00",
    "items": [
     {
@@ -154,11 +154,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 5925.6,
-    "retrieve": 9.23,
-    "features": 1.22,
-    "rank": 6.07,
-    "rerank": 3.73
+    "preferences": 5791.48,
+    "retrieve": 8.02,
+    "features": 0.93,
+    "rank": 5.86,
+    "rerank": 32.0
    }
   }
  },
@@ -197,7 +197,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "e167c6effd5d475eba0ff2f9cd32b45a",
+   "request_id": "b2f20a68c8e94ae0b8722947dff7d6aa",
    "user_id": "p00",
    "items": [
     {
@@ -319,11 +319,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 22.52,
-    "retrieve": 9.17,
-    "features": 1.16,
-    "rank": 6.2,
-    "rerank": 3.97
+    "preferences": 27.77,
+    "retrieve": 9.26,
+    "features": 1.46,
+    "rank": 6.36,
+    "rerank": 32.46
    }
   }
  },
@@ -358,7 +358,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "aa5420be0b8844a5982873c7e1815239",
+   "request_id": "11e42b86d8d1441d8ae509d40f1e2936",
    "user_id": "p00",
    "items": [
     {
@@ -480,11 +480,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 21.1,
-    "retrieve": 8.06,
-    "features": 1.1,
-    "rank": 6.11,
-    "rerank": 1.47
+    "preferences": 25.21,
+    "retrieve": 8.91,
+    "features": 1.43,
+    "rank": 6.7,
+    "rerank": 32.48
    }
   }
  },
@@ -520,7 +520,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "b71d79c588f548558845b3d23b3f0d18",
+   "request_id": "8b6dfcfe84444a2fa6a20059ba29909d",
    "user_id": "p00",
    "items": [
     {
@@ -635,7 +635,7 @@
    "preferences_status": "ok",
    "preferences": {
     "excluded_by": {
-     "brands_include": 84691
+     "brands_include": 84695
     },
     "intent_categories": [
      "Video & PC Games"
@@ -644,11 +644,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 176.65,
-    "retrieve": 7.97,
-    "features": 1.06,
-    "rank": 6.03,
-    "rerank": 0.83
+    "preferences": 139.33,
+    "retrieve": 7.95,
+    "features": 1.14,
+    "rank": 5.87,
+    "rerank": 0.87
    }
   }
  },
@@ -681,7 +681,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "0b38e0be884a42a3a03161af3a76ff37",
+   "request_id": "9f063aa1971f47e08eade800652565cf",
    "user_id": "p00",
    "items": [
     {
@@ -803,11 +803,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 19.79,
-    "retrieve": 7.85,
-    "features": 0.94,
-    "rank": 6.04,
-    "rerank": 1.45
+    "preferences": 25.51,
+    "retrieve": 8.79,
+    "features": 1.4,
+    "rank": 6.63,
+    "rerank": 1.66
    }
   }
  },
@@ -846,7 +846,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "cfd227d13f6e4ec28280eb9d63115f55",
+   "request_id": "c9cc4ac824aa4888867cfc3f43b3d6d1",
    "user_id": "p00",
    "items": [
     {
@@ -968,11 +968,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 21.87,
-    "retrieve": 8.44,
-    "features": 1.18,
-    "rank": 6.12,
-    "rerank": 2.95
+    "preferences": 25.72,
+    "retrieve": 8.82,
+    "features": 1.4,
+    "rank": 6.46,
+    "rerank": 1.42
    }
   }
  },
@@ -1010,7 +1010,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "ad4d830bdd9f4315a9c59a3aad4cc234",
+   "request_id": "bf198f77e1b8425788f4841f6b575991",
    "user_id": "p00",
    "items": [
     {
@@ -1130,11 +1130,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 19.24,
-    "retrieve": 8.08,
-    "features": 1.0,
-    "rank": 5.99,
-    "rerank": 2.17
+    "preferences": 23.39,
+    "retrieve": 9.56,
+    "features": 1.48,
+    "rank": 6.52,
+    "rerank": 32.14
    }
   }
  },
@@ -1170,7 +1170,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "22558e7be5d14803bce2789834c6238f",
+   "request_id": "cce38e3e29464cc08176e80925961b95",
    "user_id": "p00",
    "items": [
     {
@@ -1192,21 +1192,12 @@
      "score": 0.9612116336342119
     },
     {
-     "item_id": "B077GG9D5D",
-     "title": "DualShock 4 Wireless Controller for PlayStation 4 - Jet Black",
-     "category": "PlayStation 4",
-     "store": "PlayStation",
-     "price": 57.0,
-     "position": 2,
-     "score": 0.9519592592757559
-    },
-    {
      "item_id": "B07V8YSBFG",
      "title": "Roblox Digital Gift Code for 1,200 Robux [Redeem Worldwide - Includes Exclusive Virtual Item] [Online Game Code]",
      "category": "Digital for the Holidays",
      "store": "Roblox",
      "price": 15.0,
-     "position": 3,
+     "position": 2,
      "score": 0.9358534473953695
     },
     {
@@ -1215,7 +1206,7 @@
      "category": "Nintendo Switch",
      "store": "Nintendo",
      "price": 5.99,
-     "position": 4,
+     "position": 3,
      "score": 0.9330044928971416
     },
     {
@@ -1224,7 +1215,7 @@
      "category": "Legacy Systems",
      "store": "FASTSNAIL",
      "price": 19.99,
-     "position": 5,
+     "position": 4,
      "score": 0.9195576847970394
     },
     {
@@ -1233,7 +1224,7 @@
      "category": "Xbox Digital Content",
      "store": "Xbox",
      "price": 9.99,
-     "position": 6,
+     "position": 5,
      "score": 0.9223209042852932
     },
     {
@@ -1242,7 +1233,7 @@
      "category": "Xbox One",
      "store": "Ubisoft",
      "price": 9.91,
-     "position": 7,
+     "position": 6,
      "score": 0.8863074751219077
     },
     {
@@ -1251,7 +1242,7 @@
      "category": "PC",
      "store": "BENGOO",
      "price": 33.99,
-     "position": 8,
+     "position": 7,
      "score": 0.9037046601092369
     },
     {
@@ -1260,7 +1251,7 @@
      "category": "Online Game Services",
      "store": "Xbox",
      "price": 40.0,
-     "position": 9,
+     "position": 8,
      "score": 0.8668335842211582
     },
     {
@@ -1269,7 +1260,7 @@
      "category": "PC",
      "store": "Razer",
      "price": 44.95,
-     "position": 10,
+     "position": 9,
      "score": 0.8438869286006431
     },
     {
@@ -1278,8 +1269,17 @@
      "category": "Legacy Systems",
      "store": "FASTSNAIL",
      "price": 19.99,
-     "position": 11,
+     "position": 10,
      "score": 0.8258343596032777
+    },
+    {
+     "item_id": "B0823F9NB8",
+     "title": "Hori Nintendo Switch D-Pad Controller (L) (Pokemon: Black & Gold Pikachu) By & PowerA Pokemon Joy-Con Comfort Grip for Nintendo Switch - Pikachu, Works with Nintendo Switch Lite - Nintendo Switch",
+     "category": null,
+     "store": "HORI",
+     "price": 37.98,
+     "position": 11,
+     "score": 0.8242887054714987
     }
    ],
    "preferences_status": "ok",
@@ -1287,18 +1287,18 @@
     "excluded_by": {
      "unknown_price": 41350,
      "max_price_usd": 44452,
-     "brands_exclude": 648
+     "brands_exclude": 1122
     },
     "intent_categories": [],
     "text_retrieval": true,
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 148.0,
-    "retrieve": 8.6,
-    "features": 1.05,
-    "rank": 6.2,
-    "rerank": 2.29
+    "preferences": 178.87,
+    "retrieve": 7.35,
+    "features": 1.03,
+    "rank": 6.1,
+    "rerank": 31.06
    }
   }
  },
@@ -1336,7 +1336,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "7cfba30c524d4e64b06d8d17790dc044",
+   "request_id": "2e39c569a99a40c28c8e9f8cf0e865b0",
    "user_id": "p00",
    "items": [
     {
@@ -1458,11 +1458,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 19.02,
-    "retrieve": 7.96,
-    "features": 1.05,
-    "rank": 6.13,
-    "rerank": 1.59
+    "preferences": 24.51,
+    "retrieve": 9.53,
+    "features": 1.4,
+    "rank": 6.58,
+    "rerank": 32.29
    }
   }
  },
@@ -1498,7 +1498,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "bb9e413c17014525a665cd869d7dcd29",
+   "request_id": "9b7e88cb3ab24ba2b88591eb4d56d9af",
    "user_id": "p00",
    "items": [
     {
@@ -1618,11 +1618,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 17.25,
-    "retrieve": 8.42,
-    "features": 1.1,
-    "rank": 6.03,
-    "rerank": 3.99
+    "preferences": 29.1,
+    "retrieve": 9.48,
+    "features": 1.38,
+    "rank": 6.88,
+    "rerank": 31.84
    }
   }
  },
@@ -1653,7 +1653,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "ad48e436457d4b58bd6dce13239df818",
+   "request_id": "40a5de92976e4c2cb1b26f7da54e4384",
    "user_id": "p00",
    "items": [
     {
@@ -1773,11 +1773,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 11.14,
-    "retrieve": 8.09,
-    "features": 1.25,
-    "rank": 5.93,
-    "rerank": 4.33
+    "preferences": 13.09,
+    "retrieve": 9.9,
+    "features": 1.38,
+    "rank": 6.58,
+    "rerank": 32.47
    }
   }
  },
@@ -1816,7 +1816,7 @@
    "parser": "gemini (gemini-3.5-flash-lite)"
   },
   "feed": {
-   "request_id": "03de16a077944fd2993a52b01299f9ed",
+   "request_id": "ff706d1d1ee548979bb8130f5da549b6",
    "user_id": "p00",
    "items": [
     {
@@ -1936,11 +1936,11 @@
     "blend_w": 0.3
    },
    "stage_ms": {
-    "preferences": 20.96,
-    "retrieve": 7.66,
-    "features": 1.03,
-    "rank": 6.12,
-    "rerank": 2.77
+    "preferences": 25.29,
+    "retrieve": 9.09,
+    "features": 1.35,
+    "rank": 6.81,
+    "rerank": 31.76
    }
   }
  }
