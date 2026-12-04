@@ -95,6 +95,12 @@ Tests: `pytest -q` -> 110 passed, 1 skipped (live Gemini test, opt-in).
    pass as the old data); session binding and parse-cache writes survive concurrent inserts (IntegrityError handled,
    events no longer create session rows); `rules.py` shares `brand_pattern` with `brand_hits` and negates whole brand
    names ("not Logitech G"). Rule baseline fact F1 on VG 0.755 -> 0.760.
+   Verified 2026-12-05 against Postgres 16 (`docker compose up`), 20-way bursts on new session ids: 20x same-persona
+   binding, 20x events, 10 bindings + 10 clicks mixed, 4x same new parse text -> all HTTP 200, no tracebacks, one
+   session row per id, all event rows stored, one parse_cache row. Known limit (pre-existing): 20 bindings that
+   mix two personas on one new session end consistent in DB and memory (last writer wins), but 4/20 responses served
+   the losing persona. Fix if needed: bind with `UPDATE sessions SET persona_id=:p WHERE session_id=:s AND persona_id
+   IS NULL`. The web UI binds one persona per session id, so it never hits this.
 
 ## 7. How to re-run a category end to end (reference)
 
