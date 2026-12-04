@@ -73,7 +73,12 @@ def test_parse_rate_limited(client):
     assert codes[:PARSE_LIMIT] == [200] * PARSE_LIMIT and codes[-1] == 429
 
 
-def test_brand_hits_matches_substrings_case_insensitive():
-    names = np.array(["Sony Computer Entertainment", "PlayStation", "SONY", "Nintendo"], dtype=object)
-    assert brand_hits(names, ["sony"]).tolist() == [True, False, True, False]
-    assert brand_hits(names, []).tolist() == [False] * 4
+def test_brand_hits_whole_words_case_insensitive_with_aliases():
+    names = np.array(["Sony Computer Entertainment", "PlayStation", "SONY", "Nintendo", "Bosenay", "ID@Xbox", "FOXBOX"],
+                     dtype=object)
+    assert brand_hits(names, ["sony"]).tolist() == [True, True, True, False, False, False, False]
+    assert brand_hits(names, ["bose"]).tolist() == [False] * 7
+    assert brand_hits(names, ["Microsoft"]).tolist() == [False] * 5 + [True, False]
+    assert brand_hits(names, []).tolist() == brand_hits(names, [" ", ""]).tolist() == [False] * 7
+    assert brand_hits(np.array(["PWR+", "PWR+ Pro", "Mount-It!", "PWRX"], dtype=object),
+                      ["pwr+", "Mount-It!"]).tolist() == [True, True, True, False]

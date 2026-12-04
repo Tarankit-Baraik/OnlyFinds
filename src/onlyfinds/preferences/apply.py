@@ -4,6 +4,7 @@ The LLM never retrieves or ranks; it only produces the spec. Missing price with 
 the item is excluded (counted in the trace).
 """
 
+import re
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -14,6 +15,8 @@ from onlyfinds.preferences.schema import PreferenceSpec
 
 INTENT_MIN_COS = 0.5  # below this an intent maps to no category and stays free text only
 SOFT_BOOST = 0.1
+# Video_Games splits one company over two store names (Sony 1037 / PlayStation 756, Microsoft 896 / Xbox ~300 items)
+BRAND_ALIASES = {"sony": ["playstation"], "playstation": ["sony"], "microsoft": ["xbox"], "xbox": ["microsoft"]}
 
 
 @dataclass
@@ -26,15 +29,17 @@ class Applied:
 
 
 def brand_hits(store_names: np.ndarray, brands: list[str]) -> np.ndarray:
-    """True where the store name contains any brand, case-insensitive ("sony" hits "Sony Computer Entertainment").
+    """True where the store name contains any brand, or a same-company alias, as a whole word, case-insensitive.
 
-    shortcut: no alias table, so "Sony" misses stores named "PlayStation"; add aliases if users rely on parent brands.
+    "sony" hits "Sony Computer Entertainment" and "PlayStation"; "bose" does not hit "Bosenay"; blanks are ignored.
     """
-    lower = np.char.lower(np.asarray(store_names, dtype=str))
-    hit = np.zeros(len(lower), bool)
-    for b in brands:
-        hit |= np.char.find(lower, b.lower()) >= 0
-    return hit
+    names = [b.strip().lower() for b in brands if b.strip()]
+    names += [a for b in names for a in BRAND_ALIASES.get(b, [])]
+    if not names:
+        return np.zeros(len(store_names), bool)
+    # lookarounds, not \b, so brands that start or end with a symbol ("PWR+", "Mount-It!") still match
+    rx = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, names)) + r")(?!\w)", re.IGNORECASE)
+    return np.array([bool(rx.search(s)) for s in np.asarray(store_names, dtype=str)], dtype=bool)
 
 
 def spec_text(spec: PreferenceSpec) -> str:
