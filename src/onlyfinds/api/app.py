@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlalchemy import Engine as DbEngine
 from sqlalchemy import select, text
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
@@ -131,7 +131,7 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
                 st = SessionState(persona=row.persona_id if row else None)
                 for ev in s.scalars(select(EventRow).where(EventRow.session_id == session_id).order_by(EventRow.id)):
                     apply_event(st, ev.type, rec.index.get(ev.item_id) if rec else None)
-            sessions[session_id] = st
+            sessions.setdefault(session_id, st)  # a concurrent rebuild may have stored one first: keep a single state
             while len(sessions) > SESSION_CACHE:
                 sessions.popitem(last=False)
         sessions.move_to_end(session_id)
@@ -200,7 +200,11 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
                                                                           created_at=datetime.now(UTC))
                     row.persona_id = body.user_id
                     s.merge(row)
-                    s.commit()
+                    try:
+                        s.commit()
+                    except IntegrityError:  # a concurrent request created the row first: keep its persona
+                        s.rollback()
+                        body.user_id = s.get(SessionRow, body.session_id).persona_id
                 st.persona = body.user_id
         return feed(st.persona if st else body.user_id, st, body.k, spec)
 
@@ -225,8 +229,6 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
         idx = item_idx(body.item_id)
         st = session(body.session_id)
         with db() as s:
-            if s.get(SessionRow, body.session_id) is None:
-                s.add(SessionRow(session_id=body.session_id, created_at=datetime.now(UTC)))
             s.add(EventRow(session_id=body.session_id, type=body.type, item_id=body.item_id,
                            created_at=datetime.now(UTC)))
             s.commit()

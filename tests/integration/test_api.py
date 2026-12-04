@@ -1,4 +1,5 @@
 import shutil
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -114,3 +115,24 @@ def test_session_cache_evicts_and_rebuilds_from_db(engine, toy_cfg, db, monkeypa
     c.post("/api/v1/events", json={"session_id": "a1", "type": "hide", "item_id": item})
     c.post("/api/v1/feed", json={"session_id": "b1", "user_id": "p04"})  # evicts a1 from the cache
     assert item not in ids(c.post("/api/v1/feed", json={"session_id": "a1"}).json())
+
+
+def test_concurrent_session_binding_keeps_first_persona(engine, toy_cfg, db, monkeypatch):
+    from sqlalchemy.exc import IntegrityError
+    from sqlalchemy.orm import Session
+
+    import onlyfinds.api.app as app_module
+    from onlyfinds.db import SessionRow
+
+    def commit(self):  # another request binds the same new session between our read and our write
+        if any(isinstance(o, SessionRow) for o in self.new):
+            with Session(db) as other:
+                other.add(SessionRow(session_id="r1", persona_id="p01", created_at=datetime.now(UTC)))
+                other.commit()
+            raise IntegrityError("INSERT INTO sessions", {}, Exception("duplicate key"))
+        return Session.commit(self)
+
+    c = TestClient(create_app(toy_cfg, db, rec=engine))
+    monkeypatch.setattr(app_module, "Session", type("RacingSession", (Session,), {"commit": commit}))
+    r = c.post("/api/v1/feed", json={"session_id": "r1", "user_id": "p00"})
+    assert r.status_code == 200 and r.json()["user_id"] == "p01"

@@ -16,6 +16,7 @@ from datetime import date
 
 from pydantic import ValidationError
 from sqlalchemy import Engine, String, Text, func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from onlyfinds.config import Config
@@ -139,7 +140,10 @@ class GeminiParser:
                 return done("schema_invalid", detail=f"model reply failed strict validation: {e.error_count()} errors")
             with Session(self.db) as s:
                 s.merge(ParseCacheRow(key=key, spec_json=spec.model_dump_json()))
-                s.commit()
+                try:
+                    s.commit()
+                except IntegrityError:  # a concurrent parse of the same text cached it first; same key, same input
+                    s.rollback()
             return done("ok", spec)
         return done("upstream_error", detail="retries exhausted")
 
