@@ -28,6 +28,11 @@ class Applied:
     intent_cats: list[str] = field(default_factory=list)
 
 
+def brand_pattern(names: list[str]) -> str:
+    """Regex for any name as a whole word; lookarounds, not \\b, so "PWR+" and "Mount-It!" still match."""
+    return r"(?<!\w)(?:" + "|".join(map(re.escape, names)) + r")(?!\w)"
+
+
 def brand_hits(store_names: np.ndarray, brands: list[str]) -> np.ndarray:
     """True where the store name contains any brand, or a same-company alias, as a whole word, case-insensitive.
 
@@ -37,8 +42,7 @@ def brand_hits(store_names: np.ndarray, brands: list[str]) -> np.ndarray:
     names += [a for b in names for a in BRAND_ALIASES.get(b, [])]
     if not names:
         return np.zeros(len(store_names), bool)
-    # lookarounds, not \b, so brands that start or end with a symbol ("PWR+", "Mount-It!") still match
-    rx = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, names)) + r")(?!\w)", re.IGNORECASE)
+    rx = re.compile(brand_pattern(names), re.IGNORECASE)
     return np.array([bool(rx.search(s)) for s in np.asarray(store_names, dtype=str)], dtype=bool)
 
 

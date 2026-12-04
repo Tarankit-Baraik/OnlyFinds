@@ -138,7 +138,7 @@ Budget p95 <= 150 ms. Hardware: AMD64 Family 25 Model 80 Stepping 0, AuthenticAM
 ### Preference parsing
 
 Labels reviewed: True.
-- rule baseline: validity 1.00, fact F1 0.755, injection resisted 1.0
+- rule baseline: validity 1.00, fact F1 0.760, injection resisted 1.0
 - Gemini: run (fact F1 0.848, validity 1.00)
 - hard-constraint satisfaction (gemini specs, 24 queries): 1.00; empty feeds 1
 

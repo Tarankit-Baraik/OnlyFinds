@@ -156,3 +156,20 @@ def test_rule_baseline():
     s = rule_parse("Cheap bluetooth headphones under $80, not Sony, at least 4 stars", ["Sony", "Anker"])
     assert s.hard.max_price_usd == 80 and s.hard.brands_exclude == ["Sony"] and s.hard.min_avg_rating == 4
     assert s.price_preference == "low" and {a.aspect for a in s.desired_attributes} == {"wireless"}
+    s = rule_parse("A PWR+ charger, not Logitech G", ["PWR+", "Logitech G", "Sony"])
+    assert s.hard.brands_include == ["PWR+"] and s.hard.brands_exclude == ["Logitech G"]
+
+
+def test_cache_write_race_still_returns_ok(toy_cfg, tmp_path, monkeypatch):
+    from sqlalchemy.exc import IntegrityError
+    from sqlalchemy.orm import Session
+
+    import onlyfinds.preferences.gemini_client as gc
+
+    def commit(self):  # another request inserted the same cache key between our read and our write
+        if any(isinstance(o, gc.ParseCacheRow) for o in self.new):
+            raise IntegrityError("INSERT INTO parse_cache", {}, Exception("duplicate key"))
+        return Session.commit(self)
+
+    monkeypatch.setattr(gc, "Session", type("RacingSession", (Session,), {"commit": commit}))
+    assert parser(toy_cfg, [Resp(json.dumps(GOOD))], tmp_path).parse("wireless earbuds").status == "ok"
