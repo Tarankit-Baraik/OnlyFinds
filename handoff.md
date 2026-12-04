@@ -66,7 +66,7 @@ Window column is `win` (DuckDB reserves `window`).
 | P8 web + demo | done (both) | `apps/web`, `apps/web/public/demo/{category}/*.json` (real Gemini parses), header category switch |
 | P9 docs + review | done | README, `docs/*`, audit fixes, clean-clone test pass |
 
-Tests: `pytest -q` -> 108 passed, 1 skipped (live Gemini test, opt-in).
+Tests: `pytest -q` -> 110 passed, 1 skipped (live Gemini test, opt-in).
 
 ## 6. What is left
 
@@ -91,9 +91,10 @@ Tests: `pytest -q` -> 108 passed, 1 skipped (live Gemini test, opt-in).
    `eslint-config-next` 16.4.6 plugins (import, jsx-a11y, react) cap peers at eslint 9, so the bump waits.
 5. **Re-run with GPU**: declined 2026-12-05. Nothing needs retraining; a retrain changes every artifact and spends
    W3 a second time (`--force`, logged). `train_retrieval.py` uses CUDA automatically if a retrain is ever needed.
-6. **Audit follow-ups (2026-12-05, not done)**: build_dataset overwrites parquet before the manifest, so an interrupted
-   build leaves new data under the old manifest hash; concurrent first requests for a new session (or the same parse
-   text) can hit a primary-key race (IntegrityError -> 500); `rules.py` brand regex still uses `` (misses "PWR+").
+6. **Audit follow-ups** (done 2026-12-05): build_dataset deletes the old manifest first (an interrupted build cannot
+   pass as the old data); session binding and parse-cache writes survive concurrent inserts (IntegrityError handled,
+   events no longer create session rows); `rules.py` shares `brand_pattern` with `brand_hits` and negates whole brand
+   names ("not Logitech G"). Rule baseline fact F1 on VG 0.755 -> 0.760.
 
 ## 7. How to re-run a category end to end (reference)
 
