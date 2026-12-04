@@ -66,7 +66,7 @@ Window column is `win` (DuckDB reserves `window`).
 | P8 web + demo | done (both) | `apps/web`, `apps/web/public/demo/{category}/*.json` (real Gemini parses), header category switch |
 | P9 docs + review | done | README, `docs/*`, audit fixes, clean-clone test pass |
 
-Tests: `pytest -q` -> 110 passed, 1 skipped (live Gemini test, opt-in).
+Tests: `pytest -q` -> 111 passed, 1 skipped (live Gemini test, opt-in).
 
 ## 6. What is left
 
@@ -97,10 +97,9 @@ Tests: `pytest -q` -> 110 passed, 1 skipped (live Gemini test, opt-in).
    names ("not Logitech G"). Rule baseline fact F1 on VG 0.755 -> 0.760.
    Verified 2026-12-05 against Postgres 16 (`docker compose up`), 20-way bursts on new session ids: 20x same-persona
    binding, 20x events, 10 bindings + 10 clicks mixed, 4x same new parse text -> all HTTP 200, no tracebacks, one
-   session row per id, all event rows stored, one parse_cache row. Known limit (pre-existing): 20 bindings that
-   mix two personas on one new session end consistent in DB and memory (last writer wins), but 4/20 responses served
-   the losing persona. Fix if needed: bind with `UPDATE sessions SET persona_id=:p WHERE session_id=:s AND persona_id
-   IS NULL`. The web UI binds one persona per session id, so it never hits this.
+   session row per id, all event rows stored, one parse_cache row. Persona binding is now atomic
+   (`UPDATE sessions SET persona_id WHERE persona_id IS NULL`): 20 bindings mixing two personas on one new session
+   all got the first persona (was 4/20 served the losing persona).
 
 ## 7. How to re-run a category end to end (reference)
 
