@@ -1,45 +1,38 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
-import { DEMO } from "@/lib/api";
-import { CategorySwitch } from "./components";
+import { Providers } from "./providers";
+import { SiteFooter, SiteHeader, ThemeToggle } from "./shell";
+
+// self-hosted at build time by next/font: no font requests at runtime
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const display = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-display" });
 
 export const metadata: Metadata = {
-  title: "OnlyFinds",
+  title: { default: "OnlyFinds", template: "%s · OnlyFinds" },
   description: "Multi-stage product recommender, offline-evaluated on Amazon Reviews 2023",
 };
 
-const NAV = [
-  ["/feed", "Feed"],
-  ["/preferences", "Preferences"],
-  ["/evaluation", "Evaluation"],
-  ["/simulation", "Simulation"],
-  ["/about", "About"],
-] as const;
+// applies the stored theme before first paint (Next's documented pattern); light is the default
+const THEME = `(function(){try{var t=localStorage.getItem("onlyfinds.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
-        <header className="border-b border-neutral-300 dark:border-neutral-700">
-          <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 p-4" aria-label="Main">
-            <Link href="/" className="font-bold">
-              OnlyFinds
-            </Link>
-            {NAV.map(([href, label]) => (
-              <Link key={href} href={href} className="hover:underline">
-                {label}
-              </Link>
-            ))}
-            {DEMO && (
-              <span className="ml-auto flex items-center gap-3">
-                <CategorySwitch />
-                <span className="rounded bg-amber-200 px-2 py-0.5 text-sm text-amber-900">Demo: static data</span>
-              </span>
-            )}
-          </nav>
-        </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 p-4">{children}</main>
+    // suppressHydrationWarning covers only <html>'s own attributes, which the theme script may change before hydration
+    <html lang="en" data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning className={`${inter.variable} ${display.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME }} />
+      </head>
+      <body className="flex min-h-dvh flex-col font-sans antialiased">
+        <a href="#main" className="sr-only z-50 rounded-full bg-ink px-4 py-2 text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+          Skip to content
+        </a>
+        <Providers>
+          <SiteHeader />
+          <main id="main" className="flex-1">{children}</main>
+          <SiteFooter />
+          <ThemeToggle />
+        </Providers>
       </body>
     </html>
   );

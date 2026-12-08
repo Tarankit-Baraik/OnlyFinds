@@ -63,7 +63,7 @@ class ParseBody(BaseModel):
 class EventBody(BaseModel):
     model_config = ConfigDict(extra="forbid")
     session_id: str = Field(pattern=SESSION_RE)
-    type: Literal["view", "click", "like", "hide", "dislike"]
+    type: Literal["view", "click", "like", "unlike", "hide", "dislike"]
     item_id: str = Field(min_length=1, max_length=32)
 
 
@@ -75,15 +75,28 @@ class SessionState:
 
 
 def evaluation_summary(folder: Path) -> dict:
-    """Per-report NDCG@20/Recall@20 from reports/{category}/*_W{2,3}.json, plus the simulation report."""
+    """Per-report metrics from reports/{category}/*_W{2,3}.json, plus the retrieval, latency, test-run and simulation
+    reports. Fixed file names only: nothing from the request selects a path."""
+
+    def read(name: str):
+        f = folder / name
+        return json.loads(f.read_text()) if f.exists() else None
+
     rows = []
     for f in sorted(folder.glob("*_W[23].json")):
         r = json.loads(f.read_text())
         if "metrics" in r:
+            m, b = r["metrics"], r.get("beyond_accuracy", {})
             rows.append({"name": r["name"], "window": r["window"], "n_users": r["n_users"],
-                         "ndcg20": r["metrics"]["ndcg@20"]["mean"], "recall20": r["metrics"]["recall@20"]["mean"]})
-    sim = folder / "simulation.json"
-    return {"reports": rows, "simulation": json.loads(sim.read_text()) if sim.exists() else None}
+                         "ndcg20": m["ndcg@20"]["mean"], "recall20": m["recall@20"]["mean"],
+                         "ndcg20_ci": m["ndcg@20"].get("ci95"), "recall20_ci": m["recall@20"].get("ci95"),
+                         "coverage20": b.get("coverage@20"), "novelty20": b.get("novelty@20"),
+                         "ild20": b.get("ild@20")})
+    ret = read("retrieval_W2.json")
+    retrieval = None if ret is None else {k: ret[k] for k in ("window", "n_users", "N_candidates", "quotas")} | {
+        "recall": {s: {k: v["mean"] for k, v in r.items()} for s, r in ret["recall"].items()}}
+    return {"reports": rows, "retrieval": retrieval, "latency": read("latency.json"),
+            "test_runs": read("test_runs.json"), "simulation": read("simulation.json")}
 
 
 def bundle_path(cfg: Config) -> Path | None:
@@ -93,15 +106,24 @@ def bundle_path(cfg: Config) -> Path | None:
     return latest.parent / latest.read_text().strip() if latest.exists() else None
 
 
+def load_images(cfg: Config) -> dict[str, str]:
+    """Display-only photo URLs (scripts/export_images.py); never used for ranking, so not part of the bundle."""
+    path = Path("artifacts") / cfg.category / "images.json"
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
 def create_app(config: Config | None = None, engine: DbEngine | None = None, rec: Engine | None | str = "auto",
-               reports: Path = Path("reports"), parser: GeminiParser | None = None) -> FastAPI:
+               reports: Path = Path("reports"), parser: GeminiParser | None = None,
+               images: dict[str, str] | None = None, parse_calls: dict[str, deque] | None = None) -> FastAPI:
     config = config or load_config(os.environ.get("ONLYFINDS_CONFIG", "configs/default.yaml"))  # invalid: abort
     engine = engine or get_engine()
     if rec == "auto":
         path = bundle_path(config)
         rec = Engine(path, config) if path else None  # a tampered bundle raises here: startup fails
     parser = parser or GeminiParser(config, engine)
-    parse_calls: dict[str, deque] = defaultdict(deque)
+    images = load_images(config) if images is None else images
+    catalog: list = []  # [vocab indices by W0 popularity, lowercase titles], built on the first browse
+    parse_calls = defaultdict(deque) if parse_calls is None else parse_calls  # per-IP parse timestamps
     sessions: OrderedDict[str, SessionState] = OrderedDict()
     tables = []  # created lazily so a down DB fails health checks, not startup
     traces: OrderedDict[str, dict] = OrderedDict()
@@ -117,6 +139,10 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
         if idx is None:
             raise HTTPException(404, f"unknown item {item_id}")
         return idx
+
+    def item_out(idx: int) -> dict:
+        eng = need_engine()
+        return eng.item(idx) | {"image": images.get(eng.ds.item_ids[idx])}
 
     def db() -> Session:
         if not tables:
@@ -142,6 +168,8 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
             return
         if kind in ("click", "like") and idx not in st.history:
             st.history.append(idx)
+        elif kind == "unlike" and idx in st.history:  # takes the item back out of the session history
+            st.history.remove(idx)
         elif kind in ("hide", "dislike"):
             st.hidden.add(idx)
 
@@ -164,7 +192,7 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
         while len(traces) > TRACE_CACHE:
             traces.popitem(last=False)
         scores = {a["item"]: a.get("ranker_score") for a in trace["items"]}
-        out = [eng.item(i) | {"position": p, "score": scores.get(eng.ds.item_ids[i])} for p, i in enumerate(items)]
+        out = [item_out(i) | {"position": p, "score": scores.get(eng.ds.item_ids[i])} for p, i in enumerate(items)]
         return {"request_id": request_id, "user_id": persona, "items": out,
                 "preferences_status": "ok" if spec else "none", "preferences": trace["preferences"],
                 "stage_ms": trace["stage_ms"]}
@@ -242,9 +270,24 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
             raise HTTPException(404, f"no trace for request {request_id} (traces are kept for recent requests)")
         return traces[request_id]
 
+    @router.get("/items")
+    def browse(q: str = Query("", max_length=100), limit: int = Query(24, ge=1, le=48),
+               offset: int = Query(0, ge=0, le=10_000)):
+        """Catalogue for a new shopper to start from: vocab items with a title, most popular (W0) first."""
+        eng = need_engine()
+        if not catalog:
+            idx = np.flatnonzero(eng.has_title[: eng.ds.n_vocab])
+            idx = idx[np.argsort(eng.novelty[idx], kind="stable")]  # low novelty = popular
+            catalog[:] = [idx, [eng.meta[i]["title"].lower() for i in idx]]
+        idx, titles = catalog
+        words = q.lower().split()
+        hits = [i for i, t in zip(idx, titles, strict=True) if all(w in t for w in words)] if words else idx
+        return {"items": [item_out(int(i)) for i in hits[offset:offset + limit]], "total": len(hits),
+                "offset": offset, "limit": limit}
+
     @router.get("/items/{item_id}")
     def get_item(item_id: str):
-        return need_engine().item(item_idx(item_id))
+        return item_out(item_idx(item_id))
 
     @router.get("/personas")
     def get_personas():
@@ -285,6 +328,27 @@ def create_app(config: Config | None = None, engine: DbEngine | None = None, rec
 
     app.include_router(router)
     return app
+
+
+def multi_app(configs: list[Config], **kw) -> FastAPI:
+    """One process, several categories: each category's API under /{category}/api/v1."""
+    app = FastAPI(title="OnlyFinds")
+    calls: dict[str, deque] = defaultdict(deque)  # one parse rate limit per client across all categories
+    for cfg in configs:
+        app.mount(f"/{cfg.category}", create_app(cfg, parse_calls=calls, **kw))
+    return app
+
+
+def serve_all() -> FastAPI:
+    """Local factory for every category: `uvicorn onlyfinds.api.app:serve_all --factory` (reads .env).
+
+    ONLYFINDS_CONFIGS lists the configs (comma-separated); default Video_Games and Electronics.
+    """
+    load_env_file()
+    if os.environ.get("ONLYFINDS_BUNDLE"):  # names one bundle; every other category would fail verification
+        raise SystemExit("ONLYFINDS_BUNDLE selects a single bundle: unset it, or use onlyfinds.api.app:serve")
+    paths = os.environ.get("ONLYFINDS_CONFIGS", "configs/default.yaml,configs/electronics.yaml")
+    return multi_app([load_config(p.strip()) for p in paths.split(",")])
 
 
 def serve() -> FastAPI:

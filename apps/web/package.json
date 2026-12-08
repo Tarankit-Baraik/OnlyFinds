@@ -6,9 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tests/*.test.mjs",
+    "mock-api": "node tests/mock-api.mjs"
   },
   "dependencies": {
+    "marked": "18.4.0",
+    "mermaid": "12.4.1",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

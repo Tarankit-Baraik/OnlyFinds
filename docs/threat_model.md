@@ -10,7 +10,9 @@
 | Tampered or mismatched model bundle | sha256 manifest plus schema/feature/config checks at startup; any mismatch aborts. |
 | Malformed or oversized requests | Pydantic models with `extra=forbid` and length/range limits; 16 KB body cap; consistent error bodies without stack traces. |
 | Re-identification of reviewers | API accepts anonymized persona ids only; raw reviewer ids never leave the bundle; demo JSON holds persona ids and public catalog data only. |
-| XSS through product titles | Web app renders text nodes only (React escaping); no raw HTML injection. |
+| XSS through product titles | Web app renders text nodes only (React escaping); no raw HTML injection. Knowledge-base pages are rendered at build time from repo docs with raw HTML escaped. |
+| Third-party image requests | Product photos load from Amazon's image CDN (URLs from the dataset meta) with `referrerPolicy="no-referrer"`; the browser still reveals its IP to that host. Images are optional: a missing or blocked image falls back to a monogram. |
+| Guessable self-chosen session ids | "You" mode ids are typed by the visitor, but the web app sends them with a random per-tab prefix (11 hex characters from `crypto.randomUUID`), so the same name in another tab or browser is a different session. A client calling the API directly can still pick any id: accepted for a demo without accounts; ids are validated (`^[A-Za-z0-9_-]{1,64}$`). |
 | Pickle deserialization of the ranker | Loaded only from the verified bundle written by our own pipeline. |
 | SQL injection | SQLAlchemy ORM for app data; DuckDB paths come from config, not requests. |
 | AI attribution in history | commit-msg hook and CI `check_commits.sh` reject AI co-author trailers. |

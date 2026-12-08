@@ -5,7 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 
-from onlyfinds.api.app import create_app
+from onlyfinds.api.app import PARSE_LIMIT, create_app, multi_app, serve_all
 from onlyfinds.api.engine import Engine
 
 
@@ -152,3 +152,46 @@ def test_binding_never_overwrites_a_persona_already_in_the_db(engine, toy_cfg, d
     assert c.post("/api/v1/feed", json={"session_id": "w1", "user_id": "p00"}).json()["user_id"] == "p01"
     with Session(db) as s:
         assert s.get(SessionRow, "w1").persona_id == "p01"
+
+
+def test_catalogue_browse_images_and_anonymous_session(engine, toy_cfg, db):
+    first = engine.ds.item_ids[0]
+    client = TestClient(create_app(toy_cfg, db, rec=engine, images={first: "https://img.example/x.jpg"}))
+    page = client.get("/api/v1/items", params={"limit": 5}).json()
+    assert len(page["items"]) == 5 and page["total"] <= engine.ds.n_vocab
+    assert all(it["title"] and "image" in it for it in page["items"])
+    word = page["items"][0]["title"].split()[0]
+    hits = client.get("/api/v1/items", params={"q": word.upper(), "limit": 48}).json()["items"]
+    assert hits and all(word.lower() in it["title"].lower() for it in hits)
+    assert client.get("/api/v1/items", params={"limit": 49}).status_code == 422
+    assert client.get(f"/api/v1/items/{first}").json()["image"] == "https://img.example/x.jpg"
+    # a session without a persona starts cold, then follows its own likes
+    cold = ids(client.post("/api/v1/feed", json={"session_id": "me-1", "k": 10}).json())
+    assert len(cold) == 10
+    client.post("/api/v1/events", json={"session_id": "me-1", "type": "like", "item_id": cold[0]})
+    warm = client.post("/api/v1/feed", json={"session_id": "me-1", "k": 10}).json()
+    assert warm["user_id"] is None and cold[0] not in ids(warm)
+    # unlike takes it back out of the history, also after a restart (rebuilt from stored events)
+    r = client.post("/api/v1/events", json={"session_id": "me-1", "type": "unlike", "item_id": cold[0]}).json()
+    assert r["history_len"] == 0
+    fresh = TestClient(create_app(toy_cfg, db, rec=engine, images={}))
+    assert fresh.post("/api/v1/events", json={"session_id": "me-1", "type": "view", "item_id": cold[0]}).json()[
+        "history_len"] == 0
+
+
+def test_multi_app_mounts_each_category(toy_cfg, db):
+    other = toy_cfg.model_copy(update={"category": "Other"})
+    app = TestClient(multi_app([toy_cfg, other], engine=db, rec=None))
+    assert app.get(f"/{toy_cfg.category}/api/v1/health").json()["category"] == toy_cfg.category
+    assert app.get("/Other/api/v1/health").json() == {"status": "ok", "category": "Other", "engine": "unavailable"}
+    # one parse rate limit per client across categories, not one per category
+    for _ in range(PARSE_LIMIT):
+        assert app.post(f"/{toy_cfg.category}/api/v1/preferences/parse", json={"text": "x"}).status_code == 200
+    assert app.post("/Other/api/v1/preferences/parse", json={"text": "x"}).status_code == 429
+
+
+def test_serve_all_refuses_single_bundle_override(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)  # no .env here: the test never loads real keys
+    monkeypatch.setenv("ONLYFINDS_BUNDLE", "some/bundle")
+    with pytest.raises(SystemExit, match="ONLYFINDS_BUNDLE"):
+        serve_all()

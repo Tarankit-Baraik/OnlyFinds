@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -12,6 +11,11 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // keep old links working: the feed page became Discover; About merged into Home and the knowledge base
+  redirects: async () => [
+    { source: "/feed", destination: "/discover", permanent: true },
+    { source: "/about", destination: "/", permanent: true },
+  ],
 };
 
 export default nextConfig;

@@ -9,7 +9,8 @@
    "store": "BENGOO",
    "price": 33.99,
    "position": 0,
-   "score": 0.43528674525281313
+   "score": 0.43528674525281313,
+   "image": "https://m.media-amazon.com/images/I/51KMwYj+TvS._AC_.jpg"
   },
   {
    "item_id": "B094YHB1QK",
@@ -18,7 +19,8 @@
    "store": "PlayStation",
    "price": 74.99,
    "position": 1,
-   "score": 0.1346904333138263
+   "score": 0.1346904333138263,
+   "image": "https://m.media-amazon.com/images/I/41lbExlL2ML.jpg"
   },
   {
    "item_id": "B08LT6PT1X",
@@ -27,7 +29,8 @@
    "store": "Microsoft",
    "price": 144.99,
    "position": 2,
-   "score": 0.12185207669718134
+   "score": 0.12185207669718134,
+   "image": "https://m.media-amazon.com/images/I/41xqtrfjZSL.jpg"
   },
   {
    "item_id": "B077GG9D5D",
@@ -36,7 +39,8 @@
    "store": "PlayStation",
    "price": 57.0,
    "position": 3,
-   "score": 0.09937910782227286
+   "score": 0.09937910782227286,
+   "image": "https://m.media-amazon.com/images/I/41mCozLA9CL.jpg"
   },
   {
    "item_id": "B000N5Z2L4",
@@ -45,7 +49,8 @@
    "store": "Xbox",
    "price": 9.99,
    "position": 4,
-   "score": 0.04263889897422008
+   "score": 0.04263889897422008,
+   "image": "https://m.media-amazon.com/images/I/41NBD6ZTy5L.jpg"
   },
   {
    "item_id": "B07WSHTJ48",
@@ -54,7 +59,8 @@
    "store": "Redragon",
    "price": 39.99,
    "position": 5,
-   "score": 0.027881517115166045
+   "score": 0.027881517115166045,
+   "image": "https://m.media-amazon.com/images/I/51vOyKGea+L._AC_.jpg"
   },
   {
    "item_id": "B07V8YSBFG",
@@ -63,7 +69,8 @@
    "store": "Roblox",
    "price": 15.0,
    "position": 6,
-   "score": 0.01886372039510211
+   "score": 0.01886372039510211,
+   "image": "https://m.media-amazon.com/images/I/51m6xhkVu6L.jpg"
   },
   {
    "item_id": "B09KL8P6DP",
@@ -72,7 +79,8 @@
    "store": "VOYEE",
    "price": 16.99,
    "position": 7,
-   "score": -0.010860604268436859
+   "score": -0.010860604268436859,
+   "image": "https://m.media-amazon.com/images/I/41YWgXmiFML._AC_.jpg"
   },
   {
    "item_id": "B0CBRT4BWW",
@@ -81,7 +89,8 @@
    "store": "pdobq",
    "price": 15.99,
    "position": 8,
-   "score": -0.011121256790882945
+   "score": -0.011121256790882945,
+   "image": "https://m.media-amazon.com/images/I/313uh6bqKwS._AC_.jpg"
   },
   {
    "item_id": "B07624RBWB",
@@ -90,7 +99,8 @@
    "store": "Nintendo",
    "price": 69.0,
    "position": 9,
-   "score": -0.06411872484331153
+   "score": -0.06411872484331153,
+   "image": "https://m.media-amazon.com/images/I/41lo7JOm0UL.jpg"
   },
   {
    "item_id": "B0883P3VSH",
@@ -99,7 +109,8 @@
    "store": "Turtle Beach",
    "price": 24.95,
    "position": 10,
-   "score": -0.14301214600733783
+   "score": -0.14301214600733783,
+   "image": "https://m.media-amazon.com/images/I/41N+SNpsCuL.jpg"
   },
   {
    "item_id": "B07KRWJCQW",
@@ -108,7 +119,8 @@
    "store": "Xbox",
    "price": 40.0,
    "position": 11,
-   "score": -0.18444174249598114
+   "score": -0.18444174249598114,
+   "image": "https://m.media-amazon.com/images/I/41T6htXy55L.jpg"
   },
   {
    "item_id": "B07ZJ6RY1W",
@@ -117,7 +129,8 @@
    "store": "Nintendo",
    "price": 45.0,
    "position": 12,
-   "score": -0.28710191632390714
+   "score": -0.28710191632390714,
+   "image": "https://m.media-amazon.com/images/I/41ow4qu5WeL.jpg"
   },
   {
    "item_id": "B0B8T8B2WK",
@@ -126,7 +139,8 @@
    "store": "HyperX",
    "price": 39.9,
    "position": 13,
-   "score": -0.36353584013317436
+   "score": -0.36353584013317436,
+   "image": "https://m.media-amazon.com/images/I/31Enjwg44mL._AC_.jpg"
   },
   {
    "item_id": "B07Q6BDXYF",
@@ -135,7 +149,8 @@
    "store": "SOMIC",
    "price": 39.99,
    "position": 14,
-   "score": -0.4762869741205903
+   "score": -0.4762869741205903,
+   "image": "https://m.media-amazon.com/images/I/41Xp1n6H0aL._AC_.jpg"
   },
   {
    "item_id": "B01MRN26ES",
@@ -144,7 +159,8 @@
    "store": "Rii",
    "price": 14.99,
    "position": 15,
-   "score": -0.6082493045039694
+   "score": -0.6082493045039694,
+   "image": "https://m.media-amazon.com/images/I/51ds+NXG5iL._AC_.jpg"
   },
   {
    "item_id": "B0CB7JB1V6",
@@ -153,7 +169,8 @@
    "store": "ASTARRY",
    "price": 19.99,
    "position": 16,
-   "score": -0.7091124408053915
+   "score": -0.7091124408053915,
+   "image": "https://m.media-amazon.com/images/I/413BXVVntoL.jpg"
   },
   {
    "item_id": "B083S759PX",
@@ -162,7 +179,8 @@
    "store": "PHOINIKAS",
    "price": 28.99,
    "position": 17,
-   "score": -0.7777257301488819
+   "score": -0.7777257301488819,
+   "image": "https://m.media-amazon.com/images/I/41uJ5s0qM7S._AC_.jpg"
   },
   {
    "item_id": "B07CRC2X77",
@@ -171,7 +189,8 @@
    "store": "VersionTECH.",
    "price": 29.99,
    "position": 18,
-   "score": -0.9260809660147992
+   "score": -0.9260809660147992,
+   "image": "https://m.media-amazon.com/images/I/51w2FCFxWuL._AC_.jpg"
   },
   {
    "item_id": "B0BQMX92RN",
@@ -180,7 +199,8 @@
    "store": "PDP",
    "price": 56.67,
    "position": 19,
-   "score": -1.0487956454359295
+   "score": -1.0487956454359295,
+   "image": "https://m.media-amazon.com/images/I/31sXKSWOAOL._AC_.jpg"
   }
  ],
  "preferences_status": "none",
