@@ -222,10 +222,19 @@ export function CardSkeletons({ n = 8 }: { n?: number }) {
 
 // ---------- drawer
 export function Drawer({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
     const back = document.activeElement as HTMLElement | null;
+    // a real modal: everything outside the drawer is inert, so Tab and screen readers stay inside it
+    const off: HTMLElement[] = [];
+    for (let n: HTMLElement | null = root.current; n && n !== document.body; n = n.parentElement)
+      for (const s of Array.from(n.parentElement?.children ?? []) as HTMLElement[])
+        if (s !== n && !s.inert) {
+          s.inert = true;
+          off.push(s);
+        }
     panel.current?.focus();
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", key);
@@ -233,12 +242,14 @@ export function Drawer({ open, onClose, title, children }: { open: boolean; onCl
     return () => {
       document.removeEventListener("keydown", key);
       document.body.style.overflow = "";
-      back?.focus();
+      off.forEach((s) => (s.inert = false));
+      // the opened card may have left the feed (a click refreshes it): then land on the page content
+      (back?.isConnected ? back : document.getElementById("main"))?.focus();
     };
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50">
+    <div ref={root} className="fixed inset-0 z-50">
       <div className="absolute inset-0 bg-ink/25 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
       <div ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title}
         className="absolute inset-y-0 right-0 flex w-full max-w-lg flex-col border-l border-line bg-surface shadow-2xl outline-none">

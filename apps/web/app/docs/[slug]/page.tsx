@@ -46,7 +46,7 @@ async function Article({ params }: { params: Promise<{ slug: string }> }) {
         <MermaidBlocks />
         {art.related.length > 0 && (
           <section className="mt-16 space-y-4 border-t border-line pt-8">
-            <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-faint">Related</h2>
+            <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">Related</h2>
             <ul className="grid gap-3 sm:grid-cols-3">
               {art.related.map((s) => articles.find((a) => a.slug === s)).filter((a) => !!a).map((a) => (
                 <li key={a.slug}>

@@ -134,11 +134,11 @@ export function SiteFooter() {
 function FooterCol({ title, links }: { title: string; links: readonly (readonly [string, string])[] }) {
   return (
     <div className="space-y-3">
-      <p className="text-xs font-medium uppercase tracking-[0.14em] text-faint">{title}</p>
+      <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">{title}</p>
       <ul className="space-y-2 text-sm">
         {links.map(([href, text]) => (
           <li key={href}>
-            <Link href={href} className="text-muted hover:text-ink">{text}</Link>
+            <Link href={href} className="inline-block py-1 text-muted hover:text-ink">{text}</Link>
           </li>
         ))}
       </ul>

@@ -12,7 +12,7 @@ export default function DocsIndex() {
       <div className="space-y-14">
         {GROUPS.map((g) => (
           <section key={g} aria-labelledby={`g-${g}`} className="space-y-5">
-            <h2 id={`g-${g}`} className="text-xs font-medium uppercase tracking-[0.14em] text-faint">{g}</h2>
+            <h2 id={`g-${g}`} className="text-xs font-medium uppercase tracking-[0.14em] text-muted">{g}</h2>
             <ul className="grid gap-4 sm:grid-cols-2">
               {articles.filter((a) => a.group === g).map((a) => (
                 <li key={a.slug}>

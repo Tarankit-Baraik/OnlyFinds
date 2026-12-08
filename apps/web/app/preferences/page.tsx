@@ -57,7 +57,7 @@ function NumberField({ label, value, min, max, step, onChange, help }: {
           if (e.target.value === "") onChange(null);
           else if (Number.isFinite(v) && v >= min && v <= max) onChange(v);
         }}
-        className={`h-10 w-full rounded-xl border bg-surface px-3 text-sm tabular-nums outline-none disabled:opacity-60 ${bad ? "border-bad" : "border-line focus:border-ink/40"}`} />
+        className={`h-10 w-full rounded-xl border bg-surface px-3 text-sm tabular-nums disabled:opacity-60 ${bad ? "border-bad" : "border-field"}`} />
       <span className={`block text-xs ${bad ? "text-bad" : "text-faint"}`}>{bad ? `Must be between ${min} and ${max}.` : help}</span>
     </label>
   );
@@ -135,7 +135,7 @@ function PreferencesEditor() {
             <textarea id="pref-text" rows={4} maxLength={MAX_CHARS} value={text} readOnly={DEMO}
               onChange={(e) => setText(e.target.value)}
               placeholder={DEMO ? "Choose an example below" : "e.g. Wireless controller under $60, not Logitech"}
-              className="w-full resize-none rounded-2xl border border-line bg-surface p-4 text-base leading-relaxed outline-none focus:border-ink/30 read-only:bg-tile/60" />
+              className="w-full resize-none rounded-2xl border border-field bg-surface p-4 text-base leading-relaxed read-only:bg-tile/60" />
             <div className="flex items-center justify-between gap-4">
               <span className="text-xs tabular-nums text-faint">{text.length}/{MAX_CHARS}</span>
               <Button type="submit" variant="accent" disabled={!text.trim() || pending}>

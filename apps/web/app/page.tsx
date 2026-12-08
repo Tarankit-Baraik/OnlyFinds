@@ -37,7 +37,7 @@ export default function Home() {
           {IDEAS.map(([t, d]) => (
             <li key={t}>
               <Card className="space-y-1.5 p-6">
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-faint">{t}</p>
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">{t}</p>
                 <p className="leading-relaxed">{d}</p>
               </Card>
             </li>

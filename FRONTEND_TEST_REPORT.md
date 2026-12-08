@@ -73,6 +73,7 @@ photo otherwise, https only, catalogue items only; demo fixtures patched).
 | Drawer backdrop blur in light theme | was a defect: the drawer photo's `mix-blend-multiply` stopped Chromium's backdrop blur. Fixed with `isolate` on the photo tile |
 | Home: earlier tagline, five-step strip back (divider lines), Explore links removed, first footer restored | pass |
 | Evaluation and Simulation: 56 px between sections | pass |
+| Accessibility fixes from the design review | `faint` text now 4.5:1 or more in both themes; form fields get a 3:1 border (`--field`) and the accent focus ring; the drawer makes the page behind it inert (Tab stays inside) and returns focus to the page when the opened card has left the feed; Edit, Clear, More options, Model bundle and footer links are 24 px or taller; eyebrow labels share one colour; `ButtonLink` matches `Button` (40 px) |
 
 ## Manual browser checks
 

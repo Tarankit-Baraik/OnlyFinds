@@ -18,7 +18,7 @@ export function DocsNav({ articles, groups }: { articles: ArticleMeta[]; groups:
       </Link>
       {groups.map((g) => (
         <div key={g} className="space-y-2">
-          <p className="px-3 text-xs font-medium uppercase tracking-[0.14em] text-faint">{g}</p>
+          <p className="px-3 text-xs font-medium uppercase tracking-[0.14em] text-muted">{g}</p>
           <ul className="space-y-0.5">
             {articles.filter((a) => a.group === g).map((a) => {
               const on = path === `/docs/${a.slug}`;
@@ -80,7 +80,7 @@ export function DocsSearch({ index, large = false }: { index: SearchEntry[]; lar
 
   return (
     <div className="relative">
-      <label className={`flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 focus-within:border-ink/30 ${large ? "h-14" : "h-10"}`}>
+      <label className={`flex items-center gap-2.5 rounded-full border border-field bg-surface px-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent ${large ? "h-14" : "h-10"}`}>
         <Icon name="search" className="size-4 text-muted" />
         <span className="sr-only">Search the knowledge base</span>
         <input ref={input} type="search" value={q} placeholder="Search docs" autoComplete="off"
@@ -134,7 +134,7 @@ export function OnThisPage({ toc }: { toc: Toc }) {
   if (!toc.length) return null;
   return (
     <nav aria-label="On this page" className="space-y-3">
-      <p className="text-xs font-medium uppercase tracking-[0.14em] text-faint">On this page</p>
+      <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">On this page</p>
       <ul className="space-y-1 border-l border-line">
         {toc.map((t) => (
           <li key={t.id}>

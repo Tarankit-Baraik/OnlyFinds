@@ -67,7 +67,7 @@ export function ButtonLink({ href, variant = "outline", children, className = ""
   className?: string;
 }) {
   return (
-    <Link href={href} className={`inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium transition ${BTN[variant]} ${className}`}>
+    <Link href={href} className={`inline-flex h-10 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition ${BTN[variant]} ${className}`}>
       {children}
     </Link>
   );

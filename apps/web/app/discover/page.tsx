@@ -49,6 +49,7 @@ export default function DiscoverPage() {
   }
   const seq = useRef(0); // only the newest feed request may update the page
   const seen = useRef(new Set<string>());
+  const refocus = useRef(false); // focus was on a card when the feed changed
   const inflight = useRef(new Set<string>()); // synchronous guard: state would lag a render behind fast clicks
   const you = persona === YOU;
   const needsId = you && !shop.sessionId; // your own session waits for the id you choose
@@ -81,6 +82,7 @@ export default function DiscoverPage() {
       getFeed(persona, session(), active?.spec, active?.text)
         .then((f) => {
           if (n !== seq.current) return;
+          refocus.current = !!document.getElementById("feed-list")?.contains(document.activeElement);
           setFeed(f);
           setFeedError("");
           setTrace(null);
@@ -94,6 +96,12 @@ export default function DiscoverPage() {
     },
     [persona, active, session],
   );
+
+  useEffect(() => {
+    // a refresh can drop the focused card (a clicked item joins the history): keep keyboard focus on the page
+    if (refocus.current && document.activeElement === document.body) document.getElementById("feed-title")?.focus();
+    refocus.current = false;
+  }, [feed]);
 
   useEffect(() => {
     if (ready && !needsId) load(false);
@@ -222,7 +230,7 @@ export default function DiscoverPage() {
 
           {models && (
             <details className="text-xs text-muted">
-              <summary className="cursor-pointer font-medium text-ink">Model bundle</summary>
+              <summary className="cursor-pointer py-1 font-medium text-ink">Model bundle</summary>
               <dl className="mt-2 space-y-1">
                 <div>Version <code>{models.version}</code></div>
                 <div>Ranker <code>{models.ranker}</code></div>
@@ -236,7 +244,7 @@ export default function DiscoverPage() {
         <section aria-labelledby="feed-title" className="min-w-0 space-y-8">
           <div className="flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-2">
-              <h1 id="feed-title" className="font-serif text-5xl tracking-tight">
+              <h1 id="feed-title" tabIndex={-1} className="font-serif text-5xl tracking-tight outline-none">
                 {you ? "For you" : persona ? `For ${personaName(persona)}` : "Discover"}
                 {feed && !needsId && (!you || tab === "feed") && <sup className="ml-1 align-super font-sans text-sm text-muted">({items.length})</sup>}
               </h1>
@@ -287,7 +295,7 @@ export default function DiscoverPage() {
                     Like a few products in the catalogue and this feed becomes yours. (This is called a cold start.)
                   </Notice>
                 )}
-                <ul className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 xl:grid-cols-4">
+                <ul id="feed-list" className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 xl:grid-cols-4">
                   {items.map((it) => (
                     <ProductCard key={it.item_id} {...cardProps(it)} trace={entryFor(it.item_id)} onWhy={() => why(it)} />
                   ))}
@@ -399,8 +407,8 @@ function QuickPrefs() {
         <p className="text-sm italic text-muted">“{active.text}”</p>
         <ChipList spec={active.spec} onChange={DEMO ? undefined : (spec) => setActive({ spec, text: active.text })} />
         <div className="flex gap-3">
-          <Link href="/preferences" className="text-xs font-medium text-accent hover:underline">Edit</Link>
-          <button type="button" onClick={() => setActive(null)} className="text-xs font-medium text-muted hover:text-ink">Clear</button>
+          <Link href="/preferences" className="inline-block px-1 py-1 text-xs font-medium text-accent hover:underline">Edit</Link>
+          <button type="button" onClick={() => setActive(null)} className="px-1 py-1 text-xs font-medium text-muted hover:text-ink">Clear</button>
         </div>
       </div>
     );
@@ -423,12 +431,12 @@ function QuickPrefs() {
           <textarea id="quick-prefs" rows={3} maxLength={300} value={text} onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && (e.preventDefault(), apply(text))}
             placeholder="e.g. wireless headset under $80, not Logitech"
-            className="w-full resize-none rounded-xl border border-line bg-surface p-3 text-sm leading-relaxed outline-none focus:border-ink/30" />
+            className="w-full resize-none rounded-xl border border-field bg-surface p-3 text-sm leading-relaxed" />
           <Button type="submit" size="sm" variant="accent" disabled={!text.trim() || pending}>{pending ? "Reading…" : "Apply"}</Button>
         </form>
       )}
       {error && <p role="alert" className="text-xs text-bad">{error}</p>}
-      <Link href="/preferences" className="inline-block text-xs font-medium text-accent hover:underline">More options</Link>
+      <Link href="/preferences" className="inline-block py-1 text-xs font-medium text-accent hover:underline">More options</Link>
     </div>
   );
 }
@@ -447,7 +455,7 @@ function OwnIdForm({ onStart }: { onStart: (id: string) => void }) {
         <span className="text-xs font-medium text-muted">Your id</span>
         <input value={id} onChange={(e) => setId(e.target.value.trim())} placeholder="e.g. alex-games" autoComplete="off" maxLength={40}
           aria-invalid={id !== "" && !ok}
-          className="h-11 w-full rounded-xl border border-line bg-bg px-4 text-sm outline-none focus:border-ink/40" />
+          className="h-11 w-full rounded-xl border border-field bg-bg px-4 text-sm" />
         <span className={`block text-xs ${id && !ok ? "text-bad" : "text-faint"}`}>3 to 40 letters, digits, - or _.</span>
       </label>
       <Button type="submit" variant="primary" disabled={!ok}>Start browsing <Icon name="arrowRight" /></Button>
@@ -495,7 +503,7 @@ function Catalogue({ removed, cardProps, onPick }: {
   return (
     <div className="space-y-8">
       <div className="relative max-w-xl">
-        <label className="flex h-12 items-center gap-3 rounded-full border border-line bg-surface px-5 focus-within:border-ink/30">
+        <label className="flex h-12 items-center gap-3 rounded-full border border-field bg-surface px-5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
           <Icon name="search" className="size-4 text-muted" />
           <span className="sr-only">Search the catalogue</span>
           <input type="search" value={q} maxLength={100} placeholder="Search products, e.g. controller, headset" autoComplete="off"
