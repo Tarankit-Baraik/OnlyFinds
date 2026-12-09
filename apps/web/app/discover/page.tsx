@@ -17,6 +17,22 @@ const DONE: Partial<Record<EventType, string>> = {
   dislike: "Got it, not for you.",
 };
 const ID_RE = /^[A-Za-z0-9_-]{3,40}$/;
+// liked items per session id, kept for the tab: after a reload the heart still shows, so a like can be taken back
+const likesKey = (sid: string) => `onlyfinds.likes.${sid}`;
+function storedLikes(sid: string): string[] {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(likesKey(sid)) ?? "[]");
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+}
+function storeLike(sid: string, id: string, on: boolean) {
+  const ids = storedLikes(sid).filter((x) => x !== id);
+  try {
+    sessionStorage.setItem(likesKey(sid), JSON.stringify(on ? [...ids, id] : ids));
+  } catch {}
+}
 
 type Shown = ItemDetails & { position?: number; score?: number | null };
 type Panel = { kind: "item" | "why"; item: Shown; entry?: TraceSelected; trace: Trace | null; traceError: string };
@@ -76,7 +92,7 @@ export default function DiscoverPage() {
         if (!quiet) {
           setFeed(null);
           setRemoved(new Set());
-          setDone({});
+          setDone(Object.fromEntries(storedLikes(session()).map((id): [string, EventType] => [id, "like"])));
         }
       });
       getFeed(persona, session(), active?.spec, active?.text)
@@ -127,6 +143,7 @@ export default function DiscoverPage() {
     const sid = session();
     try {
       const r = await sendEvent(sid, type, id);
+      if (type === "like" || type === "unlike") storeLike(sid, id, type === "like");
       if (type === "unlike")
         setDone((d) => {
           const n = { ...d };
