@@ -9,7 +9,8 @@
    "store": "Razer",
    "price": 89.99,
    "position": 0,
-   "score": 0.49875333524681537
+   "score": 0.49875333524681537,
+   "image": "https://m.media-amazon.com/images/I/31HsVeL0nKL._AC_.jpg"
   },
   {
    "item_id": "B07CRX5X9T",
@@ -18,7 +19,8 @@
    "store": "UtechSmart",
    "price": 47.99,
    "position": 1,
-   "score": 0.43741653603220204
+   "score": 0.43741653603220204,
+   "image": "https://m.media-amazon.com/images/I/41qut+T+1ZL._AC_.jpg"
   },
   {
    "item_id": "B08DHTZNNF",
@@ -27,7 +29,8 @@
    "store": "Razer",
    "price": 36.95,
    "position": 2,
-   "score": 0.001488251930162208
+   "score": 0.001488251930162208,
+   "image": "https://m.media-amazon.com/images/I/31f3n+435qL._AC_.jpg"
   },
   {
    "item_id": "B07TC8J6HK",
@@ -36,7 +39,8 @@
    "store": "Jeecoo",
    "price": 29.99,
    "position": 3,
-   "score": -0.16928393858416962
+   "score": -0.16928393858416962,
+   "image": "https://m.media-amazon.com/images/I/415vqgr9qUL._AC_.jpg"
   },
   {
    "item_id": "B094YHB1QK",
@@ -45,7 +49,8 @@
    "store": "PlayStation",
    "price": 74.99,
    "position": 4,
-   "score": -0.2177506117988229
+   "score": -0.2177506117988229,
+   "image": "https://m.media-amazon.com/images/I/41lbExlL2ML.jpg"
   },
   {
    "item_id": "B08LT6PT1X",
@@ -54,7 +59,8 @@
    "store": "Microsoft",
    "price": 144.99,
    "position": 5,
-   "score": -0.22468766043870397
+   "score": -0.22468766043870397,
+   "image": "https://m.media-amazon.com/images/I/41xqtrfjZSL.jpg"
   },
   {
    "item_id": "B01MRN26ES",
@@ -63,7 +69,8 @@
    "store": "Rii",
    "price": 14.99,
    "position": 6,
-   "score": -0.7534579330490325
+   "score": -0.7534579330490325,
+   "image": "https://m.media-amazon.com/images/I/51ds+NXG5iL._AC_.jpg"
   },
   {
    "item_id": "B09PNLW45Z",
@@ -72,7 +79,8 @@
    "store": "SteelSeries",
    "price": 434.51,
    "position": 7,
-   "score": -0.7830563348143399
+   "score": -0.7830563348143399,
+   "image": "https://m.media-amazon.com/images/I/41A8c-vuScL._AC_.jpg"
   },
   {
    "item_id": "B07WZ78VRN",
@@ -81,7 +89,8 @@
    "store": "8Bitdo",
    "price": 44.99,
    "position": 8,
-   "score": -0.977247283431591
+   "score": -0.977247283431591,
+   "image": "https://m.media-amazon.com/images/I/41jkseCuBLS.jpg"
   },
   {
    "item_id": "B07SBX48TY",
@@ -90,7 +99,8 @@
    "store": "PowerA",
    "price": 60.36,
    "position": 9,
-   "score": -1.1725001174317526
+   "score": -1.1725001174317526,
+   "image": "https://m.media-amazon.com/images/I/41yddYIcijL.jpg"
   },
   {
    "item_id": "B08FC5L3RG",
@@ -99,7 +109,8 @@
    "store": "PlayStation",
    "price": 448.19,
    "position": 10,
-   "score": -1.1917789172247708
+   "score": -1.1917789172247708,
+   "image": "https://m.media-amazon.com/images/I/31SccQpBVYL.jpg"
   },
   {
    "item_id": "B09ZJF8VR1",
@@ -108,7 +119,8 @@
    "store": "Razer",
    "price": 47.0,
    "position": 11,
-   "score": 0.40783729127042767
+   "score": 0.40783729127042767,
+   "image": "https://m.media-amazon.com/images/I/31QMoH8HBIL._AC_.jpg"
   },
   {
    "item_id": "B0BWXXWVV6",
@@ -117,7 +129,8 @@
    "store": "Logitech G",
    "price": 37.99,
    "position": 12,
-   "score": 0.31978404656465254
+   "score": 0.31978404656465254,
+   "image": "https://m.media-amazon.com/images/I/31qvBZDgAEL._AC_.jpg"
   },
   {
    "item_id": "B08KFZQHB3",
@@ -126,7 +139,8 @@
    "store": "Logitech G",
    "price": 129.99,
    "position": 13,
-   "score": 0.2792661134588126
+   "score": 0.2792661134588126,
+   "image": "https://m.media-amazon.com/images/I/31Ub3hpjHWL._AC_.jpg"
   },
   {
    "item_id": "B0BG2DPCKM",
@@ -135,7 +149,8 @@
    "store": "Razer",
    "price": 41.0,
    "position": 14,
-   "score": 0.23333351226375987
+   "score": 0.23333351226375987,
+   "image": "https://m.media-amazon.com/images/I/314e9xMJUhL._AC_.jpg"
   },
   {
    "item_id": "B0BVVTQ5JP",
@@ -144,7 +159,8 @@
    "store": "Logitech G",
    "price": 45.87,
    "position": 15,
-   "score": 0.2444415477725529
+   "score": 0.2444415477725529,
+   "image": "https://m.media-amazon.com/images/I/4189N8RLVYL._AC_.jpg"
   },
   {
    "item_id": "B07V6MHQVP",
@@ -153,7 +169,8 @@
    "store": "Razer",
    "price": 44.99,
    "position": 16,
-   "score": 0.22458992958920132
+   "score": 0.22458992958920132,
+   "image": "https://m.media-amazon.com/images/I/31-wn4xZ4hL._AC_.jpg"
   },
   {
    "item_id": "B0C5K2TWD8",
@@ -162,7 +179,8 @@
    "store": "HyperX",
    "price": 109.99,
    "position": 17,
-   "score": 0.19339690316796398
+   "score": 0.19339690316796398,
+   "image": "https://m.media-amazon.com/images/I/41RXd5EyR0L._AC_.jpg"
   },
   {
    "item_id": "B0C3BNJFBV",
@@ -171,7 +189,8 @@
    "store": "Logitech G",
    "price": null,
    "position": 18,
-   "score": 0.18666284072315106
+   "score": 0.18666284072315106,
+   "image": "https://m.media-amazon.com/images/I/413p4RLOLDL._AC_.jpg"
   },
   {
    "item_id": "B0BX8VPN1L",
@@ -180,7 +199,8 @@
    "store": "Corsair",
    "price": null,
    "position": 19,
-   "score": 0.17771372988056344
+   "score": 0.17771372988056344,
+   "image": "https://m.media-amazon.com/images/I/41Lt2AG9TUL._AC_.jpg"
   }
  ],
  "preferences_status": "none",

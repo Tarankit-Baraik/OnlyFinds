@@ -91,6 +91,6 @@ if __name__ == "__main__":
         prefs.append({"text": text, "parse": parse, "feed": feed})
     write(out, "prefs.json", prefs)
     summary = evaluation_summary(reports_dir(cfg))
-    write(out, "evaluation.json", {"category": cfg.category, "reports": summary["reports"]})
+    write(out, "evaluation.json", {"category": cfg.category} | {k: v for k, v in summary.items() if k != "simulation"})
     write(out, "simulation.json", summary["simulation"])
     print(f"demo data for {cfg.category} -> {out} ({len(personas)} personas, {len(prefs)} preference examples)")

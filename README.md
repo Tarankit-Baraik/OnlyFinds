@@ -11,7 +11,7 @@ diversity, serving with traces, session feedback, LLM-assisted preferences) with
 
 Retrieval (item-kNN, BPR-MF, two-tower, popularity, MiniLM semantic) -> merge with per-source quotas -> filter
 (seen, hidden, missing metadata, preference hard constraints) -> LightGBM lambdarank -> MMR re-rank with category and
-brand caps -> feed + per-item trace. Clicks and likes join the session history; hides and dislikes filter at once.
+brand caps -> feed + per-item trace. Clicks and likes join the session history (an unlike takes a like back); hides and dislikes filter at once.
 See [docs/architecture.md](docs/architecture.md).
 
 Categories: **Video_Games** (dev, full raw reviews from 2019, `configs/default.yaml`) and **Electronics** (final,
@@ -58,19 +58,41 @@ python scripts/eval_pref_blend.py [--config ...]   # pref_blend_w sweep on W2; s
 python scripts/run_test_once.py [--config ...]
 python -m onlyfinds.evaluation.simulator [--config ...]
 python scripts/make_results_md.py
-# P8 demo data for the web app (one folder per category)
+# P8 demo data for the web app (one folder per category); photos first, so the export carries them
+python scripts/export_images.py
+python scripts/export_images.py --config configs/electronics.yaml
 python scripts/export_demo.py
 python scripts/export_demo.py --config configs/electronics.yaml
 ```
 
 ## Web app
 
-`apps/web` (Next.js, TypeScript, Tailwind). Live: `cd apps/web && NEXT_PUBLIC_API_BASE_URL=http://localhost:8000 npm run dev`.
-Demo mode (`NEXT_PUBLIC_DEMO=1`) reads static JSON from `apps/web/public/demo/{category}/` (header switch:
-Video Games / Electronics) and never calls Gemini or the API.
+`apps/web` (Next.js 16, TypeScript, Tailwind 4): Home, Discover (feed, feedback, traces, a "You" mode with your own
+session and catalogue browsing), Preferences, Evaluation, Simulation, and a knowledge base built from `docs/` at build
+time. Light and dark themes (toggle at the bottom right). Product photos come from the dataset meta
+(`python scripts/export_images.py [--config ...]` writes `artifacts/{category}/images.json`).
+
+- **Demo** (`NEXT_PUBLIC_DEMO=1`): reads static JSON from `apps/web/public/demo/{category}/` (header switch: Video
+  Games / Electronics) and never calls Gemini or the API.
+- **Live** (`NEXT_PUBLIC_DEMO=0`, `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000`): every page talks to the API;
+  the header shows API and engine status from `/health`. Live mode never falls back to demo data. The API must
+  allow the web origin (`ONLYFINDS_CORS_ORIGINS`, default `http://localhost:3000`).
+- **Both categories live**: run `uvicorn onlyfinds.api.app:serve_all --factory` (one process, `/{category}/api/v1`
+  per config in `ONLYFINDS_CONFIGS`) and set `NEXT_PUBLIC_LIVE_CATEGORIES=Video_Games,Electronics` for the web app.
+
+```
+cd apps/web && npm install
+NEXT_PUBLIC_DEMO=1 npm run dev        # demo  (PowerShell: $env:NEXT_PUBLIC_DEMO="1"; npm run dev)
+NEXT_PUBLIC_DEMO=0 npm run dev        # live  (start the API first)
+npm test                              # data layer vs a mock API, demo isolation, knowledge-base links
+npm run mock-api                      # contract mock on :8000 for live-mode UI work without a bundle
+```
 
 Deploy the demo to Vercel (you perform this): import the repo in Vercel, set Root Directory to `apps/web`, add the
-environment variable `NEXT_PUBLIC_DEMO=1`, deploy. Do not put any secret in a `NEXT_PUBLIC_*` variable.
+environment variable `NEXT_PUBLIC_DEMO=1`, deploy. Keep the project setting that includes files outside the Root
+Directory in the build step (on by default): the knowledge base reads `docs/`, `README.md` and `RESULTS.md` at build
+time. Do not put any secret in a `NEXT_PUBLIC_*` variable. Planning and QA notes: `FRONTEND_AUDIT.md`,
+`FRONTEND_IMPLEMENTATION_PLAN.md`, `API_INTEGRATION_MAP.md`, `FRONTEND_TEST_REPORT.md`.
 
 ## Gemini free tier notes
 

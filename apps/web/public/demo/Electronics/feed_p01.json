@@ -9,7 +9,8 @@
    "store": "Amazon",
    "price": 49.99,
    "position": 0,
-   "score": 0.006387217955852668
+   "score": 0.006387217955852668,
+   "image": "https://m.media-amazon.com/images/I/31t50xD+7mL._AC_.jpg"
   },
   {
    "item_id": "B09Q7Q2WZ1",
@@ -18,7 +19,8 @@
    "store": "SAMSUNG",
    "price": 39.99,
    "position": 1,
-   "score": 0.005258870103051091
+   "score": 0.005258870103051091,
+   "image": "https://m.media-amazon.com/images/I/41OIjyupCwL._AC_.jpg"
   },
   {
    "item_id": "B09B36FJVT",
@@ -27,7 +29,8 @@
    "store": "Amazon",
    "price": 84.98,
    "position": 2,
-   "score": 0.005090968156145903
+   "score": 0.005090968156145903,
+   "image": "https://m.media-amazon.com/images/I/41E2TzukKBL._AC_.jpg"
   },
   {
    "item_id": "B09JQMJHXY",
@@ -36,7 +39,8 @@
    "store": "Apple",
    "price": 249.99,
    "position": 3,
-   "score": 0.005076228335741156
+   "score": 0.005076228335741156,
+   "image": "https://m.media-amazon.com/images/I/31G4DtYkP+L._AC_.jpg"
   },
   {
    "item_id": "B0BZLBL1L9",
@@ -45,7 +49,8 @@
    "store": "TP-Link",
    "price": 88.28,
    "position": 4,
-   "score": 0.004538900744601702
+   "score": 0.004538900744601702,
+   "image": "https://m.media-amazon.com/images/I/41os9hHiVZL._AC_.jpg"
   },
   {
    "item_id": "B0B6D4W3R7",
@@ -54,7 +59,8 @@
    "store": "Seagate",
    "price": 249.99,
    "position": 5,
-   "score": 0.004025731328017666
+   "score": 0.004025731328017666,
+   "image": "https://m.media-amazon.com/images/I/51-NCTV3ymL._AC_.jpg"
   },
   {
    "item_id": "B0BM2YG2K7",
@@ -63,7 +69,8 @@
    "store": "Blink",
    "price": 59.99,
    "position": 6,
-   "score": 0.0038103214891644813
+   "score": 0.0038103214891644813,
+   "image": "https://m.media-amazon.com/images/I/21Zcxfo1OYL._AC_.jpg"
   },
   {
    "item_id": "B08XMDNVX6",
@@ -72,7 +79,8 @@
    "store": "Amazon",
    "price": null,
    "position": 7,
-   "score": 0.0035019915207112847
+   "score": 0.0035019915207112847,
+   "image": "https://m.media-amazon.com/images/I/31zJn4Kry6L._AC_.jpg"
   },
   {
    "item_id": "B0BGS23YKX",
@@ -81,7 +89,8 @@
    "store": "JSAUX",
    "price": 11.99,
    "position": 8,
-   "score": 0.003441369567836785
+   "score": 0.003441369567836785,
+   "image": "https://m.media-amazon.com/images/I/41qiPY-wiuL._AC_.jpg"
   },
   {
    "item_id": "B08YFJYD5Z",
@@ -90,7 +99,8 @@
    "store": "Amazon",
    "price": 164.99,
    "position": 9,
-   "score": 0.0032871038991558557
+   "score": 0.0032871038991558557,
+   "image": "https://m.media-amazon.com/images/I/41dw1g4jtnS._AC_.jpg"
   },
   {
    "item_id": "B0BRZG5TK4",
@@ -99,7 +109,8 @@
    "store": "SanDisk",
    "price": 25.49,
    "position": 10,
-   "score": 0.003065301418030799
+   "score": 0.003065301418030799,
+   "image": "https://m.media-amazon.com/images/I/31UYZ7GHDzL._AC_.jpg"
   },
   {
    "item_id": "B08WJSHSLC",
@@ -108,7 +119,8 @@
    "store": "Amazon",
    "price": 44.98,
    "position": 11,
-   "score": 0.002989804997250284
+   "score": 0.002989804997250284,
+   "image": "https://m.media-amazon.com/images/I/31VQgMJNemL._AC_.jpg"
   },
   {
    "item_id": "B09V1FT19S",
@@ -117,7 +129,8 @@
    "store": "SanDisk",
    "price": 28.99,
    "position": 12,
-   "score": 0.0029422914366889837
+   "score": 0.0029422914366889837,
+   "image": "https://m.media-amazon.com/images/I/410JmjEPkbL._AC_.jpg"
   },
   {
    "item_id": "B091ZHX225",
@@ -126,7 +139,8 @@
    "store": "Motorola",
    "price": 139.98,
    "position": 13,
-   "score": 0.0028976726673731784
+   "score": 0.0028976726673731784,
+   "image": "https://m.media-amazon.com/images/I/31BuD4GadQL._AC_.jpg"
   },
   {
    "item_id": "B0BMQJYLQV",
@@ -135,7 +149,8 @@
    "store": "Jadaol",
    "price": 11.19,
    "position": 14,
-   "score": 0.0027227477853544913
+   "score": 0.0027227477853544913,
+   "image": "https://m.media-amazon.com/images/I/41gEJniK24L.jpg"
   },
   {
    "item_id": "B07GZFM1ZM",
@@ -144,7 +159,8 @@
    "store": "Amazon",
    "price": null,
    "position": 15,
-   "score": 0.0026016367335312523
+   "score": 0.0026016367335312523,
+   "image": "https://m.media-amazon.com/images/I/31gFK-y4+ZL._AC_.jpg"
   },
   {
    "item_id": "B0B4DCFYF9",
@@ -153,7 +169,8 @@
    "store": "etguuds",
    "price": 7.99,
    "position": 16,
-   "score": 0.0025531840892682517
+   "score": 0.0025531840892682517,
+   "image": "https://m.media-amazon.com/images/I/41EltyTNAzL._AC_.jpg"
   },
   {
    "item_id": "B00O1RTQJE",
@@ -162,7 +179,8 @@
    "store": "Amazon Basics",
    "price": 16.19,
    "position": 17,
-   "score": 0.0025182985673448586
+   "score": 0.0025182985673448586,
+   "image": "https://m.media-amazon.com/images/I/41XU+YwGg3L._AC_.jpg"
   },
   {
    "item_id": "B0BN74ZJDK",
@@ -171,7 +189,8 @@
    "store": "SABRENT",
    "price": 49.95,
    "position": 18,
-   "score": 0.0025087805328437842
+   "score": 0.0025087805328437842,
+   "image": "https://m.media-amazon.com/images/I/31FzqTO3b8L._AC_.jpg"
   },
   {
    "item_id": "B08TFRX9LM",
@@ -180,7 +199,8 @@
    "store": "SAMSUNG",
    "price": 109.99,
    "position": 19,
-   "score": 0.002489904181087746
+   "score": 0.002489904181087746,
+   "image": "https://m.media-amazon.com/images/I/31ITAX-GoIL._AC_.jpg"
   }
  ],
  "preferences_status": "none",

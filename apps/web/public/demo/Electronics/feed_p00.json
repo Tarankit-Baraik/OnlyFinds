@@ -9,7 +9,8 @@
    "store": "Motorola Sound",
    "price": 89.99,
    "position": 0,
-   "score": 0.008675399095633318
+   "score": 0.008675399095633318,
+   "image": "https://m.media-amazon.com/images/I/31oVzfKeEmL._AC_.jpg"
   },
   {
    "item_id": "B09Q7Q2WZ1",
@@ -18,7 +19,8 @@
    "store": "SAMSUNG",
    "price": 39.99,
    "position": 1,
-   "score": 0.008644318375774961
+   "score": 0.008644318375774961,
+   "image": "https://m.media-amazon.com/images/I/41OIjyupCwL._AC_.jpg"
   },
   {
    "item_id": "B09JC9LDYD",
@@ -27,7 +29,8 @@
    "store": "Bose",
    "price": 149.0,
    "position": 2,
-   "score": 0.008504242282919662
+   "score": 0.008504242282919662,
+   "image": "https://m.media-amazon.com/images/I/41ZtxdxpJUL._AC_.jpg"
   },
   {
    "item_id": "B09B36FJVT",
@@ -36,7 +39,8 @@
    "store": "Amazon",
    "price": 84.98,
    "position": 3,
-   "score": 0.007231693748502417
+   "score": 0.007231693748502417,
+   "image": "https://m.media-amazon.com/images/I/41E2TzukKBL._AC_.jpg"
   },
   {
    "item_id": "B09JQMJHXY",
@@ -45,7 +49,8 @@
    "store": "Apple",
    "price": 249.99,
    "position": 4,
-   "score": 0.007070895823944498
+   "score": 0.007070895823944498,
+   "image": "https://m.media-amazon.com/images/I/31G4DtYkP+L._AC_.jpg"
   },
   {
    "item_id": "B0C3NMZ2C7",
@@ -54,7 +59,8 @@
    "store": "Amazon",
    "price": 49.99,
    "position": 5,
-   "score": 0.006791681486412603
+   "score": 0.006791681486412603,
+   "image": "https://m.media-amazon.com/images/I/31t50xD+7mL._AC_.jpg"
   },
   {
    "item_id": "B09W4XDQ9Q",
@@ -63,7 +69,8 @@
    "store": "Roku",
    "price": 46.95,
    "position": 6,
-   "score": 0.0058650725966214986
+   "score": 0.0058650725966214986,
+   "image": "https://m.media-amazon.com/images/I/51wQWIf6SHL._AC_.jpg"
   },
   {
    "item_id": "B09DFL95SV",
@@ -72,7 +79,8 @@
    "store": "Amazon",
    "price": 221.98,
    "position": 7,
-   "score": 0.005588322811207966
+   "score": 0.005588322811207966,
+   "image": "https://m.media-amazon.com/images/I/41B9Rgk9bIL._AC_.jpg"
   },
   {
    "item_id": "B08WJSHSLC",
@@ -81,7 +89,8 @@
    "store": "Amazon",
    "price": 44.98,
    "position": 8,
-   "score": 0.005520722259505781
+   "score": 0.005520722259505781,
+   "image": "https://m.media-amazon.com/images/I/31VQgMJNemL._AC_.jpg"
   },
   {
    "item_id": "B0BM2YG2K7",
@@ -90,7 +99,8 @@
    "store": "Blink",
    "price": 59.99,
    "position": 9,
-   "score": 0.005510823674269943
+   "score": 0.005510823674269943,
+   "image": "https://m.media-amazon.com/images/I/21Zcxfo1OYL._AC_.jpg"
   },
   {
    "item_id": "B0C7HW72LR",
@@ -99,7 +109,8 @@
    "store": "Tile",
    "price": 69.99,
    "position": 10,
-   "score": 0.0052697184333788
+   "score": 0.0052697184333788,
+   "image": "https://m.media-amazon.com/images/I/31sSHzMoO0L._AC_.jpg"
   },
   {
    "item_id": "B09RL7NM59",
@@ -108,7 +119,8 @@
    "store": "Apple",
    "price": null,
    "position": 11,
-   "score": 0.0052325739858851816
+   "score": 0.0052325739858851816,
+   "image": "https://m.media-amazon.com/images/I/31FrY3+IjSL._AC_.jpg"
   },
   {
    "item_id": "B0BRZG5TK4",
@@ -117,7 +129,8 @@
    "store": "SanDisk",
    "price": 25.49,
    "position": 12,
-   "score": 0.004694499350552688
+   "score": 0.004694499350552688,
+   "image": "https://m.media-amazon.com/images/I/31UYZ7GHDzL._AC_.jpg"
   },
   {
    "item_id": "B07PWCN4LC",
@@ -126,7 +139,8 @@
    "store": "Syntech",
    "price": 13.99,
    "position": 13,
-   "score": 0.004195326201300544
+   "score": 0.004195326201300544,
+   "image": "https://m.media-amazon.com/images/I/31EqKKpw81L._AC_.jpg"
   },
   {
    "item_id": "B07H65KP63",
@@ -135,7 +149,8 @@
    "store": "Amazon",
    "price": null,
    "position": 14,
-   "score": 0.004151387197250118
+   "score": 0.004151387197250118,
+   "image": "https://m.media-amazon.com/images/I/41CRnvYqmqL._AC_.jpg"
   },
   {
    "item_id": "B08YGKCHNF",
@@ -144,7 +159,8 @@
    "store": "Amazon",
    "price": 129.99,
    "position": 15,
-   "score": 0.0041392649749250904
+   "score": 0.0041392649749250904,
+   "image": "https://m.media-amazon.com/images/I/41zRX1jMDlL._AC_.jpg"
   },
   {
    "item_id": "B08XVF418R",
@@ -153,7 +169,8 @@
    "store": "Amazon",
    "price": null,
    "position": 16,
-   "score": 0.0041223911988106255
+   "score": 0.0041223911988106255,
+   "image": "https://m.media-amazon.com/images/I/41jwgnrq3LS._AC_.jpg"
   },
   {
    "item_id": "B0933BVK6T",
@@ -162,7 +179,8 @@
    "store": "Apple",
    "price": 28.99,
    "position": 17,
-   "score": 0.003976676814621515
+   "score": 0.003976676814621515,
+   "image": "https://m.media-amazon.com/images/I/314YPlM+dcS._AC_.jpg"
   },
   {
    "item_id": "B0BW4PFM58",
@@ -171,7 +189,8 @@
    "store": "Cambridge Soundworks",
    "price": 24.99,
    "position": 18,
-   "score": 0.003858778981828681
+   "score": 0.003858778981828681,
+   "image": "https://m.media-amazon.com/images/I/41feNmZQBhL._AC_.jpg"
   },
   {
    "item_id": "B08XMDNVX6",
@@ -180,7 +199,8 @@
    "store": "Amazon",
    "price": null,
    "position": 19,
-   "score": 0.003790978237846906
+   "score": 0.003790978237846906,
+   "image": "https://m.media-amazon.com/images/I/31zJn4Kry6L._AC_.jpg"
   }
  ],
  "preferences_status": "none",

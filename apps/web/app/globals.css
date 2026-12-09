@@ -1,26 +1,210 @@
 @import "tailwindcss";
 
+/* theme is chosen by data-theme on <html> (set before paint by the inline script in layout.tsx) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --tile: #efede8;
+  --line: #e4e2dc;
+  --field: #8f8c85; /* form field borders: 3:1 against surface and bg */
+  --ink: #1b1b1e;
+  --muted: #64636a;
+  --faint: #6b6a71; /* 4.5:1 or more on bg, surface and tile */
+  --accent: #3b4ba8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e9ebf7;
+  --ok: #1f7a4d;
+  --warn: #9a6200;
+  --bad: #b42318;
+  --chart-muted: #aaa69e;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f0f11;
+  --surface: #17171a;
+  --tile: #1f1f23;
+  --line: #2b2b31;
+  --field: #62626b;
+  --ink: #ededf0;
+  --muted: #a3a3ab;
+  --faint: #8a8a93; /* 4.5:1 or more on bg, surface and tile */
+  --accent: #8592f0;
+  --accent-ink: #0f0f11;
+  --accent-soft: #23263d;
+  --ok: #4cc38a;
+  --warn: #e0a940;
+  --bad: #f07067;
+  --chart-muted: #55555e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-tile: var(--tile);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-chart-muted: var(--chart-muted);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), ui-serif, Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--faint) var(--bg); /* follows the theme, dark included */
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+/* page gutter: half of the former max-w-7xl centring + px-5/px-10 margins */
+@utility wrap {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 10px;
+  @media (width >= 48rem) {
+    padding-inline: calc(max(0px, (100vw - 80rem) / 4) + 20px);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* knowledge-base article body (HTML rendered at build time from the project docs) */
+.prose-doc {
+  font-size: 0.975rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.prose-doc > * + * {
+  margin-top: 1rem;
+}
+.prose-doc h2 {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin-top: 3rem;
+  scroll-margin-top: 6rem;
+}
+.prose-doc h3 {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-top: 2rem;
+  scroll-margin-top: 6rem;
+}
+.prose-doc p,
+.prose-doc li {
+  color: color-mix(in oklab, var(--ink) 88%, var(--bg));
+}
+.prose-doc ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-doc ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-doc li + li {
+  margin-top: 0.4rem;
+}
+.prose-doc a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose-doc strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.prose-doc code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--tile);
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.35rem;
+}
+.prose-doc pre {
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.prose-doc pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+.prose-doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  display: block;
+  overflow-x: auto;
+}
+.prose-doc th,
+.prose-doc td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0.75rem 0.55rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-doc th {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.prose-doc blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--muted);
+}
+.prose-doc .mermaid {
+  background: var(--surface);
+  overflow-x: auto;
+}
+.prose-doc .mermaid svg {
+  margin: 0 auto; /* natural size (useMaxWidth: false); wide diagrams scroll in the block */
 }

@@ -39,7 +39,8 @@ Meta rows for items present in interactions; one row per parent_asin.
 | cat_leaf | VARCHAR | see rule below |
 
 Dropped: average_rating, rating_number, bought_together (snapshot taken after the reviews: future leakage),
-images, videos, details.
+images, videos, details. For display only, `scripts/export_images.py` writes `artifacts/{category}/images.json`
+(parent_asin -> main image URL from the raw meta); it is outside the bundle and never reaches features or ranking.
 
 **cat_leaf rule:** the first `categories` level (1-based) with 10-200 distinct values over the item table.
 If no level qualifies, `main_category` is used. Recorded in `manifest.json` as `build.cat_leaf_source`.
