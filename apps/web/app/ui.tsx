@@ -93,8 +93,8 @@ export function Dot({ tone }: { tone: "ok" | "warn" | "bad" | "neutral" }) {
   return <span className={`inline-block size-2 shrink-0 rounded-full ${c}`} aria-hidden="true" />;
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">{children}</p>;
+export function Eyebrow({ children, as: Tag = "p" }: { children: ReactNode; as?: "p" | "h2" }) {
+  return <Tag className="text-xs font-medium uppercase tracking-[0.14em] text-muted">{children}</Tag>;
 }
 
 export function PageHeader({ eyebrow, title, children, aside, wide = false }: {
@@ -155,7 +155,7 @@ export function Notice({ tone = "neutral", title, children, action }: {
 }) {
   const t = { neutral: "border-line bg-surface", warn: "border-warn/30 bg-warn/5", bad: "border-bad/30 bg-bad/5", accent: "border-accent/25 bg-accent-soft/60" }[tone];
   return (
-    <div role={tone === "bad" ? "alert" : "status"} className={`flex flex-col gap-3 rounded-2xl border p-5 sm:flex-row sm:items-start sm:justify-between ${t}`}>
+    <div role={tone === "bad" ? "alert" : undefined} className={`flex flex-col gap-3 rounded-2xl border p-5 sm:flex-row sm:items-start sm:justify-between ${t}`}>
       <div className="flex gap-3">
         <span className={tone === "bad" ? "text-bad" : tone === "warn" ? "text-warn" : "text-accent"}>
           <Icon name={tone === "bad" || tone === "warn" ? "alert" : "info"} className="mt-0.5 size-4" />
@@ -188,9 +188,18 @@ export function Segmented<T extends string>({ value, options, onChange, label, s
   size?: "md" | "lg";
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-full border border-line bg-surface p-1">
+    <div role="radiogroup" aria-label={label} className="inline-flex rounded-full border border-line bg-surface p-1"
+      onKeyDown={(e) => {
+        // radio group pattern: one Tab stop, arrow keys move the choice
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const i = (options.findIndex(([v]) => v === value) + step + options.length) % options.length;
+        onChange(options[i][0]);
+        (e.currentTarget.children[i] as HTMLElement).focus();
+      }}>
       {options.map(([v, text]) => (
-        <button key={v} type="button" role="radio" aria-checked={v === value} onClick={() => onChange(v)}
+        <button key={v} type="button" role="radio" aria-checked={v === value} tabIndex={v === value ? 0 : -1} onClick={() => onChange(v)}
           className={`rounded-full font-medium transition ${size === "lg" ? "px-6 py-2.5 text-sm" : "px-4 py-1.5 text-xs"} ${v === value ? "bg-ink text-bg" : "text-muted hover:text-ink"}`}>
           {text}
         </button>

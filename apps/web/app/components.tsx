@@ -171,19 +171,19 @@ export function ProductCard({ item, trace, busy, done, onOpen, onAction, onWhy, 
             #{item.position + 1}
           </span>
         )}
-        <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 transition [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:translate-y-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
+        <div className="absolute inset-x-3 bottom-3 flex flex-wrap-reverse items-center justify-between gap-2 transition [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:translate-y-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
           <div className="flex gap-1.5">
             {ACTIONS.map(([t, icon, help]) => (
               <button key={t} type="button" disabled={busy} onClick={() => onAction(t === "like" && done === "like" ? "unlike" : t)}
                 title={help} aria-label={`${t}: ${title}`} aria-pressed={done === t}
-                className={`inline-flex size-9 items-center justify-center rounded-full border border-line shadow-sm transition hover:scale-105 disabled:opacity-50 ${done === t ? "bg-ink text-bg" : "bg-surface text-ink"}`}>
+                className={`inline-flex size-11 items-center justify-center rounded-full border border-line shadow-sm transition hover:scale-105 disabled:opacity-50 ${done === t ? "bg-ink text-bg" : "bg-surface text-ink"}`}>
                 <Icon name={icon} />
               </button>
             ))}
           </div>
           {onWhy && (
             <button type="button" onClick={onWhy} title="Why was this recommended?" aria-label={`Why was ${title} recommended?`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium shadow-sm transition hover:scale-105">
+              className="inline-flex ml-auto h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium shadow-sm transition hover:scale-105">
               <Icon name="info" className="size-3.5" />
               Why?
             </button>

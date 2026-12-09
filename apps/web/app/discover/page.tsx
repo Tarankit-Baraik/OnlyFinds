@@ -181,7 +181,7 @@ export default function DiscoverPage() {
       <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="min-w-0 space-y-10 lg:sticky lg:top-24 lg:self-start">
           <section className="space-y-3">
-            <Eyebrow>Shopper</Eyebrow>
+            <Eyebrow as="h2">Shopper</Eyebrow>
             {personaError && <p role="alert" className="text-sm text-bad">{personaError}</p>}
             {!personas && !personaError && ready && <Skeleton className="h-11" />}
             {personas && (
@@ -205,7 +205,7 @@ export default function DiscoverPage() {
           </section>
 
           <section className="space-y-3">
-            <Eyebrow>Session</Eyebrow>
+            <Eyebrow as="h2">Session</Eyebrow>
             {DEMO ? (
               <p className="text-sm leading-relaxed text-muted">Demo: your clicks stay on this page.</p>
             ) : (
@@ -224,7 +224,7 @@ export default function DiscoverPage() {
           </section>
 
           <section className="space-y-3">
-            <Eyebrow>Preferences</Eyebrow>
+            <Eyebrow as="h2">Preferences</Eyebrow>
             <QuickPrefs />
           </section>
 
