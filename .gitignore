@@ -11,3 +11,4 @@ node_modules/
 .next/
 reports/prefs_cache.db
 reports/*/prefs_checkpoint*.jsonl
+.vscode/
