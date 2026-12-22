@@ -133,10 +133,10 @@ flowchart LR
   B --> C["Five retrievers<br/>up to 500 each"] --> D["Filter<br/>seen, hidden, limits"] --> E["Trained<br/>ranker"] --> F["Mix<br/>variety, caps"] --> G["20 picks,<br/>each with a why"]
   P["Your words"] --> L["Gemini<br/>fills a form"] --> V["Strict check"] --> D
   G -- "like, click, hide" --> C
-  G ~~~ S["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+  G ~~~ S["room for zoom"]
   classDef key fill:#5a69d8,stroke:#8592f0,color:#ffffff
   class G key
-  style S fill:none,stroke:none
+  style S fill:none,stroke:none,color:transparent
 ```
 
 | Layer | Built with | Role |
