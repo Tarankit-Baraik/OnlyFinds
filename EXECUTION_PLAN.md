@@ -72,7 +72,6 @@ OnlyFinds/
 ├── EXECUTION_PLAN.md      This guide
 ├── RESULTS.md             All measured results (generated, never hand-edited)
 ├── PROGRESS.md            Phase status
-├── handoff.md             Notes for whoever continues the work
 ├── pyproject.toml         Python package definition + list of Python libraries
 ├── .env.example           Template for your private settings (.env)
 ├── Dockerfile             Recipe to package the API as a container
