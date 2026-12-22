@@ -251,6 +251,7 @@ npm --prefix apps/web test
 | `src/onlyfinds/api/`, `bundle.py` | FastAPI service and verified model bundles |
 | `pipelines/`, `scripts/`, `configs/` | Training steps, evaluation runs, one config per category |
 | `apps/web/` | Next.js app; `public/demo/` holds the saved results |
+| `apps/promo/` | The promo and walkthrough films, built in code with Remotion |
 | `reports/`, `tests/` | Evaluation output and tests |
 | `docs/readme/` | This page's images, with the scripts for the banner, chart and strips |
 
