@@ -12,6 +12,7 @@ type ArticleDef = ArticleMeta & { parts: Part[] };
 export type Toc = { id: string; text: string; depth: number }[];
 
 const DOC_LINKS: Record<string, string> = {
+  "guide.md": "/docs/overview",
   "architecture.md": "/docs/architecture",
   "data_dictionary.md": "/docs/data-dictionary",
   "leakage_audit.md": "/docs/leakage-audit",
@@ -28,13 +29,13 @@ const ARTICLES: ArticleDef[] = [
     summary: "What OnlyFinds does, why it exists, and what is implemented.",
     related: ["architecture", "dataset", "evaluation-protocol"],
     parts: [
-      { md: "OnlyFinds is a complete recommender stack rather than a single model: several retrievers propose candidates, filters remove what must not be shown, a learned ranker orders the rest, and a re-ranker balances relevance against diversity. Every served item carries a trace, and every number is an offline result with its protocol stated. The text below is quoted from the project README." },
-      { file: "README.md", section: ["# OnlyFinds"] },
-      { file: "README.md", section: ["## Architecture"] },
+      { md: "OnlyFinds is a complete recommender stack rather than a single model: several retrievers propose candidates, filters remove what must not be shown, a learned ranker orders the rest, and a re-ranker balances relevance against diversity. Every served item carries a trace, and every number is an offline result with its protocol stated. The text below is quoted from the project guide." },
+      { file: "docs/guide.md", section: ["# OnlyFinds guide"] },
+      { file: "docs/guide.md", section: ["## Architecture"] },
       { md: "## Capabilities\n\n- **Feed serving** over a verified artifact bundle: `POST /api/v1/feed` for an anonymized persona, a session and an optional preference spec.\n- **Per-item traces**: retrieval ranks per source, ranker score, novelty boost, diversity penalty and MMR score (`GET /api/v1/feed/{request_id}/trace`).\n- **Session feedback**: `view`, `click`, `like`, `unlike`, `hide`, `dislike` events persisted to the database; clicks and likes join the history, hides and dislikes filter at once.\n- **Natural-language preferences**: Gemini fills a strict schema; the engine applies it as filters, a semantic query and score boosts.\n- **Offline evaluation** on a chronological split with bootstrap confidence intervals, a one-time test window, and a replay simulation.\n- **Your own session**: a visitor picks a session id, browses the catalogue (`GET /api/v1/items`) and gets a cold-start feed that personalizes from their own likes and clicks.\n- **Web app** with a static demo mode and a live mode for both categories (this site)." },
       { md: "## Motivation and objectives\n\nMost recommender demos show one model and a headline number. OnlyFinds shows the whole path instead:\n\n- **Leakage-aware data contracts:** chronological windows, as-of features, and a test window that can be run only once per config.\n- **A real multi-stage stack:** several retrievers, a learned ranker and a diversity re-ranker, each chosen on validation data by a pre-set rule.\n- **Explainable serving:** every served item carries its retrieval ranks, scores and re-ranking adjustments.\n- **Session feedback:** clicks and likes change the next feed; hides and dislikes filter at once; events persist.\n- **An LLM with a hard boundary:** Gemini only fills a strict schema. It never retrieves, ranks or sees other users' data.\n- **Honest numbers:** offline metrics with confidence intervals and baselines; no claims of business impact.\n\n## Technology\n\n| Layer | Stack |\n|---|---|\n| Data and models | Python 3.12, DuckDB, NumPy, SciPy, PyTorch, sentence-transformers (MiniLM), LightGBM, scikit-learn, PyArrow |\n| Serving | FastAPI, Uvicorn, Pydantic, SQLAlchemy, SQLite or Postgres 16, google-genai (Gemini) |\n| Web | Next.js 16, React 19, TypeScript, Tailwind CSS 4, marked (docs), Mermaid (diagrams) |\n| Quality | pytest (toy data through the real pipeline), node:test for the web data layer, ESLint, ruff, GitHub Actions |\n\nWhat is implemented and what is only proposed is listed under [limitations and future work](/docs/limitations)." },
-      { file: "README.md", section: ["## Quickstart (API + Postgres)"] },
-      { file: "README.md", section: ["## Web app"] },
+      { file: "docs/guide.md", section: ["## Quickstart (API + Postgres)"] },
+      { file: "docs/guide.md", section: ["## Web app"] },
     ],
   },
   {
@@ -66,7 +67,7 @@ const ARTICLES: ArticleDef[] = [
     parts: [
       { md: "## Stages\n\n1. **Data preparation**: download raw reviews and metadata, validate, de-duplicate, assign time windows ([data dictionary](data_dictionary.md)).\n2. **Chronological split**: W0 trains retrieval, W1 provides ranker labels, W2 validates and tunes, W3 tests once ([evaluation protocol](RESULTS.md)).\n3. **Candidate generation**: five retrievers trained on W0 ([retrieval models](/docs/retrieval)).\n4. **Filtering**: seen items, session-hidden items, items without a title, and preference hard constraints.\n5. **Ranking**: a learned ranker over shared features ([ranking and re-ranking](/docs/ranking)).\n6. **Re-ranking**: MMR with category and brand caps, chosen on W2 by a pre-set rule.\n7. **Serving**: a sha256-verified bundle behind FastAPI, with per-item traces and session feedback ([architecture](architecture.md)).\n\nLeakage prevention runs through every stage; each trap and its test is listed in the [leakage audit](leakage_audit.md).\n\n## Design contracts\n\nQuoted from `docs/architecture.md`:" },
       { file: "docs/architecture.md", section: ["# Architecture"], dropMermaid: true },
-      { file: "README.md", section: ["## Pipeline commands (per phase)"] },
+      { file: "docs/guide.md", section: ["## Pipeline commands (per phase)"] },
     ],
   },
   {
@@ -109,7 +110,7 @@ const ARTICLES: ArticleDef[] = [
       { file: "docs/model_card.md", section: ["## Preference parser"] },
       { md: "## Measured parser quality\n\nVideo_Games, from RESULTS.md:" },
       { file: "RESULTS.md", section: ["## Video_Games", "### Preference parsing"] },
-      { file: "README.md", section: ["## Gemini free tier notes"] },
+      { file: "docs/guide.md", section: ["## Gemini free tier notes"] },
     ],
   },
   {
