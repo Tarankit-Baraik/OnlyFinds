@@ -132,9 +132,11 @@ flowchart LR
   A["Amazon Reviews 2023<br/>5.4M interactions"] --> B["Split by date<br/>train, tune, test"]
   B --> C["Five retrievers<br/>up to 500 each"] --> D["Filter<br/>seen, hidden, limits"] --> E["Trained<br/>ranker"] --> F["Mix<br/>variety, caps"] --> G["20 picks,<br/>each with a why"]
   P["Your words"] --> L["Gemini<br/>fills a form"] --> V["Strict check"] --> D
-  G --> H["Like, click, hide"] --> C
+  G -- "like, click, hide" --> C
+  G ~~~ S["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
   classDef key fill:#5a69d8,stroke:#8592f0,color:#ffffff
   class G key
+  style S fill:none,stroke:none
 ```
 
 | Layer | Built with | Role |
