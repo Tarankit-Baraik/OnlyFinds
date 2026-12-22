@@ -1,6 +1,6 @@
 // Rebuilds the README's banner, chart, dividers and icons from the project's own data.
 //   node docs/readme/build.mjs            everything (needs ffmpeg and Chrome; set CHROME if it isn't in the default folder)
-//   node docs/readme/build.mjs results    one part only: banner | results | strips | icons
+//   node docs/readme/build.mjs results    one part only: banner | social | results | strips | icons
 // The banner and strips read data.json (make it with data.py); the chart reads reports/*/*_W3.json.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -19,14 +19,14 @@ const HEAD = `<!doctype html><meta charset="utf-8">
 <style>* { box-sizing: border-box; margin: 0 } body { background: #0f0f11; color: #ededf0; overflow: hidden;
   font: 400 18px/1.45 Inter, sans-serif; -webkit-font-smoothing: antialiased }
   h1, h2 { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -.02em }</style>`;
-function render(name, width, height, html) {
+function render(name, width, height, html, png = false) {
   const tmp = mkdtempSync(join(tmpdir(), "onlyfinds-readme-"));
   try {
     writeFileSync(join(tmp, "page.html"), HEAD + html);
     execFileSync(CHROME, ["--headless=new", "--hide-scrollbars", `--window-size=${width},${height}`, "--force-device-scale-factor=2",
       "--virtual-time-budget=8000", `--user-data-dir=${join(tmp, "profile")}`, `--screenshot=${join(tmp, "page.png")}`,
       pathToFileURL(join(tmp, "page.html")).href], { stdio: "ignore" });
-    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", join(tmp, "page.png"), "-c:v", "libwebp", "-quality", "90", join(OUT, `${name}.webp`)]);
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", join(tmp, "page.png"), ...(png ? ["-vf", `scale=${width}:-1:flags=lanczos`] : ["-c:v", "libwebp", "-quality", "90"]), join(OUT, `${name}.${png ? "png" : "webp"}`)]);
   } finally {
     rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
@@ -34,10 +34,10 @@ function render(name, width, height, html) {
 const MARK = `<svg width="38" height="38" viewBox="-9 32 560 560" fill="none" stroke="#ededf0" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"><path d="M100 238 15 185l175-65 82 55 80-55 175 65-87 53M100 238l172-63 168 63-168 67ZM100 238l-85 57 175 60 82-50 80 50 175-60-87-57M100 325v110l172 70 168-70V325M272 305v200"/></svg>`;
 
 // ---------- Banner: the two-tower model's map of the Video Games catalogue, with one shopper's feed on it ----------
-function banner() {
+function banner(name = "banner", height = 560, png = false) {
   const d = json("docs/readme/data.json");
-  render("banner", 1280, 560, `<style>
-    canvas { position: absolute; inset: 0; width: 1280px; height: 560px }
+  render(name, 1280, height, `<style>
+    canvas { position: absolute; inset: 0; width: 1280px; height: ${height}px }
     .name { position: absolute; left: 54px; top: 44px; display: flex; gap: 12px; align-items: center; font: 400 34px "Instrument Serif"; letter-spacing: -.01em }
     h1 { position: absolute; left: 54px; top: 116px; font-size: 88px; line-height: .95 } em { color: #8592f0 }
     ul { position: absolute; left: 56px; bottom: 44px; padding: 0; list-style: none; color: #b4b4bb; font-size: 18px; line-height: 1.7 }
@@ -45,14 +45,14 @@ function banner() {
     i::before { content: ""; border-radius: 50% } .h::before { width: 11px; height: 11px; border: 2.5px solid #f2a541; box-sizing: content-box }
     .c::before { width: 7px; height: 7px; background: #8592f0 } .p::before { width: 13px; height: 13px; background: #fff; box-shadow: 0 0 12px 3px #8592f0 }
     .a::before { width: 4px; height: 4px; background: #85858f }</style>
-    <canvas width="2560" height="1120"></canvas>
+    <canvas width="2560" height="${height * 2}"></canvas>
     <div class="name">${MARK}OnlyFinds</div><h1>Great finds,<br>and the <em>why</em><br>behind them.</h1>
     <ul><li><i class="a"></i>${d.items.toLocaleString("en")} products</li><li><i class="h"></i>${d.history.length} this shopper reviewed</li>
     <li><i class="c"></i>${d.candidates.length} candidates</li><li><i class="p"></i>${d.picks.length} picks</li></ul>
     <script>
     const d = ${JSON.stringify(d)}, g = document.querySelector("canvas").getContext("2d"); g.scale(2, 2);
     // t-SNE axes have no direction, so the map is mirrored to keep this shopper's corner clear of the headline
-    const P = (i) => [492 + (1 - d.xy[i][0]) * 770, 14 + d.xy[i][1] * 532];
+    const P = (i) => [492 + (1 - d.xy[i][0]) * 770, 14 + d.xy[i][1] * ${height - 28}];
     const dot = (i, r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(...P(i), r, 0, 7); g.fill(); };
     for (let i = 0; i < d.xy.length; i++) dot(i, .72, "rgba(150,152,170,.5)");
     for (const [a, b] of d.links) {
@@ -64,8 +64,11 @@ function banner() {
     for (const i of d.candidates) dot(i, 1.9, "#8592f0");
     for (const i of d.picks) { g.shadowColor = "#8592f0"; g.shadowBlur = 26; dot(i, 5.4, "#fff"); dot(i, 5.4, "#fff"); g.shadowBlur = 0; }
     for (const i of d.history) { g.strokeStyle = "#f2a541"; g.lineWidth = 2.4; g.beginPath(); g.arc(...P(i), 7, 0, 7); g.stroke(); }
-    </script>`);
+    </script>`, png);
 }
+
+// GitHub's social preview wants 2:1 and a PNG or JPG under 1 MB; upload it in the repository settings
+const social = () => banner("social-preview", 640, true);
 
 // ---------- Results: ranking quality on the test window, with 95% confidence ranges ----------
 function results() {
@@ -118,6 +121,6 @@ function icons() {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${ACCENT}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${body}</svg>\n`);
 }
 
-const parts = { banner, results, strips, icons }, only = process.argv[2];
+const parts = { banner: () => banner(), social, results, strips, icons }, only = process.argv[2];
 if (only && !parts[only]) throw new Error(`unknown part "${only}": use ${Object.keys(parts).join(" | ")}`);
 for (const [name, run] of Object.entries(parts)) if (!only || only === name) { run(); console.log("built", name); }

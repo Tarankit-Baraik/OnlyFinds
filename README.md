@@ -266,5 +266,5 @@ npm --prefix apps/web test
 <br>
 
 <div align="center">
-<sub>The strips on this page are data: one demo shopper each, with their candidates in the order they were retrieved. The tall marks are the 20 that reached the feed.<br>Data: <a href="https://amazon-reviews-2023.github.io/">Amazon Reviews 2023</a>, McAuley Lab, UC San Diego. Product names and photos belong to their owners. Not affiliated with Amazon.</sub>
+<sub>The strips on this page are data: one demo shopper each, with their candidates in the order they were retrieved. The tall marks are the 20 that reached the feed.<br>Data: <a href="https://amazon-reviews-2023.github.io/">Amazon Reviews 2023</a>, McAuley Lab, UC San Diego. Product names and photos belong to their owners. Not affiliated with Amazon.<br>Code: <a href="LICENSE">Apache-2.0</a>. The data, product photos and names keep their own terms.</sub>
 </div>
