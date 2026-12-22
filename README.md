@@ -6,7 +6,6 @@
 
 **A product recommender you can look inside.**<br>Pick a real shopper, or be one. You get 20 products and the reason each one made the list.
 
-[![CI](https://github.com/Tarankit-Baraik/OnlyFinds/actions/workflows/ci.yml/badge.svg)](https://github.com/Tarankit-Baraik/OnlyFinds/actions/workflows/ci.yml) ![Python 3.12](https://img.shields.io/badge/python-3.12-5a69d8?labelColor=242424) ![5.4M Amazon interactions](https://img.shields.io/badge/Amazon_interactions-5.4M-5a69d8?labelColor=242424) ![LLM key optional](https://img.shields.io/badge/LLM_key-optional-5a69d8?labelColor=242424)
 
 [Watch](#watch) • [Features](#what-it-does) • [Screens](#screens) • [Results](#results) • [Run it](#run-it) • [Docs](#docs)
 
