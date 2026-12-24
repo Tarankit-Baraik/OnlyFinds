@@ -28,4 +28,6 @@ def test_filter_lines_keeps_matching(tmp_path):
     lines = [b'{"user_id": "A", "parent_asin": "X"}\n', b'{"user_id": "B", "parent_asin": "Y"}\n']
     (tmp_path / "in.gz").write_bytes(gzip.compress(b"".join(lines)))
     dl.filter_lines(tmp_path / "in.gz", tmp_path / "out.gz", lambda line: dl.ASIN_RE.search(line).group(1) == b"X")
-    assert gzip.decompress((tmp_path / "out.gz").read_bytes()) == lines[0]
+    out = (tmp_path / "out.gz").read_bytes()
+    assert gzip.decompress(out) == lines[0]
+    assert out[4:8] == bytes(4)  # no gzip timestamp, so the recorded sha256 is the same on every run

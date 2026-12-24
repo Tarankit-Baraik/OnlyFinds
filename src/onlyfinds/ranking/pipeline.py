@@ -48,8 +48,12 @@ def ranked_candidates(cfg: Config, ds: Dataset, q: Queries, art: Path) -> list[t
     """Per query: (top-TOP items, ranker scores) from the trained ranker."""
     sources, ranker = load_sources(cfg, ds, art), Ranker.load(art.parent / "ranker" / "ranker.pkl")
     ctx = context(ds, load_or_embed(ds, art), sources["knn"].sim, cfg.hist_len, q.t_ms)
-    x, _, rq, ri, _ = featurize(q, sources, cfg, ctx, len(ds.item_ids) + 1)
-    return top_by_score(rq, ri, ranker.predict(x), len(q.users), TOP)
+    out = []
+    for lo in range(0, len(q.users), CHUNK):  # one chunk of features in memory at a time
+        qc = q.take(slice(lo, lo + CHUNK))
+        x, _, rq, ri, _ = featurize(qc, sources, cfg, ctx, len(ds.item_ids) + 1)
+        out += top_by_score(rq, ri, ranker.predict(x), len(qc.users), TOP)
+    return out
 
 
 def top_by_score(rq, ri, scores, n_queries: int, top: int) -> list[tuple[np.ndarray, np.ndarray]]:

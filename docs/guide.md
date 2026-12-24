@@ -65,6 +65,21 @@ python scripts/export_demo.py
 python scripts/export_demo.py --config configs/electronics.yaml
 ```
 
+### If you retrain
+
+A full retrain from a clean clone in December 2026 rebuilt identical data files, and every W3 NDCG@20 fell inside the
+published 95% CI. The models are close to the published ones, not identical:
+
+- **Video_Games**: the published BPR-MF model was trained before commit `a3f54f0` changed its optimizer and epoch
+  selection. The current code gives a slightly different MF model, and on W2 the logistic ranker then edges out
+  LambdaRank (0.0386 vs 0.0384 NDCG@20, well within the CIs). Final W3 NDCG@20 was 0.0400 (published 0.0405), with
+  lower coverage@20 (0.073 vs 0.100) and ILD@20 (0.621 vs 0.670).
+- **Electronics**: same choices as published (logistic ranker, re-ranking off). Final W3 NDCG@20 was 0.0181
+  (published 0.0176).
+
+The published W3 runs are logged in `reports/{category}/test_runs.json`, so `run_test_once.py` refuses a rerun unless
+you pass `--force`.
+
 ## Web app
 
 `apps/web` (Next.js 16, TypeScript, Tailwind 4): Home, Discover (feed, feedback, traces, a "You" mode with your own

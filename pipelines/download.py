@@ -57,7 +57,7 @@ def fetch(url: str, dest: Path) -> None:
 def filter_lines(src: Path, dest: Path, keep) -> None:
     """Write lines of gzipped jsonl src where keep(line) to gzipped dest (atomic via .part)."""
     part = dest.with_name(dest.name + ".part")
-    with gzip.open(src, "rb") as f, gzip.open(part, "wb") as out:
+    with gzip.open(src, "rb") as f, gzip.GzipFile(part, "wb", mtime=0) as out:  # no timestamp: stable sha256
         for line in f:
             if keep(line):
                 out.write(line)
